@@ -1,0 +1,128 @@
+"""Manage one PyBullet client and its Panda tabletop scene."""
+
+import random
+import tomllib
+from pathlib import Path
+from types import TracebackType
+from typing import Self
+
+import pybullet as bullet
+import pybullet_data
+
+from .objects import BLOCK_COLORS, create_box
+from .robot import load_panda
+
+
+DEFAULT_CONFIG = Path(__file__).resolve().parents[1] / "configs" / "simulation.toml"
+
+
+class SimulationEnvironment:
+    """Own a simulation client and rebuild a reproducible scene on reset."""
+
+    def __init__(
+        self,
+        *,
+        gui: bool = False,
+        config_path: str | Path = DEFAULT_CONFIG,
+        seed: int | None = None,
+    ) -> None:
+        with Path(config_path).open("rb") as config_file:
+            self.config = tomllib.load(config_file)
+        self.time_step: float = self.config["physics"]["time_step"]
+        self.seed = self.config["blocks"]["seed"] if seed is None else seed
+        self.gui = gui
+        self.client_id = bullet.connect(bullet.GUI if gui else bullet.DIRECT)
+        if self.client_id < 0:
+            raise RuntimeError("Could not connect to PyBullet")
+        self._closed = False
+        try:
+            self.reset()
+        except BaseException:
+            self.close()
+            raise
+
+    @property
+    def is_connected(self) -> bool:
+        """Return whether this environment still owns a live client."""
+        return not self._closed and bool(bullet.isConnected(self.client_id))
+
+    def reset(self, *, seed: int | None = None) -> None:
+        """Rebuild the world, optionally replacing the seed used for resets."""
+        if not self.is_connected:
+            raise RuntimeError("Simulation is closed")
+        if seed is not None:
+            self.seed = seed
+        rng = random.Random(self.seed)
+        client = self.client_id
+        physics = self.config["physics"]
+        bullet.resetSimulation(physicsClientId=client)
+        bullet.setAdditionalSearchPath(pybullet_data.getDataPath(), physicsClientId=client)
+        bullet.setGravity(*physics["gravity"], physicsClientId=client)
+        bullet.setPhysicsEngineParameter(
+            fixedTimeStep=self.time_step,
+            numSolverIterations=physics["solver_iterations"],
+            deterministicOverlappingPairs=1,
+            physicsClientId=client,
+        )
+        bullet.setRealTimeSimulation(0, physicsClientId=client)
+        self.plane_id = bullet.loadURDF("plane.urdf", physicsClientId=client)
+
+        table = self.config["table"]
+        width, depth, self.table_height = table["size"]
+        table_x, table_y = table["center_xy"]
+        self.table_id = create_box(
+            client, (width, depth, self.table_height),
+            (table_x, table_y, self.table_height / 2), (0.48, 0.34, 0.23, 1.0), 0.0,
+        )
+        robot = self.config["robot"]
+        base_x, base_y = robot["base_xy"]
+        self.robot_id = load_panda(
+            client, (base_x, base_y, self.table_height),
+            robot["joint_positions"], robot["finger_opening"],
+        )
+
+        blocks = self.config["blocks"]
+        size = blocks["size"]
+        jitter = blocks["position_jitter"]
+        spawn_z = self.table_height + size / 2 + blocks["drop_height"]
+        self.block_ids: dict[str, int] = {}
+        for color, rgba in BLOCK_COLORS.items():
+            x, y = blocks["positions"][color]
+            spawn_xy = (x + rng.uniform(-jitter, jitter), y + rng.uniform(-jitter, jitter))
+            self.block_ids[color] = create_box(
+                client, (size, size, size), (*spawn_xy, spawn_z), rgba, blocks["mass"],
+            )
+
+        if self.gui:
+            camera = self.config["camera"]
+            bullet.configureDebugVisualizer(bullet.COV_ENABLE_GUI, 0, physicsClientId=client)
+            bullet.resetDebugVisualizerCamera(
+                camera["distance"], camera["yaw"], camera["pitch"], camera["target"],
+                physicsClientId=client,
+            )
+
+    def step(self, steps: int = 1) -> None:
+        """Advance physics by a fixed number of time steps."""
+        if steps < 0:
+            raise ValueError("steps must be nonnegative")
+        if not self.is_connected:
+            raise RuntimeError("Simulation is closed")
+        for _ in range(steps):
+            bullet.stepSimulation(physicsClientId=self.client_id)
+
+    def close(self) -> None:
+        """Disconnect this client. Repeated calls are safe."""
+        if self.is_connected:
+            bullet.disconnect(physicsClientId=self.client_id)
+        self._closed = True
+
+    def __enter__(self) -> Self:
+        return self
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
+        self.close()

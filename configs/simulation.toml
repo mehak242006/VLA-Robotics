@@ -1,0 +1,32 @@
+[physics]
+gravity = [0.0, 0.0, -9.81]
+time_step = 0.004166666666666667
+solver_iterations = 100
+
+[table]
+center_xy = [0.0, 0.0]
+size = [1.2, 0.9, 0.60]
+
+[robot]
+base_xy = [-0.40, 0.0]
+joint_positions = [0.0, -0.55, 0.0, -2.2, 0.0, 1.65, 0.78]
+finger_opening = 0.035
+
+[blocks]
+size = 0.05
+mass = 0.05
+drop_height = 0.03
+position_jitter = 0.015
+seed = 42
+
+[blocks.positions]
+red = [0.02, -0.23]
+green = [0.26, -0.23]
+blue = [0.02, 0.22]
+yellow = [0.26, 0.22]
+
+[camera]
+distance = 1.65
+yaw = 38.0
+pitch = -31.0
+target = [0.0, 0.0, 0.72]
