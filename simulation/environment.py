@@ -10,7 +10,7 @@ import pybullet as bullet
 import pybullet_data
 
 from .objects import BLOCK_COLORS, create_box
-from .robot import load_panda
+from .robot import PandaRobot
 
 
 DEFAULT_CONFIG = Path(__file__).resolve().parents[1] / "configs" / "simulation.toml"
@@ -28,6 +28,14 @@ class SimulationEnvironment:
     ) -> None:
         with Path(config_path).open("rb") as config_file:
             self.config = tomllib.load(config_file)
+        if Path(config_path).resolve() != DEFAULT_CONFIG:
+            with DEFAULT_CONFIG.open("rb") as config_file:
+                defaults = tomllib.load(config_file)["robot"]
+            # Older scene files use their initial pose and opening as defaults.
+            overrides = self.config["robot"]
+            defaults.pop("home_positions")
+            defaults.pop("gripper_opening_width")
+            self.config["robot"] = defaults | overrides
         self.time_step: float = self.config["physics"]["time_step"]
         self.seed = self.config["blocks"]["seed"] if seed is None else seed
         self.gui = gui
@@ -76,10 +84,8 @@ class SimulationEnvironment:
         )
         robot = self.config["robot"]
         base_x, base_y = robot["base_xy"]
-        self.robot_id = load_panda(
-            client, (base_x, base_y, self.table_height),
-            robot["joint_positions"], robot["finger_opening"],
-        )
+        self.robot = PandaRobot(self, (base_x, base_y, self.table_height), robot)
+        self.robot_id = self.robot.body_id
 
         blocks = self.config["blocks"]
         size = blocks["size"]

@@ -1,6 +1,6 @@
 # Vision-Language-Action Robotics
 
-This project aims to let a simulated Franka Panda execute natural-language tabletop manipulation commands. Phase 1 provides a PyBullet scene with a fixed-base Panda, an open gripper, a ground plane, a solid tabletop workspace, and four dynamic colored blocks.
+This project aims to let a simulated Franka Panda execute natural-language tabletop manipulation commands. The PyBullet scene includes a fixed-base Panda, a ground plane, a solid tabletop workspace, and four dynamic colored blocks. Phase 2A adds physics-based joint and gripper control.
 
 ## Install on Windows
 
@@ -29,3 +29,17 @@ The GUI runs until you close the window, press Ctrl+C in PowerShell, or reach an
 Edit `configs/simulation.toml` or pass `--config path\to\simulation.toml` to change the scene. Distances are in meters. Block positions are world-frame XY coordinates. The simulator adds seeded XY jitter and spawns each block slightly above the surface so it falls onto the table. Set `position_jitter = 0.0` for exact XY placement.
 
 For scripted use, create a `SimulationEnvironment` in a `with` block, call `step()` to advance physics, and call `reset()` to rebuild the original scene. `reset(seed=...)` sets the seed for that reset and subsequent resets. The context manager disconnects the client on exit.
+
+## Panda joint and gripper control
+
+```powershell
+python -m examples.joint_control_demo
+python -m examples.joint_control_demo --direct
+python -m pytest -q
+```
+
+The demo prints joint metadata, moves through small joint offsets, opens and closes the gripper, and returns the arm home. In scripts, use `environment.robot` to read arm positions and velocities, move one arm joint by its PyBullet index, move all seven in URDF order, or move home. After a scene reset, obtain the new controller from `environment.robot`.
+
+Arm angles use radians. Gripper width is the combined displacement of both fingers in meters, with a 0–0.08 m range for the bundled Panda. The `[robot]` section of `configs/simulation.toml` sets the initial pose, home pose, open width, motor forces, speeds, position tolerances, and movement timeout. Gripper tolerance applies per finger. Commands advance physics until the joints reach their targets within tolerance. A timeout uses simulated seconds, raises `TimeoutError`, and commands the affected joints to hold their measured positions.
+
+Phase 2A controls joint angles and gripper width. Arbitrary joint targets can contact the robot or scene. Inverse kinematics, collision avoidance, grasping, and pick-and-place are outside this phase.
