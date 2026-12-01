@@ -119,6 +119,8 @@ def detection_masks(shape: tuple[int, int], detections: Sequence[Detection]) -> 
     """Reconstruct full-image binary masks of accepted components by color."""
     masks = {color: np.zeros(shape, dtype=np.uint8) for color in COLORS}
     for detection in detections:
+        if detection.mask is None or detection.color not in masks:
+            continue
         x0, y0, x1, y1 = detection.bbox
         masks[detection.color][y0:y1, x0:x1][detection.mask] = 255
     return masks

@@ -1,4 +1,5 @@
 .venv/
+.venv-neural/
 venv/
 .phase1-python/
 __pycache__/

@@ -260,3 +260,67 @@ The heavy-dropout cohort produced only insufficient-depth failures. In the occlu
 These results measure the current ideal simulator with an accurate tabletop calibration. Visible spans can underestimate width and length at low resolution or under occlusion, and a wrong support height biases the center and height. Arbitrary rotated or tilted shapes remain outside the supported model. Manipulation still uses its existing simulation inputs.
 
 All 97 tests passed on Windows with Python 3.11.9, including all 84 previous tests. The GUI and DIRECT demonstrations each exported four localized blocks, and a separate DIRECT pick-and-place run completed with 1.92 mm horizontal error.
+
+## Pretrained open-vocabulary detection
+
+Phase 4D adds YOLOv8s-Worldv2 with pretrained CLIP ViT-B/32 text embeddings. The small YOLO-World checkpoint pairs a convolutional detector with a text-conditioned detection head. It was selected for prompt-based detection and CPU inference using one PyTorch stack. Prompt embeddings are computed at initialization and reused across frames without gradients. The benchmark uses the official 25.9 MB detector checkpoint and 354.0 MB CLIP checkpoint. Ultralytics provides AGPL-3.0 and Enterprise licensing options. The OpenAI CLIP repository uses the MIT license. Load only trusted local checkpoints. [YOLO-World model documentation](https://docs.ultralytics.com/models/yolo-world/) [Ultralytics licensing](https://www.ultralytics.com/license) [OpenAI CLIP](https://github.com/openai/CLIP)
+
+Use a separate Python 3.11 environment to keep the Phase 4C headless OpenCV install. The neural environment uses Ultralytics 8.3.232 and OpenCV 4.13.0.92, with the matching Torch 2.8.0 and TorchVision 0.23.0 wheels. The Windows CPU Torch wheel downloaded for this run was approximately 619 MB. Allow several GB of disk for the environment, cached wheels, and checkpoints. Verification used an Intel Core Ultra 7 256V, 8 logical processors, 15.7 GiB total RAM, and four PyTorch CPU threads. CUDA was unavailable on this setup. [PyTorch wheel matrix](https://pytorch.org/get-started/previous-versions/)
+
+```powershell
+py -3.11 -m venv .venv-neural
+.\.venv-neural\Scripts\Activate.ps1
+python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install setuptools==80.9.0 wheel
+python -m pip install --no-build-isolation -r requirements-neural.txt
+New-Item -ItemType Directory -Force weights/clip | Out-Null
+curl.exe -fLsS https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8s-worldv2.pt -o weights/yolov8s-worldv2.pt
+curl.exe -fLsS https://openaipublic.azureedge.net/clip/models/40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af/ViT-B-32.pt -o weights/clip/ViT-B-32.pt
+```
+
+On a compatible NVIDIA system, replace the CPU wheel installation with the matching CUDA wheel command in a fresh neural environment. CUDA selection is explicit and returns an error if unavailable. The CPU path below was verified.
+
+```powershell
+python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
+python -m examples.neural_detection_demo --direct --device cuda --novel
+```
+
+```powershell
+$env:OMP_NUM_THREADS = "4"
+python -m examples.neural_detection_demo --direct --device cpu --novel --mode hybrid
+python -m examples.neural_detection_demo --device cpu --novel --mode neural --output-dir outputs/neural-gui
+python -m examples.neural_detection_demo --direct --mode classical
+python -m examples.neural_detection_demo --benchmark --device cpu
+$env:VLA_REAL_NEURAL_TEST = "1"
+python -m pytest -q tests/test_neural_detector.py -k real_pretrained
+Remove-Item Env:VLA_REAL_NEURAL_TEST
+```
+
+`--vocabulary` accepts quoted text prompts, `--model` selects a trusted local YOLO-World checkpoint, and `--confidence` overrides the demo cutoff. [Neural configuration](configs/neural_detection.toml) specifies the default vocabulary, threshold, input size, NMS IoU and hybrid foreground and color thresholds. Demo outputs include RGB, annotations and structured predictions under the ignored `outputs/neural-detection/` directory.
+
+- **Classical** runs the original HSV detector and supports 3D fitting through its existing masks. Its `block` label represents a tabletop heuristic. Semantic category accuracy is unavailable for this mode.
+- **Neural** returns the actual model's boxes, text prompts, semantic labels and pretrained confidence. Color and visible area are unavailable in this mode.
+- **Hybrid** refines only predicted boxes. It back-projects valid depth, removes the calibrated tabletop and selects a centrally supported elevated connected component. Its masks and color fractions are heuristics, separate from neural confidence. Explicit cube predictions are eligible for the existing geometric fit. Other labels can return a median visible-surface position and `unsupported_geometry` status, with physical center and dimensions unset.
+
+The default test suite uses offline mocks and synthetic inputs where appropriate. The opt-in test runs the actual pretrained CPU detector with local weights, and can run without network access after setup. No project-specific training or fine-tuning was performed. A novel object in this benchmark is new to this project's tabletop fixture, and its pretraining exposure is unknown.
+
+### Phase 4D benchmark
+
+Development used seeds 7, 17, and 42. Lower confidence, alternate prompts, tighter crops, and 960-pixel input were tried on those development frames. Default cube predictions remained absent, so the final run used 640-pixel input, a 0.12 confidence cutoff, and class-agnostic NMS at 0.45 IoU. The 36 held-out DIRECT scenes used seeds 400–435 at three RGB resolutions. The six cohorts covered default blocks, wider XY layout jitter, brightness changes, a fixed occlusion strip, novel primitives, and novel colors and sizes. Each mode used the same captured RGB. The evaluator alone used a separate segmentation render and simulator metadata. Boxes were matched greedily by highest IoU at a minimum of 0.50, one prediction per reference regardless of label. Semantic and color accuracy were then calculated over matched boxes.
+
+| Result across 144 visible objects | Classical | Neural | Hybrid |
+| --- | ---: | ---: | ---: |
+| TP / FP / FN | 127 / 5 / 17 | 22 / 0 / 122 | 22 / 0 / 122 |
+| Precision / recall / F1 | 0.962 / 0.882 / 0.920 | 1.000 / 0.153 / 0.265 | 1.000 / 0.153 / 0.265 |
+| Mean matched box IoU | 0.9885 | 0.8633 | 0.9818 |
+| Semantic accuracy on matches | — | 54.5% | 54.5% |
+| Color accuracy on matches | 100% | — | 100% |
+| Mean inference / end-to-end perception time | 8.55 / 11.42 ms | 182.49 / 182.49 ms | 182.49 / 182.83 ms |
+
+The model initialized in 10.07 seconds. Perception timings begin with a captured frame and exclude rendering. Classical center fitting localized 90 of 108 visible cubes with a mean error of 0.636 mm and a maximum error of 2.029 mm. Hybrid had no matched cube boxes, so it produced no cube-center error measurement. Its 22 matched novel regions had conservative visible-surface estimates and no supported physical-center or dimension fit. The independent fit path for an explicit cube prediction is exercised by offline geometry tests.
+
+The neural model correctly recognized 12 of 12 spheres. It matched boxes for 10 of 12 cylinders and labeled all ten as spheres. It missed all 108 cubes and 12 cuboids. Each novel cohort had 11 matched neural boxes out of 24 visible objects. Cups and bottles were vocabulary entries, without reference examples in these fixtures. The classical detector matched 24/24 default, layout, and brightness objects per cohort, 19/24 in the partial cohort, 24/24 novel primitives, and 12/24 novel-color/size objects. Those classical boxes supply color labels, without novel semantic classes. [All Phase 4D benchmark trials](benchmarks/phase4d.json)
+
+These results show sphere recognition and substantial domain mismatch on the synthetic tabletop. The classical baseline remains the reliable choice for the default cubes. Depth refinement can improve an existing box but cannot recover an object the pretrained model missed. Mixed-geometry classical demos report color regions without fitting cube geometry. Camera-driven manipulation remains outside Phase 4D.
+
+The default environment passed 109 tests with one opt-in test skipped, including all 97 prior tests. The opt-in pretrained CPU test passed separately in the neural environment, which reported no broken dependencies. Both GUI neural and DIRECT hybrid demos returned two native boxes on the mixed fixture. A separate DIRECT pick-and-place run in the neural environment completed with 1.92 mm horizontal error. The pinned CLIP package emits a `pkg_resources` deprecation warning during initialization.

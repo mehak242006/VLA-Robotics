@@ -30,16 +30,26 @@ class Detection:
     color: str
     bbox: Box
     centroid: Pixel
-    mask: NDArray[np.bool_]
-    area: int
+    mask: NDArray[np.bool_] | None
+    area: int | None
     frame_id: int | None = None
+    confidence: float | None = None
+    mask_source: str | None = None
+    color_fraction: float | None = None
+    text_prompt: str | None = None
 
     def record(self) -> dict:
         """Return the scalar and geometry fields for JSON export."""
-        return {
+        record = {
             "object_class": self.object_class, "color": self.color, "bbox": self.bbox,
             "centroid": self.centroid, "area": self.area, "frame_id": self.frame_id,
         }
+        if self.confidence is not None:
+            record.update(
+                confidence=self.confidence, mask_source=self.mask_source,
+                color_fraction=self.color_fraction, text_prompt=self.text_prompt,
+            )
+        return record
 
 
 class ObjectDetector(Protocol):

@@ -1,0 +1,15 @@
+weights = "weights/yolov8s-worldv2.pt"
+text_weights = "weights/clip/ViT-B-32.pt"
+device = "cpu"
+confidence = 0.12
+nms_iou = 0.45
+image_size = 640
+prompts = ["cube", "toy block", "rectangular cuboid", "cylinder", "sphere", "cup", "bottle", "wooden cube", "colored cube", "ball"]
+min_foreground_pixels = 12
+foreground_above_table_m = 0.008
+min_color_fraction = 0.60
+min_color_margin = 0.15
+
+[extra_hsv]
+orange = [[[10, 100, 45], [17, 255, 255]]]
+purple = [[[133, 100, 45], [168, 255, 255]]]
