@@ -1,6 +1,6 @@
 # Vision-Language-Action Robotics
 
-This project aims to let a simulated Franka Panda execute natural-language tabletop manipulation commands. The PyBullet scene includes a fixed-base Panda, a ground plane, a solid tabletop workspace, and four dynamic colored blocks. Phase 4B adds an OpenCV color detector for the calibrated camera's RGB images.
+This project aims to let a simulated Franka Panda execute natural-language tabletop manipulation commands. The PyBullet scene includes a fixed-base Panda, a ground plane, a solid tabletop workspace, and four dynamic colored blocks. Phase 4C estimates 3D block centers from calibrated RGB-D observations and the existing RGB detections.
 
 ## Install on Windows
 
@@ -212,4 +212,51 @@ Mean detection time was **7.15 ms**. No attempted scenes had false positives, mi
 
 All 84 tests passed on Windows with Python 3.11.9, including the 66 tests from previous phases. The DIRECT and GUI demos each exported four detections. A separate DIRECT pick-and-place run completed with 1.92 mm horizontal error.
 
-The evaluation covers the current simulated tabletop and fixed camera viewpoint. Shadows and low saturation can suppress detections. Heavy occlusion leaves too few pixels, touching same-color objects can merge, and similarly colored background regions can pass the filters. This phase provides 2D detections. Manipulation continues to use its existing simulation inputs.
+The detection evaluation covers the current simulated tabletop and fixed camera viewpoint. Shadows and low saturation can suppress detections. Heavy occlusion leaves too few pixels, touching same-color objects can merge, and similarly colored background regions can pass the filters.
+
+## RGB-D block localization
+
+```powershell
+python -m examples.localization_demo --direct --seed 42 --point-clouds
+python -m examples.localization_demo --seed 101 --width 320 --height 240 --output-dir outputs/localization-gui
+python -m examples.localization_demo --benchmark
+python -m pytest -q
+```
+
+`RGBDLocalizer.localize(frame, detections)` consumes a synchronized RGB-D frame and detector masks. It checks associated frame IDs, offsets each cropped Boolean mask into its full-image half-open box, and extracts the optical-axis depth at the selected pixels. It rejects non-finite and clipped samples and uses an eroded mask to estimate robust depth and height statistics. A median/MAD gate removes depth outliers. Valid depth fraction counts in-range samples before erosion and robust filtering.
+
+For pixel `(u, v)` and metric optical depth `Z`, the CV camera point is `((u − cx) Z / fx, (v − cy) Z / fy, Z)`. NumPy back-projects all retained pixels in one batch, then applies the calibrated camera-to-world transform. CV camera axes point right, down, and forward. World XYZ and point-cloud coordinates use meters, with +Z up. [Pinhole back-projection reference](https://www.open3d.org/html/python_api/open3d.geometry.PointCloud.html)
+
+The model assumes an upright, axis-aligned cube on a calibrated horizontal tabletop. It finds a supported upper surface from interior world-Z samples, then estimates its X and Y spans from trimmed top samples. The physical center uses the midpoint of those spans and halfway between the observed top and tabletop. Visible-surface centroids and observed point spans are reported separately from estimated dimensions and the supported 3D box. A footprint too narrow relative to the inferred height or clipped by the image is rejected. Yaw is left unset for this cube model.
+
+[Localization settings](configs/localization.toml) set the static tabletop height to **0.60 m**, a minimum of 12 valid depth samples, a minimum valid-depth fraction of 45%, a 1 px mask erosion radius, and a 4 mm top-plane band. They also control robust gates, proportions, and cloud stride. No object-size prior is enabled by default. An optional isotropic `size_prior_m` supplies dimensions after an observed height consistency check, and those estimates are labeled accordingly. The horizontal uncertainty field is a heuristic based on pixel scale and the discrepancy between observed spans and inferred height.
+
+The demo writes untouched `rgb.png`, 2D `detections.png`, reprojected 3D boxes and centers in `annotated.png`, and estimates and failures in `localizations.json`. `--point-clouds` adds per-detection ASCII PLY exports in world meters. The default directory `outputs/localization/` is ignored by Git. `scene_point_cloud(frame, stride=...)` is available for sampling scene-wide depth.
+
+### Phase 4C benchmark
+
+Development used seeds 7, 17, and 42. The clean DIRECT benchmark used **36 held-out scenes**, seeds 200–235, with ±45 mm XY layout jitter, three camera viewpoints, and resolutions of 320 × 240, 480 × 360, and 640 × 480. The evaluator alone uses simulator masks, block centers, and dimensions for scoring. It reuses same-color, one-to-one greedy matching at 2D box IoU ≥ 0.50. Zero-pixel references are reported separately. Error statistics use successful matches, and threshold coverage uses all visible references as the denominator.
+
+| Clean metric | Measured |
+| --- | ---: |
+| Localized / visible references | 144 / 144 |
+| Misses / localization failures / excluded references | 0 / 0 / 0 |
+| Center error, mean / median / RMSE / max | 0.819 / 0.634 / 0.994 / 2.932 mm |
+| Mean horizontal / absolute vertical error | 0.819 / 0.0055 mm |
+| Dimension mean absolute error, X / Y / Z | 2.288 / 1.438 / 0.010 mm |
+| Coverage within 5 / 10 / 20 mm | 100% / 100% / 100% |
+| Mean localization time per frame | 4.36 ms |
+
+Each color localized 36 of 36 references. Mean center errors were red 0.919 mm, blue 0.799 mm, green 0.730 mm, and yellow 0.828 mm. Timing covers localization only.
+
+| Separate stress cohort | Localized / visible | Missed / rejected | Mean / max center error |
+| --- | ---: | ---: | ---: |
+| 1.5 mm Gaussian depth noise and 25% dropout, 9 scenes | 36 / 36 | 0 / 0 | 1.081 / 4.015 mm |
+| 70% depth dropout, 9 scenes | 0 / 36 | 0 / 36 | — |
+| Fixed image-space occlusion strip, 12 scenes | 32 / 48 | 6 / 10 | 1.627 / 6.999 mm |
+
+The heavy-dropout cohort produced only insufficient-depth failures. In the occlusion cohort, 21 references were partly obscured. Five localized, six were missed by detection matching, and ten were rejected for incomplete top footprints. All scene records, per-color summaries, and failed or unmatched objects are in [the benchmark JSON](benchmarks/phase4c.json).
+
+These results measure the current ideal simulator with an accurate tabletop calibration. Visible spans can underestimate width and length at low resolution or under occlusion, and a wrong support height biases the center and height. Arbitrary rotated or tilted shapes remain outside the supported model. Manipulation still uses its existing simulation inputs.
+
+All 97 tests passed on Windows with Python 3.11.9, including all 84 previous tests. The GUI and DIRECT demonstrations each exported four localized blocks, and a separate DIRECT pick-and-place run completed with 1.92 mm horizontal error.

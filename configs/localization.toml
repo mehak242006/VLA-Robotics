@@ -1,0 +1,21 @@
+# Static world-frame tabletop calibration. Set this independently for another table.
+tabletop_z_m = 0.60
+geometry = "upright_axis_aligned_cube"
+min_valid_samples = 12
+min_valid_fraction = 0.45
+mask_erosion_px = 1
+depth_mad_scale = 5.0
+min_depth_gate_m = 0.045
+top_quantile = 0.85
+top_band_m = 0.004
+min_top_samples = 8
+min_top_fraction = 0.35
+extent_trim_fraction = 0.01
+min_height_m = 0.018
+max_height_m = 0.15
+min_extent_to_height = 0.72
+max_extent_to_height = 1.25
+point_stride = 1
+
+# Optional isotropic side-length prior, disabled by default.
+# size_prior_m = 0.05

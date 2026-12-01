@@ -3,37 +3,16 @@
 import math
 from collections.abc import Sequence
 from dataclasses import dataclass
-from numbers import Real
 from typing import TYPE_CHECKING, Self
 
 import numpy as np
 import pybullet as bullet
 from numpy.typing import ArrayLike, NDArray
 
+from .geometry import CameraCalibration, CameraExtrinsics, CameraIntrinsics, RGBDFrame, _number, _vector
+
 if TYPE_CHECKING:
     from simulation.environment import SimulationEnvironment
-
-
-def _number(value: float, name: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, Real):
-        raise ValueError(f"{name} must be a finite number")
-    try:
-        real = float(value)
-    except OverflowError as error:
-        raise ValueError(f"{name} must be a finite number") from error
-    if not math.isfinite(real):
-        raise ValueError(f"{name} must be a finite number")
-    return real
-
-
-def _vector(values: Sequence[float], count: int, name: str) -> tuple[float, ...]:
-    try:
-        values = tuple(values)
-    except TypeError as error:
-        raise ValueError(f"{name} requires {count} finite coordinates") from error
-    if len(values) != count:
-        raise ValueError(f"{name} requires {count} finite coordinates")
-    return tuple(_number(value, name) for value in values)
 
 
 def _validate_clipping(near: float, far: float) -> tuple[float, float]:
@@ -92,105 +71,6 @@ def depth_buffer_to_meters(buffer: ArrayLike, near: float, far: float) -> NDArra
     normalized = raw[valid]
     metric[valid] = near / ((1 - normalized) + (near / far) * normalized)
     return metric
-
-
-@dataclass(frozen=True)
-class CameraIntrinsics:
-    """Pinhole calibration in TinyRenderer pixel-center coordinates."""
-
-    width: int
-    height: int
-    fx: float
-    fy: float
-    cx: float
-    cy: float
-
-    @property
-    def matrix(self) -> NDArray[np.float64]:
-        """Return the 3 × 3 intrinsic matrix."""
-        return np.array(((self.fx, 0, self.cx), (0, self.fy, self.cy), (0, 0, 1)))
-
-
-@dataclass(frozen=True)
-class CameraExtrinsics:
-    """Homogeneous transforms between world and CV camera coordinates."""
-
-    world_to_camera: NDArray[np.float64]
-    camera_to_world: NDArray[np.float64]
-
-    @property
-    def rotation(self) -> NDArray[np.float64]:
-        """Return the world-to-camera rotation."""
-        return self.world_to_camera[:3, :3]
-
-    @property
-    def translation(self) -> NDArray[np.float64]:
-        """Return the world-to-camera translation in meters."""
-        return self.world_to_camera[:3, 3]
-
-
-@dataclass(frozen=True)
-class CameraCalibration:
-    """Project and back-project in the +X right, +Y down, +Z forward frame."""
-
-    intrinsics: CameraIntrinsics
-    extrinsics: CameraExtrinsics
-    near: float
-    far: float
-
-    def project_world(self, point: Sequence[float]) -> tuple[float, float]:
-        """Project a visible-frustum world point to a subpixel (u, v)."""
-        x, y, z = self.world_to_camera(point)
-        self._check_depth(z)
-        k = self.intrinsics
-        return self._check_pixel(k.fx * x / z + k.cx, k.fy * y / z + k.cy)
-
-    def back_project(self, pixel: Sequence[float], depth: float) -> NDArray[np.float64]:
-        """Convert a pixel and optical-axis depth to a CV camera point."""
-        u, v = self._check_pixel(*_vector(pixel, 2, "Pixel"))
-        self._check_depth(depth)
-        k = self.intrinsics
-        return np.array(((u - k.cx) * depth / k.fx, (v - k.cy) * depth / k.fy, depth))
-
-    def camera_to_world(self, point: Sequence[float]) -> NDArray[np.float64]:
-        """Transform a finite CV camera point into the simulator world frame."""
-        return (self.extrinsics.camera_to_world @ (*_vector(point, 3, "Camera point"), 1.0))[:3]
-
-    def world_to_camera(self, point: Sequence[float]) -> NDArray[np.float64]:
-        """Transform a finite simulator world point into the CV camera frame."""
-        return (self.extrinsics.world_to_camera @ (*_vector(point, 3, "World point"), 1.0))[:3]
-
-    def _check_pixel(self, u: float, v: float) -> tuple[float, float]:
-        if not (0 <= u <= self.intrinsics.width - 1 and 0 <= v <= self.intrinsics.height - 1):
-            raise ValueError("Pixel is outside the captured image")
-        return float(u), float(v)
-
-    def _check_depth(self, depth: float) -> None:
-        value = _number(depth, "Depth")
-        if value < min(self.near, float(np.float32(self.near))) or value >= self.far:
-            raise ValueError("Depth must be inside the camera clipping range [near, far)")
-
-
-@dataclass(frozen=True)
-class RGBDFrame:
-    """One synchronized render and its capture metadata."""
-
-    rgb: NDArray[np.uint8]
-    depth_buffer: NDArray[np.float32]
-    depth_m: NDArray[np.float32]
-    calibration: CameraCalibration
-    frame_id: int
-    simulation_time: float
-
-    @property
-    def width(self) -> int:
-        """Return the captured image width in pixels."""
-        return self.calibration.intrinsics.width
-
-    @property
-    def height(self) -> int:
-        """Return the captured image height in pixels."""
-        return self.calibration.intrinsics.height
 
 
 class RGBDCamera:

@@ -11,6 +11,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import pybullet as bullet
+from numpy.typing import NDArray
 
 from perception import CameraConfig, RGBDCamera
 from perception.detector import COLORS, Box, Detection, ObjectDetector, Pixel
@@ -113,7 +114,7 @@ def detection_metrics(predictions: int, references: int, matches: Sequence[Match
 
 
 def reference_render(
-    scene: SimulationEnvironment, camera: RGBDCamera,
+    scene: SimulationEnvironment, camera: RGBDCamera, *, visible_region: NDArray[np.bool_] | None = None,
 ) -> tuple[tuple[Reference, ...], dict[str, str]]:
     """Read visible block masks from a separate render of the unchanged scene."""
     view, projection = camera.render_matrices
@@ -123,6 +124,10 @@ def reference_render(
         flags=bullet.ER_SEGMENTATION_MASK_OBJECT_AND_LINKINDEX, physicsClientId=scene.client_id,
     )
     segmentation = np.asarray(labels, dtype=np.int32).reshape(height, width)
+    if visible_region is not None:
+        if visible_region.dtype != np.bool_ or visible_region.shape != segmentation.shape:
+            raise ValueError("Visibility mask must be Boolean and match the rendered image")
+        segmentation = np.where(visible_region, segmentation, -1)
     references = []
     excluded = {}
     for color, body in scene.block_ids.items():
