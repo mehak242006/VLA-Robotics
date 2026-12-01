@@ -46,6 +46,20 @@ width_tolerance = 0.012
 max_relative_distance = 0.035
 max_relative_drift = 0.015
 
+[placement]
+transport_clearance = 0.13
+transport_preload = 0.004
+approach_clearance = 0.10
+retreat_clearance = 0.12
+horizontal_tolerance = 0.020
+vertical_tolerance = 0.006
+orientation_tolerance = 0.15
+settle_seconds = 0.40
+stability_seconds = 0.15
+max_linear_speed = 0.008
+max_angular_speed = 0.15
+destination_clearance = 0.012
+
 [blocks]
 size = 0.05
 mass = 0.05

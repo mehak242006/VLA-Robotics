@@ -3,7 +3,7 @@
 import math
 import time
 from collections.abc import Iterator, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
 import pybullet as bullet
@@ -13,6 +13,9 @@ from .robot import _finite, _positive
 
 if TYPE_CHECKING:
     from .environment import SimulationEnvironment
+
+
+DOWNWARD: Quaternion = (1.0, 0.0, 0.0, 0.0)
 
 
 @dataclass(frozen=True)
@@ -86,7 +89,7 @@ class GraspController:
         if width > self._robot.max_gripper_width:
             raise ValueError(f"Required opening {width:.3f} m exceeds the gripper limit")
         # A half-turn about world X aims local +Z down and aligns finger travel with world Y.
-        orientation = (1.0, 0.0, 0.0, 0.0)
+        orientation = DOWNWARD
         grasp = (x, y, z + self._offset)
         if grasp[2] - self._tip_overhang <= self._environment.table_height:
             raise ValueError("Grasp would put the fingertips at or below the tabletop")
@@ -166,6 +169,24 @@ class GraspController:
             self._cartesian.move_to(waypoint, plan.orientation)
         self._robot.set_gripper_width(plan.opening_width)
         self._cartesian.move_to(plan.pre_grasp, plan.orientation)
+
+    def relative_object_position(self, body_id: int) -> Position:
+        """Read the block center in the active grasp frame."""
+        self._robot._require_active()
+        return self._relative_position(self._body_position(body_id))
+
+    def check_retention(
+        self, body_id: int, plan: GraspPlan, initial_z: float, reference: Position,
+    ) -> GraspResult:
+        """Reuse the grip criteria to check transport or descent."""
+        self._robot._require_active()
+        measured = self._measure(body_id, initial_z, reference, 0.0, None, None)
+        if self._has_grip(measured, plan):
+            return measured
+        return replace(
+            measured, success=False, failure="retention_failure",
+            reason="Block lost bilateral contact, aperture, or relative position",
+        )
 
     def _body_position(self, body_id: int) -> Position:
         return bullet.getBasePositionAndOrientation(body_id, physicsClientId=self._client)[0]

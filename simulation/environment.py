@@ -12,6 +12,7 @@ import pybullet_data
 from .cartesian import CartesianController
 from .grasp import GraspController
 from .objects import BLOCK_COLORS, create_box
+from .placement import PickPlaceController
 from .robot import PandaRobot
 
 
@@ -41,6 +42,7 @@ class SimulationEnvironment:
             self.config["robot"] = robot_defaults | overrides
             self.config["cartesian"] = defaults["cartesian"] | self.config.get("cartesian", {})
             self.config["grasp"] = defaults["grasp"] | self.config.get("grasp", {})
+            self.config["placement"] = defaults["placement"] | self.config.get("placement", {})
             self.config["blocks"] = defaults["blocks"] | self.config["blocks"]
         self.time_step: float = self.config["physics"]["time_step"]
         self.seed = self.config["blocks"]["seed"] if seed is None else seed
@@ -70,6 +72,7 @@ class SimulationEnvironment:
         client = self.client_id
         physics = self.config["physics"]
         bullet.resetSimulation(physicsClientId=client)
+        self._steps = 0
         bullet.setAdditionalSearchPath(pybullet_data.getDataPath(), physicsClientId=client)
         bullet.setGravity(*physics["gravity"], physicsClientId=client)
         bullet.setPhysicsEngineParameter(
@@ -97,6 +100,7 @@ class SimulationEnvironment:
             self.robot, client, base_position, self.config["cartesian"]
         )
         self.grasp = GraspController(self)
+        self.pick_place = PickPlaceController(self)
 
         blocks = self.config["blocks"]
         size = blocks["size"]
@@ -133,6 +137,12 @@ class SimulationEnvironment:
             raise RuntimeError("Simulation is closed")
         for _ in range(steps):
             bullet.stepSimulation(physicsClientId=self.client_id)
+            self._steps += 1
+
+    @property
+    def simulation_time(self) -> float:
+        """Return the simulated seconds elapsed since the last scene reset."""
+        return self._steps * self.time_step
 
     def close(self) -> None:
         """Disconnect this client. Repeated calls are safe."""

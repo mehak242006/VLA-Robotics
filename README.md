@@ -1,6 +1,6 @@
 # Vision-Language-Action Robotics
 
-This project aims to let a simulated Franka Panda execute natural-language tabletop manipulation commands. The PyBullet scene includes a fixed-base Panda, a ground plane, a solid tabletop workspace, and four dynamic colored blocks. Phase 3A adds physics-based top-down grasping and lifting on top of existing joint, gripper, and Cartesian control.
+This project aims to let a simulated Franka Panda execute natural-language tabletop manipulation commands. The PyBullet scene includes a fixed-base Panda, a ground plane, a solid tabletop workspace, and four dynamic colored blocks. Phase 3B adds physics-based tabletop pick-and-place on top of joint, Cartesian, and grasp control.
 
 ## Install on Windows
 
@@ -100,4 +100,40 @@ The benchmark ran in DIRECT mode on Windows with Python 3.11.9. It attempted all
 | IK or motion failures | 0 |
 | Attempts with unexpected robot contact | 0 |
 
-The measurements apply to upright, axis-aligned blocks in the default tabletop layouts. The approach assumes clearance around the block. Arbitrary commands can collide, and the controller does not plan destination placement or recover a dropped block.
+The grasp measurements apply to upright, axis-aligned blocks in the default tabletop layouts. The approach assumes clearance around the block.
+
+## Tabletop pick-and-place
+
+```powershell
+python -m examples.pick_place_demo --block yellow --seed 42
+python -m examples.pick_place_demo --direct --block red --seed 7 --destination 0.14 -0.10 --yaw 0.17
+python -m examples.pick_place_demo --benchmark
+python -m examples.pick_place_demo --benchmark --output outputs/phase3b.json
+python -m pytest -q
+```
+
+The source position and destination describe the **block center** in world meters. Pass destination X and Y to derive the supported center height from the tabletop and block height. An explicit Z must match that height (0.625 m for the default scene). The demo selects a clear, reachable destination when coordinates are omitted. Optional yaw is an absolute world-Z rotation in radians for an upright block. The source grasp still assumes an upright, approximately axis-aligned block.
+
+`environment.pick_place.planner` computes the nominal placement pose, release pose above the surface, transport height, and retreat pose for the `panda_grasptarget` frame. It checks whether the rotated block footprint fits on the table and clears other block estimates. The simulator adapter supplies ground-truth block bounds and poses for validation and evaluation. The demo and benchmark also use simulator ground truth for temporary source localization. The planner can accept estimates from a future perception module.
+
+`environment.pick_place.pick_and_place(body_id, source_position, dimensions, destination, yaw=None)` checks endpoint IK before grasping. It lifts to the planned transport height, moves through waypoints, descends, opens the physical fingers, lets the block settle, and retreats. During transport and descent, it reuses the bilateral force, aperture, and relative-drift checks after each waypoint. A symmetric aperture target 4 mm below the measured grasp width limits asymmetric finger travel while keeping the 4 N cap per finger.
+
+Success requires table support, no robot contact, linear speed of at most 8 mm/s, and angular speed of at most 0.15 rad/s throughout the 0.15 s verification window after retreat. The final center must be within 20 mm horizontally and 6 mm vertically of the request. When yaw is requested, the full orientation error must be at most 0.15 rad. The result includes position errors, contact and retention measurements, simulated time, wall-clock time, and the stage and reason for failures.
+
+### Phase 3B benchmark
+
+The final DIRECT benchmark attempted every color in four fresh layouts (seeds 7, 42, 101, and 137). It used four fixed destination centers in XY, horizontal transport distances of 171–399 mm, 180 initial settling steps per scene, and the default verification tolerances. No yaw was requested for the benchmark. The contact monitor checked robot contacts every physics step and excluded fingertip contact with the selected block and base contact with the table. Timings cover the pick-and-place call, including validation and settling.
+
+| Metric | Result |
+| --- | ---: |
+| Successful placements | 16/16 (100%) |
+| Mean / median / max Euclidean error | 1.65 / 1.86 / 2.02 mm |
+| Mean / median / max horizontal error | 1.65 / 1.86 / 2.02 mm |
+| Grasp, retention, release, or placement-tolerance failures | 0 each |
+| IK or motion failures | 0 |
+| Attempts with unexpected robot contact | 0 |
+| Mean execution duration | 9.72 s simulated / 1.37 s wall clock |
+
+The initial run before adding the transport preload placed 10 of 16 blocks. Six exceeded the 15 mm retention drift limit during descent. The final run repeated all 16 combinations with the same drift limit and finger force cap. See [the recorded final trials](benchmarks/phase3b.json) for each requested and measured position, contact count, and timing.
+
+The planner screens destinations and sets a transport clearance for the tabletop scene. It does not provide general collision avoidance, stacking, or retries after failure. Retention is sampled at waypoints, and arbitrary paths or yaw changes can still slip or collide.
