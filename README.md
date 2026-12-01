@@ -1,6 +1,6 @@
 # Vision-Language-Action Robotics
 
-This project aims to let a simulated Franka Panda execute natural-language tabletop manipulation commands. The PyBullet scene includes a fixed-base Panda, a ground plane, a solid tabletop workspace, and four dynamic colored blocks. Phase 3B adds physics-based tabletop pick-and-place on top of joint, Cartesian, and grasp control.
+This project aims to let a simulated Franka Panda execute natural-language tabletop manipulation commands. The PyBullet scene includes a fixed-base Panda, a ground plane, a solid tabletop workspace, and four dynamic colored blocks. Phase 4A adds a calibrated RGB-D camera to the existing tabletop pick-and-place simulator.
 
 ## Install on Windows
 
@@ -137,3 +137,41 @@ The final DIRECT benchmark attempted every color in four fresh layouts (seeds 7,
 The initial run before adding the transport preload placed 10 of 16 blocks. Six exceeded the 15 mm retention drift limit during descent. The final run repeated all 16 combinations with the same drift limit and finger force cap. See [the recorded final trials](benchmarks/phase3b.json) for each requested and measured position, contact count, and timing.
 
 The planner screens destinations and sets a transport clearance for the tabletop scene. It does not provide general collision avoidance, stacking, or retries after failure. Retention is sampled at waypoints, and arbitrary paths or yaw changes can still slip or collide.
+
+## RGB-D observation
+
+```powershell
+python -m examples.camera_demo --direct --seed 42 --verify
+python -m examples.camera_demo --seed 101 --width 320 --height 240 --output-dir outputs/camera-gui --verify
+python -m pytest -q
+```
+
+`perception.RGBDCamera(scene)` observes the existing PyBullet client. One `capture()` call supplies RGB, raw depth, metric depth, calibration, frame ID, dimensions, and simulation time from one render. The camera can be used across scene resets. Frame IDs increase for the life of the camera, while the simulation timestamp restarts at reset. Closing the camera leaves the simulation client open.
+
+The `[rgbd_camera]` section of `configs/simulation.toml` configures the fixed external camera. Its defaults are 640 × 480, a 55° vertical field of view, and 0.10–2.50 m clipping planes. The eye, look-at target, and up vector are world-frame values. The separate `[camera]` section controls the interactive GUI view. TinyRenderer runs on the CPU in both GUI and DIRECT modes. [PyBullet rendering guide](https://github.com/bulletphysics/bullet3/blob/master/docs/pybullet_quickstart_guide/PyBulletQuickstartGuide.md.html)
+
+Images use top-left origin and `(u, v) = (column, row)`. RGB is an `H × W × 3` uint8 array. When passing it to an OpenCV operation that expects BGR, convert with `cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)`. Raw and metric depth are `H × W` float32 arrays.
+
+The calibration uses CV camera axes **+X right, +Y down, +Z forward**. PyBullet stores its OpenGL view matrix in column-major order. Converting it to world-to-CV-camera coordinates flips the OpenGL Y and Z axes. Extrinsics expose that transform, its inverse, and the world-to-camera rotation and translation. Intrinsics expose `fx`, `fy`, `cx`, `cy`, dimensions, and the 3 × 3 matrix. TinyRenderer samples integer viewport coordinates and flips the rows before returning them, giving principal point `(width / 2, height / 2 − 1)` for this renderer. [TinyRenderer viewport and sampling](https://github.com/bulletphysics/bullet3/blob/master/examples/TinyRenderer/our_gl.cpp) [TinyRenderer row flip](https://github.com/bulletphysics/bullet3/blob/master/examples/SharedMemory/plugins/tinyRendererPlugin/TinyRendererVisualShapeConverter.cpp)
+
+For normalized depth buffer value `d`, near plane `n`, and far plane `f`, metric depth is `n * f / (f - (f - n) * d)`. It measures camera-space **Z in meters**. Zero maps to the near plane. Far-plane or background values of one, non-finite values, and out-of-range samples become NaN. `project_world()`, `back_project()`, and `camera_to_world()` support point geometry using the same calibration. [PyBullet depth conversion reference](https://github.com/bulletphysics/bullet3/blob/master/examples/pybullet/examples/getCameraImageTest.py)
+
+The demo writes `rgb.png`, `depth_m.npy`, `depth_preview.png`, and `calibration.json` to the ignored `outputs/camera/` directory by default. The preview uses a per-frame grayscale stretch with nearer valid pixels brighter and invalid pixels black. Use the NPY file for numerical depth. It preserves float32 values and NaNs.
+
+### Calibration verification
+
+`--verify` compares the pinhole projection to an independent calculation from the configured camera pose and FOV. It checks three tabletop points and the tops of four blocks. PyBullet collision rays supply the visible surface reference at the sampled pixels. The color check compares the RGB value to the known material at each block reference pixel. Production frames contain no segmentation masks or simulator object coordinates.
+
+| Maximum error, seed 42 at 640 × 480 in DIRECT mode | Measured |
+| --- | ---: |
+| Projection | 0.00000865 px |
+| World → pixel → world round trip | 0.000102 mm |
+| Transform inverse residual | 2.22 × 10⁻¹⁶ |
+| Optical depth on the tabletop | 0.00133 mm |
+| Optical depth on block surfaces | 0.00094 mm |
+| Reconstructed world surface position | 0.00151 mm |
+| Normalized RGB channel difference at paired block pixels | 0.00517 |
+
+These checks measure agreement within the ideal simulator at seven visible surface samples. The camera has a fixed pose and omits sensor noise and lens distortion. Verification requires visible reference surfaces. Object detection, localization from images, and camera-driven manipulation are outside this phase.
+
+Phase 4A verification on Windows with Python 3.11.9 passed all 66 DIRECT-mode tests, including all 47 prior tests. The camera demo exported valid files at 640 × 480 in DIRECT and 320 × 240 in GUI mode. A separate DIRECT pick-and-place run also completed with 1.92 mm horizontal placement error.

@@ -81,3 +81,14 @@ distance = 1.65
 yaw = 38.0
 pitch = -31.0
 target = [0.0, 0.0, 0.72]
+
+[rgbd_camera]
+width = 640
+height = 480
+vertical_fov = 55.0
+near = 0.10
+far = 2.5
+position = [0.36, -0.12, 1.94]
+target = [0.04, 0.0, 0.60]
+up = [0.0, 1.0, 0.0]
+renderer = "tiny"

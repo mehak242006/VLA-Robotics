@@ -44,6 +44,7 @@ class SimulationEnvironment:
             self.config["grasp"] = defaults["grasp"] | self.config.get("grasp", {})
             self.config["placement"] = defaults["placement"] | self.config.get("placement", {})
             self.config["blocks"] = defaults["blocks"] | self.config["blocks"]
+            self.config["rgbd_camera"] = defaults["rgbd_camera"] | self.config.get("rgbd_camera", {})
         self.time_step: float = self.config["physics"]["time_step"]
         self.seed = self.config["blocks"]["seed"] if seed is None else seed
         self.gui = gui

@@ -1,2 +1,4 @@
 pybullet==3.2.7
 pytest==8.3.5
+numpy==2.4.6
+Pillow==12.2.0
