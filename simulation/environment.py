@@ -10,6 +10,7 @@ import pybullet as bullet
 import pybullet_data
 
 from .cartesian import CartesianController
+from .grasp import GraspController
 from .objects import BLOCK_COLORS, create_box
 from .robot import PandaRobot
 
@@ -39,6 +40,8 @@ class SimulationEnvironment:
             robot_defaults.pop("gripper_opening_width")
             self.config["robot"] = robot_defaults | overrides
             self.config["cartesian"] = defaults["cartesian"] | self.config.get("cartesian", {})
+            self.config["grasp"] = defaults["grasp"] | self.config.get("grasp", {})
+            self.config["blocks"] = defaults["blocks"] | self.config["blocks"]
         self.time_step: float = self.config["physics"]["time_step"]
         self.seed = self.config["blocks"]["seed"] if seed is None else seed
         self.gui = gui
@@ -93,6 +96,7 @@ class SimulationEnvironment:
         self.cartesian = CartesianController(
             self.robot, client, base_position, self.config["cartesian"]
         )
+        self.grasp = GraspController(self)
 
         blocks = self.config["blocks"]
         size = blocks["size"]
@@ -104,6 +108,13 @@ class SimulationEnvironment:
             spawn_xy = (x + rng.uniform(-jitter, jitter), y + rng.uniform(-jitter, jitter))
             self.block_ids[color] = create_box(
                 client, (size, size, size), (*spawn_xy, spawn_z), rgba, blocks["mass"],
+            )
+            bullet.changeDynamics(
+                self.block_ids[color], -1,
+                lateralFriction=blocks["lateral_friction"],
+                spinningFriction=blocks["spinning_friction"],
+                rollingFriction=blocks["rolling_friction"],
+                physicsClientId=client,
             )
 
         if self.gui:

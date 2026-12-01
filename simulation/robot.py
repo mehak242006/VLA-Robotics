@@ -151,6 +151,14 @@ class PandaRobot:
         """Move the fingers to their minimum width."""
         self.set_gripper_width(self.min_gripper_width, timeout=timeout)
 
+    def command_gripper_width(self, width: float) -> None:
+        """Set a bounded finger motor target without waiting for obstructed travel."""
+        targets = self._finger_targets(width)
+        self._require_active()
+        self._targets = targets
+        for joint, position in targets.items():
+            self._set_motor(joint, position)
+
     def wait_for_motion(
         self, *, tolerance: float | None = None, timeout: float | None = None,
     ) -> None:

@@ -18,21 +18,40 @@ position_tolerance = 0.005
 movement_timeout = 8.0
 gripper_opening_width = 0.08
 gripper_speed = 0.08
-gripper_force = 12.0
+gripper_force = 4.0
 gripper_tolerance = 0.0005
 
 [cartesian]
 end_effector_link = "panda_grasptarget"
-workspace_min = [-0.42, -0.40, 0.70]
+workspace_min = [-0.42, -0.40, 0.62]
 workspace_max = [0.43, 0.40, 1.37]
 ik_max_iterations = 300
 ik_residual_threshold = 0.00001
 position_tolerance = 0.008
 orientation_tolerance = 0.025
 
+[grasp]
+approach_clearance = 0.12
+grasp_center_offset = 0.005
+fingertip_overhang = 0.00725
+opening_clearance = 0.024
+waypoint_spacing = 0.025
+lift_height = 0.13
+minimum_lift_fraction = 0.8
+close_seconds = 0.65
+hold_seconds = 0.35
+release_clearance = 0.008
+minimum_finger_force = 0.3
+width_tolerance = 0.012
+max_relative_distance = 0.035
+max_relative_drift = 0.015
+
 [blocks]
 size = 0.05
 mass = 0.05
+lateral_friction = 0.65
+spinning_friction = 0.005
+rolling_friction = 0.001
 drop_height = 0.03
 position_jitter = 0.015
 seed = 42

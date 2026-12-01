@@ -1,6 +1,6 @@
 # Vision-Language-Action Robotics
 
-This project aims to let a simulated Franka Panda execute natural-language tabletop manipulation commands. The PyBullet scene includes a fixed-base Panda, a ground plane, a solid tabletop workspace, and four dynamic colored blocks. It supports physics-based joint and gripper control, and Phase 2B adds forward and inverse kinematics and Cartesian end-effector goals.
+This project aims to let a simulated Franka Panda execute natural-language tabletop manipulation commands. The PyBullet scene includes a fixed-base Panda, a ground plane, a solid tabletop workspace, and four dynamic colored blocks. Phase 3A adds physics-based top-down grasping and lifting on top of existing joint, gripper, and Cartesian control.
 
 ## Install on Windows
 
@@ -65,4 +65,39 @@ The `[cartesian]` settings define the link, world-space bounding box, solver ite
 | (−0.08, 0.15, 1.06) m | 2.084 mm | 0.000240 rad |
 | Relative (+0.04, −0.06, +0.03) m | 3.332 mm | 0.000358 rad |
 
-These measurements are from the default Windows demo in GUI and DIRECT modes. The numerical solver can fail to converge to a reachable pose, especially near joint limits or singularities. The workspace box screens endpoints. Cartesian goals use joint-space interpolation, so the end-effector path can curve and arbitrary commands can cause contact. This phase covers pose control. Collision avoidance, grasping and pick-and-place remain future work.
+These measurements are from the Phase 2B Windows demo in GUI and DIRECT modes. The numerical solver can fail to converge to a reachable pose, especially near joint limits or singularities. The workspace box screens endpoints. Cartesian goals use joint-space interpolation, so the end-effector path can curve and arbitrary commands can cause contact.
+
+## Physics-based grasping and lifting
+
+```powershell
+python -m examples.grasping_demo --block yellow --seed 101 --lift-height 0.14
+python -m examples.grasping_demo --direct --block blue --seed 7
+python -m examples.grasping_demo --benchmark
+python -m pytest -q
+```
+
+`environment.grasp.plan(position, dimensions)` accepts an estimated world-frame block center and XYZ dimensions. It aims the `panda_grasptarget` frame down, aligns the finger closing axis with world Y, and adds 24 mm to the estimated width for approach clearance. The pre-grasp clears the block's estimated top. The grasp frame ends 5 mm above the block center, accounting for the fingertips extending about 7.25 mm past that frame. The planner checks the endpoints against the workspace box and checks that the planned fingertips clear the table.
+
+`grasp_and_lift(body_id, position, dimensions)` opens the fingers, moves to pre-grasp, and descends through Cartesian goals spaced at most 25 mm apart. Both finger motors then close against the block and settle for 0.65 simulated seconds. The arm lifts with the same waypoint spacing. Grasp forces come from physical finger contact and friction. The demo lowers a verified grasp near the original surface, opens the fingers, and returns home.
+
+The blocks weigh 50 g. Their lateral, spinning, and rolling friction coefficients are 0.65, 0.005, and 0.001. The Panda retains its URDF finger friction settings. The finger motor cap is 4 N per finger, below the 20 N URDF limit, with adequate margin for the block's roughly 0.49 N weight. Physics runs at 240 Hz with 100 solver iterations. Parameters are in `configs/simulation.toml`.
+
+Verification requires at least 0.3 N normal force on each finger, aperture within 12 mm of the estimated width, a block center within 35 mm of the grasp frame, and at most 15 mm of relative drift after closure. These checks run after each lift waypoint and at every physics step during the 0.35 s hold. The block must reach and maintain at least 80% of the requested lift above its starting height. The result reports measurements and a reason when validation, IK, motion, contact, or retention fails.
+
+The demo and benchmark use simulator ground truth for temporary localization. The planner depends only on estimates. Verification currently uses PyBullet contacts and block poses. A later perception phase can supply image-based estimates and supplement that verification.
+
+### Measured grasp benchmark
+
+The benchmark ran in DIRECT mode on Windows with Python 3.11.9. It attempted all four colors at seeds 7, 42, and 101. Each attempt used a fresh scene with up to ±15 mm seeded XY jitter and 180 settling steps. The requested lift was 130 mm, with a 104 mm minimum for success and a 0.35 s hold. The benchmark checked robot contacts at every physics step. It excluded fingertip contact with the selected block and base contact with the table.
+
+| Metric | Result |
+| --- | ---: |
+| Attempts | 12 |
+| Successful grasps | 12 (100%) |
+| Measured lift range | 129.6–129.8 mm |
+| Final block drift relative to gripper | 0.38–2.11 mm |
+| Retention failures | 0 |
+| IK or motion failures | 0 |
+| Attempts with unexpected robot contact | 0 |
+
+The measurements apply to upright, axis-aligned blocks in the default tabletop layouts. The approach assumes clearance around the block. Arbitrary commands can collide, and the controller does not plan destination placement or recover a dropped block.
