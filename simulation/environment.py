@@ -9,6 +9,7 @@ from typing import Self
 import pybullet as bullet
 import pybullet_data
 
+from .cartesian import CartesianController
 from .objects import BLOCK_COLORS, create_box
 from .robot import PandaRobot
 
@@ -30,12 +31,14 @@ class SimulationEnvironment:
             self.config = tomllib.load(config_file)
         if Path(config_path).resolve() != DEFAULT_CONFIG:
             with DEFAULT_CONFIG.open("rb") as config_file:
-                defaults = tomllib.load(config_file)["robot"]
+                defaults = tomllib.load(config_file)
             # Older scene files use their initial pose and opening as defaults.
             overrides = self.config["robot"]
-            defaults.pop("home_positions")
-            defaults.pop("gripper_opening_width")
-            self.config["robot"] = defaults | overrides
+            robot_defaults = defaults["robot"]
+            robot_defaults.pop("home_positions")
+            robot_defaults.pop("gripper_opening_width")
+            self.config["robot"] = robot_defaults | overrides
+            self.config["cartesian"] = defaults["cartesian"] | self.config.get("cartesian", {})
         self.time_step: float = self.config["physics"]["time_step"]
         self.seed = self.config["blocks"]["seed"] if seed is None else seed
         self.gui = gui
@@ -84,8 +87,12 @@ class SimulationEnvironment:
         )
         robot = self.config["robot"]
         base_x, base_y = robot["base_xy"]
-        self.robot = PandaRobot(self, (base_x, base_y, self.table_height), robot)
+        base_position = (base_x, base_y, self.table_height)
+        self.robot = PandaRobot(self, base_position, robot)
         self.robot_id = self.robot.body_id
+        self.cartesian = CartesianController(
+            self.robot, client, base_position, self.config["cartesian"]
+        )
 
         blocks = self.config["blocks"]
         size = blocks["size"]

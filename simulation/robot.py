@@ -13,6 +13,9 @@ if TYPE_CHECKING:
     from .environment import SimulationEnvironment
 
 
+PANDA_URDF = "franka_panda/panda.urdf"
+
+
 @dataclass(frozen=True)
 class JointInfo:
     """Joint metadata from the loaded URDF, in radians or meters."""
@@ -32,9 +35,15 @@ class JointInfo:
 
 
 def _finite(value: float, label: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, Real) or not math.isfinite(value):
+    if isinstance(value, bool) or not isinstance(value, Real):
         raise ValueError(f"{label} must be a finite number")
-    return float(value)
+    try:
+        number = float(value)
+    except OverflowError as error:
+        raise ValueError(f"{label} must be a finite number") from error
+    if not math.isfinite(number):
+        raise ValueError(f"{label} must be a finite number")
+    return number
 
 
 def _positive(value: float, label: str) -> float:
@@ -56,7 +65,7 @@ class PandaRobot:
         self._environment = environment
         self._client = environment.client_id
         self.body_id = bullet.loadURDF(
-            "franka_panda/panda.urdf", basePosition=base_position,
+            PANDA_URDF, basePosition=base_position,
             useFixedBase=True, physicsClientId=self._client,
         )
         joints = []
@@ -191,17 +200,23 @@ class PandaRobot:
             if self._environment.gui:
                 time.sleep(step_time)
 
+        self._hold_positions(joints, positions)
+        raise TimeoutError(f"Panda movement did not reach its target within {timeout:g} simulated seconds")
+
+    def _hold_positions(self, joints: Sequence[JointInfo], positions: Sequence[float]) -> None:
         self._targets = {
             joint: min(joint.upper_limit, max(joint.lower_limit, position))
             for joint, position in zip(joints, positions)
         }
         for joint, position in self._targets.items():
             self._set_motor(joint, position)
-        raise TimeoutError(f"Panda movement did not reach its target within {timeout:g} simulated seconds")
 
-    def _states(self, joints: Sequence[JointInfo]) -> tuple:
+    def _require_active(self) -> None:
         if not self._environment.is_connected or self._environment.robot is not self:
             raise RuntimeError("Panda controller belongs to a closed or reset simulation scene")
+
+    def _states(self, joints: Sequence[JointInfo]) -> tuple:
+        self._require_active()
         return bullet.getJointStates(
             self.body_id, [joint.index for joint in joints], physicsClientId=self._client,
         )

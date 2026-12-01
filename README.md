@@ -1,6 +1,6 @@
 # Vision-Language-Action Robotics
 
-This project aims to let a simulated Franka Panda execute natural-language tabletop manipulation commands. The PyBullet scene includes a fixed-base Panda, a ground plane, a solid tabletop workspace, and four dynamic colored blocks. Phase 2A adds physics-based joint and gripper control.
+This project aims to let a simulated Franka Panda execute natural-language tabletop manipulation commands. The PyBullet scene includes a fixed-base Panda, a ground plane, a solid tabletop workspace, and four dynamic colored blocks. It supports physics-based joint and gripper control, and Phase 2B adds forward and inverse kinematics and Cartesian end-effector goals.
 
 ## Install on Windows
 
@@ -42,4 +42,27 @@ The demo prints joint metadata, moves through small joint offsets, opens and clo
 
 Arm angles use radians. Gripper width is the combined displacement of both fingers in meters, with a 0–0.08 m range for the bundled Panda. The `[robot]` section of `configs/simulation.toml` sets the initial pose, home pose, open width, motor forces, speeds, position tolerances, and movement timeout. Gripper tolerance applies per finger. Commands advance physics until the joints reach their targets within tolerance. A timeout uses simulated seconds, raises `TimeoutError`, and commands the affected joints to hold their measured positions.
 
-Phase 2A controls joint angles and gripper width. Arbitrary joint targets can contact the robot or scene. Inverse kinematics, collision avoidance, grasping, and pick-and-place are outside this phase.
+## Cartesian end-effector control
+
+```powershell
+python -m examples.cartesian_control_demo
+python -m examples.cartesian_control_demo --direct
+python -m pytest -q
+```
+
+Use `environment.cartesian` for Cartesian commands. `get_pose()` reads forward kinematics from the URDF link frame in PyBullet. The default frame is `panda_grasptarget`, a fixed frame 0.105 m along the local +Z axis from `panda_hand`. `panda_hand` is the hand frame and `panda_link8` is the upstream wrist flange. Positions and relative offsets use world axes in meters. Orientations are unit quaternions in XYZW order and express the link’s rotation in the world frame.
+
+`solve_ik(position, orientation=None)` returns seven arm angles in URDF order. The numerical solver starts from the current joint configuration, which also serves as its rest pose unless `ik_rest_positions` is set under `[cartesian]`. PyBullet solves in a temporary DIRECT client, where the controller applies the URDF limits and validates the candidate with forward kinematics. Solving leaves the active simulation state intact.
+
+`move_to(position, orientation=None)` and `move_by(displacement, orientation=None)` use the existing smooth joint motors and verify the measured end pose. When orientation is omitted, the solver is free to choose it. `position_error()` reports Euclidean error in meters and `target_reached()` checks the configured tolerances. A move returns the measured pose and errors. On a timeout or a measured miss, the controller commands the affected joints to hold their measured positions and reports the pose error.
+
+The `[cartesian]` settings define the link, world-space bounding box, solver iteration limit, residual threshold and acceptance tolerances. By default the controller accepts at most 8 mm of position error and 0.025 rad of orientation error. If you move the table or robot base in a custom scene, update the world-space bounds to match.
+
+| Default-scene demo goal | Position error | Orientation error |
+| --- | ---: | ---: |
+| (0.03, −0.10, 1.02) m | 3.369 mm | Unconstrained |
+| (0.10, 0.09, 0.99) m | 5.180 mm | 0.004274 rad |
+| (−0.08, 0.15, 1.06) m | 2.084 mm | 0.000240 rad |
+| Relative (+0.04, −0.06, +0.03) m | 3.332 mm | 0.000358 rad |
+
+These measurements are from the default Windows demo in GUI and DIRECT modes. The numerical solver can fail to converge to a reachable pose, especially near joint limits or singularities. The workspace box screens endpoints. Cartesian goals use joint-space interpolation, so the end-effector path can curve and arbitrary commands can cause contact. This phase covers pose control. Collision avoidance, grasping and pick-and-place remain future work.

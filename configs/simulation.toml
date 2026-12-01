@@ -21,6 +21,15 @@ gripper_speed = 0.08
 gripper_force = 12.0
 gripper_tolerance = 0.0005
 
+[cartesian]
+end_effector_link = "panda_grasptarget"
+workspace_min = [-0.42, -0.40, 0.70]
+workspace_max = [0.43, 0.40, 1.37]
+ik_max_iterations = 300
+ik_residual_threshold = 0.00001
+position_tolerance = 0.008
+orientation_tolerance = 0.025
+
 [blocks]
 size = 0.05
 mass = 0.05
