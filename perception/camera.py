@@ -249,6 +249,11 @@ class RGBDCamera:
         self._next_frame_id += 1
         return frame
 
+    @property
+    def render_matrices(self) -> tuple[tuple[float, ...], tuple[float, ...]]:
+        """Return the column-major PyBullet view and projection matrices."""
+        return self._view, self._projection
+
     def close(self) -> None:
         """Disable this camera. The simulation retains ownership of its client."""
         self._closed = True

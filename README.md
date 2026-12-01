@@ -1,6 +1,6 @@
 # Vision-Language-Action Robotics
 
-This project aims to let a simulated Franka Panda execute natural-language tabletop manipulation commands. The PyBullet scene includes a fixed-base Panda, a ground plane, a solid tabletop workspace, and four dynamic colored blocks. Phase 4A adds a calibrated RGB-D camera to the existing tabletop pick-and-place simulator.
+This project aims to let a simulated Franka Panda execute natural-language tabletop manipulation commands. The PyBullet scene includes a fixed-base Panda, a ground plane, a solid tabletop workspace, and four dynamic colored blocks. Phase 4B adds an OpenCV color detector for the calibrated camera's RGB images.
 
 ## Install on Windows
 
@@ -172,6 +172,44 @@ The demo writes `rgb.png`, `depth_m.npy`, `depth_preview.png`, and `calibration.
 | Reconstructed world surface position | 0.00151 mm |
 | Normalized RGB channel difference at paired block pixels | 0.00517 |
 
-These checks measure agreement within the ideal simulator at seven visible surface samples. The camera has a fixed pose and omits sensor noise and lens distortion. Verification requires visible reference surfaces. Object detection, localization from images, and camera-driven manipulation are outside this phase.
+These checks measure agreement within the ideal simulator at seven visible surface samples. The camera has a fixed pose and omits sensor noise and lens distortion. Verification requires visible reference surfaces.
 
 Phase 4A verification on Windows with Python 3.11.9 passed all 66 DIRECT-mode tests, including all 47 prior tests. The camera demo exported valid files at 640 × 480 in DIRECT and 320 × 240 in GUI mode. A separate DIRECT pick-and-place run also completed with 1.92 mm horizontal placement error.
+
+## RGB block detection
+
+```powershell
+python -m pip install -r requirements.txt
+python -m examples.detection_demo --direct --seed 42 --masks
+python -m examples.detection_demo --seed 101 --width 320 --height 240 --output-dir outputs/detection-gui
+python -m examples.detection_demo --benchmark
+python -m pytest -q
+```
+
+`HSVBlockDetector.detect(rgb, frame_id=...)` accepts an `H × W × 3` uint8 RGB image. It converts RGB to OpenCV HSV, thresholds red, blue, green, and yellow, removes small noise with morphological opening and closing, and filters connected components by area, bounding-box fill, and aspect ratio. The red mask combines two ranges at either end of the 0–179 hue scale. Each separated component can produce a detection, including multiple objects of one color. This is a classical threshold-based detector with no training or learned weights. [OpenCV color conversion](https://docs.opencv.org/4.x/d8/d01/group__imgproc__color__conversions.html)
+
+[Detector settings](configs/detection.toml) store the inclusive HSV bands, a minimum area of 35 pixels scaled from 640 × 480, a maximum area of 8% of the frame, a minimum fill of 0.40, and a minimum short-to-long side ratio of 0.30. Defaults use one opening and one closing iteration with a 3 × 3 kernel.
+
+Each detection provides the `block` class, color, half-open `(x_min, y_min, x_max, y_max)` pixel box, a floating-point visible-pixel centroid `(u, v)`, visible area in pixels, a Boolean mask cropped to the box, and the optional frame ID. The class comes from the tabletop assumption. Coordinates use a top-left origin with X right and Y down.
+
+The demo writes `rgb.png`, `annotated.png`, and `detections.json` under the ignored `outputs/detection/` directory by default. With `--masks`, it also saves a binary PNG per color containing accepted components. JSON stores each cropped mask as half-open foreground runs over the row-major flattened crop. Annotations leave the original image intact.
+
+### Phase 4B benchmark
+
+Threshold development used seeds 1, 7, and 42. The held-out DIRECT evaluation used 24 fresh scenes, seeds 100–123, at 320 × 240, 480 × 360, and 640 × 480, with brightness gains of 0.50, 0.70, 1.00, and 1.20. The detector reads RGB alone. The evaluator separately renders simulator segmentation at the same pose and time, and constructs reference boxes and centroids from visible mask pixels. Any visible pixel makes a block eligible. Zero-pixel blocks are reported separately as fully occluded when their center projects in view, or out of view otherwise.
+
+Matching pairs detections and references of the same color in descending bounding-box IoU, using each detection and reference at most once and requiring IoU ≥ 0.50. Unmatched detections count as false positives and unmatched visible references as false negatives. IoU and centroid error are averaged across matched pairs. Timing measures only `detect()`.
+
+| Color | TP | FP | FN | Precision / recall / F1 | Mean box IoU | Mean centroid error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Red | 24 | 0 | 0 | 1.00 / 1.00 / 1.00 | 0.9979 | 0.0024 px |
+| Blue | 24 | 0 | 0 | 1.00 / 1.00 / 1.00 | 0.9747 | 0.0217 px |
+| Green | 24 | 0 | 0 | 1.00 / 1.00 / 1.00 | 0.9938 | 0.0082 px |
+| Yellow | 24 | 0 | 0 | 1.00 / 1.00 / 1.00 | 0.9748 | 0.0242 px |
+| **Overall** | **96** | **0** | **0** | **1.00 / 1.00 / 1.00** | **0.9853** | **0.0142 px** |
+
+Mean detection time was **7.15 ms**. No attempted scenes had false positives, misses, fully occluded references, or out-of-view references. [Per-scene benchmark records](benchmarks/phase4b.json)
+
+All 84 tests passed on Windows with Python 3.11.9, including the 66 tests from previous phases. The DIRECT and GUI demos each exported four detections. A separate DIRECT pick-and-place run completed with 1.92 mm horizontal error.
+
+The evaluation covers the current simulated tabletop and fixed camera viewpoint. Shadows and low saturation can suppress detections. Heavy occlusion leaves too few pixels, touching same-color objects can merge, and similarly colored background regions can pass the filters. This phase provides 2D detections. Manipulation continues to use its existing simulation inputs.

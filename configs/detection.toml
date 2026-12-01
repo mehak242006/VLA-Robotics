@@ -1,0 +1,17 @@
+# Areas are scaled from the reference image area.
+reference_width = 640
+reference_height = 480
+min_area = 35
+max_area_fraction = 0.08
+min_fill = 0.40
+min_aspect = 0.30
+kernel_size = 3
+open_iterations = 1
+close_iterations = 1
+
+# OpenCV uint8 HSV uses H in 0–179 and S/V in 0–255. Bounds are inclusive.
+[hsv]
+red = [[[0, 100, 45], [9, 255, 255]], [[170, 100, 45], [179, 255, 255]]]
+blue = [[[97, 100, 45], [132, 255, 255]]]
+green = [[[44, 100, 45], [88, 255, 255]]]
+yellow = [[[18, 100, 45], [36, 255, 255]]]

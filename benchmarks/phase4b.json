@@ -1,0 +1,4250 @@
+{
+  "protocol": {
+    "tuning_seeds": [
+      1,
+      7,
+      42
+    ],
+    "held_out_seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123
+    ],
+    "resolutions": [
+      [
+        320,
+        240
+      ],
+      [
+        480,
+        360
+      ],
+      [
+        640,
+        480
+      ]
+    ],
+    "brightness_gains": [
+      0.5,
+      0.7,
+      1.0,
+      1.2
+    ],
+    "settling_steps": 180,
+    "mode": "DIRECT",
+    "opencv": "4.13.0",
+    "minimum_iou": 0.5,
+    "matching": "Same color, descending IoU, one-to-one; ties use prediction and reference indices.",
+    "visibility": "Any visible mask pixel. A zero-pixel object is fully occluded if its center projects in view, otherwise out of view.",
+    "timing": "Wall time of detector.detect alone. Rendering, brightness adjustment and evaluation excluded."
+  },
+  "summary": {
+    "scenes": 24,
+    "tp": 96,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "mean_iou": 0.9852756404356868,
+    "mean_centroid_error_px": 0.014151705114034853,
+    "mean_detection_ms": 7.149920833333333,
+    "excluded": {
+      "fully_occluded": 0,
+      "out_of_view": 0
+    },
+    "per_color": {
+      "red": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9979166666666667,
+        "mean_centroid_error_px": 0.002415020147280338
+      },
+      "blue": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9746685606060606,
+        "mean_centroid_error_px": 0.021718999142367978
+      },
+      "green": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.99375,
+        "mean_centroid_error_px": 0.00824893191390682
+      },
+      "yellow": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9747673344700198,
+        "mean_centroid_error_px": 0.024223869252584282
+      }
+    }
+  },
+  "trials": [
+    {
+      "seed": 100,
+      "resolution": [
+        320,
+        240
+      ],
+      "brightness_gain": 0.5,
+      "detection_ms": 21.0508,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9564393939393939,
+        "mean_centroid_error_px": 0.03346109130251388
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            152,
+            78,
+            162,
+            88
+          ],
+          "centroid": [
+            156.53608247422682,
+            82.45360824742268
+          ],
+          "area": 97,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            194,
+            153,
+            204,
+            163
+          ],
+          "centroid": [
+            198.4375,
+            157.6875
+          ],
+          "area": 96,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            149,
+            154,
+            160,
+            164
+          ],
+          "centroid": [
+            154.1078431372549,
+            158.23529411764707
+          ],
+          "area": 102,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            193,
+            74,
+            203,
+            85
+          ],
+          "centroid": [
+            197.71,
+            79.23
+          ],
+          "area": 100,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            149,
+            154,
+            160,
+            164
+          ],
+          "centroid": [
+            154.1078431372549,
+            158.23529411764707
+          ],
+          "area": 102
+        },
+        {
+          "color": "green",
+          "bbox": [
+            194,
+            153,
+            204,
+            163
+          ],
+          "centroid": [
+            198.4375,
+            157.6875
+          ],
+          "area": 96
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            152,
+            77,
+            162,
+            88
+          ],
+          "centroid": [
+            156.57142857142858,
+            82.39795918367346
+          ],
+          "area": 98
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            193,
+            74,
+            203,
+            86
+          ],
+          "centroid": [
+            197.67326732673268,
+            79.2871287128713
+          ],
+          "area": 101
+        }
+      ],
+      "matches": [
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 0.9166666666666666,
+          "centroid_error_px": 0.06791891577236926
+        },
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 0.9090909090909091,
+          "centroid_error_px": 0.06592544943768626
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 101,
+      "resolution": [
+        480,
+        360
+      ],
+      "brightness_gain": 0.5,
+      "detection_ms": 3.3808,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9852941176470589,
+        "mean_centroid_error_px": 0.02198654676131738
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            226,
+            115,
+            241,
+            131
+          ],
+          "centroid": [
+            233.0625,
+            122.37946428571429
+          ],
+          "area": 224,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            293,
+            229,
+            307,
+            243
+          ],
+          "centroid": [
+            299.5,
+            235.5
+          ],
+          "area": 196,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            227,
+            233,
+            242,
+            248
+          ],
+          "centroid": [
+            233.89719626168224,
+            240.2289719626168
+          ],
+          "area": 214,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            285,
+            115,
+            300,
+            131
+          ],
+          "centroid": [
+            291.8782608695652,
+            122.51304347826087
+          ],
+          "area": 230,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            227,
+            233,
+            242,
+            248
+          ],
+          "centroid": [
+            233.89719626168224,
+            240.2289719626168
+          ],
+          "area": 214
+        },
+        {
+          "color": "green",
+          "bbox": [
+            293,
+            229,
+            307,
+            243
+          ],
+          "centroid": [
+            299.5,
+            235.5
+          ],
+          "area": 196
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            226,
+            115,
+            241,
+            131
+          ],
+          "centroid": [
+            233.0625,
+            122.37946428571429
+          ],
+          "area": 224
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            285,
+            114,
+            300,
+            131
+          ],
+          "centroid": [
+            291.92672413793105,
+            122.4396551724138
+          ],
+          "area": 232
+        }
+      ],
+      "matches": [
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 0.9411764705882353,
+          "centroid_error_px": 0.08794618704526952
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 102,
+      "resolution": [
+        640,
+        480
+      ],
+      "brightness_gain": 0.5,
+      "detection_ms": 12.3954,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9875,
+        "mean_centroid_error_px": 0.008561239612421688
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            303,
+            156,
+            323,
+            177
+          ],
+          "centroid": [
+            312.57934508816123,
+            166.26448362720404
+          ],
+          "area": 397,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            381,
+            307,
+            401,
+            327
+          ],
+          "centroid": [
+            390.8181818181818,
+            316.4
+          ],
+          "area": 385,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            298,
+            307,
+            319,
+            326
+          ],
+          "centroid": [
+            307.9541984732824,
+            315.95674300254456
+          ],
+          "area": 393,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            384,
+            149,
+            403,
+            171
+          ],
+          "centroid": [
+            393.3164556962025,
+            159.50632911392404
+          ],
+          "area": 395,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            298,
+            307,
+            319,
+            326
+          ],
+          "centroid": [
+            307.9541984732824,
+            315.95674300254456
+          ],
+          "area": 393
+        },
+        {
+          "color": "green",
+          "bbox": [
+            381,
+            307,
+            401,
+            327
+          ],
+          "centroid": [
+            390.8181818181818,
+            316.4
+          ],
+          "area": 385
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            303,
+            156,
+            323,
+            177
+          ],
+          "centroid": [
+            312.57934508816123,
+            166.26448362720404
+          ],
+          "area": 397
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            384,
+            149,
+            404,
+            171
+          ],
+          "centroid": [
+            393.34090909090907,
+            159.53030303030303
+          ],
+          "area": 396
+        }
+      ],
+      "matches": [
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 0.95,
+          "centroid_error_px": 0.03424495844968675
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 103,
+      "resolution": [
+        320,
+        240
+      ],
+      "brightness_gain": 0.7,
+      "detection_ms": 2.1253,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9772727272727273,
+        "mean_centroid_error_px": 0.015256371178779989
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            150,
+            80,
+            160,
+            90
+          ],
+          "centroid": [
+            154.5,
+            84.5
+          ],
+          "area": 98,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            194,
+            153,
+            204,
+            163
+          ],
+          "centroid": [
+            198.5,
+            157.5
+          ],
+          "area": 100,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            153,
+            154,
+            164,
+            164
+          ],
+          "centroid": [
+            158.00943396226415,
+            158.41509433962264
+          ],
+          "area": 106,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            192,
+            77,
+            202,
+            88
+          ],
+          "centroid": [
+            196.47058823529412,
+            81.61764705882354
+          ],
+          "area": 102,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            153,
+            154,
+            164,
+            164
+          ],
+          "centroid": [
+            158.00943396226415,
+            158.41509433962264
+          ],
+          "area": 106
+        },
+        {
+          "color": "green",
+          "bbox": [
+            194,
+            153,
+            204,
+            163
+          ],
+          "centroid": [
+            198.5,
+            157.5
+          ],
+          "area": 100
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            150,
+            79,
+            160,
+            90
+          ],
+          "centroid": [
+            154.5252525252525,
+            84.44444444444444
+          ],
+          "area": 99
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            192,
+            77,
+            202,
+            88
+          ],
+          "centroid": [
+            196.47058823529412,
+            81.61764705882354
+          ],
+          "area": 102
+        }
+      ],
+      "matches": [
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 0.9090909090909091,
+          "centroid_error_px": 0.061025484715119954
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 104,
+      "resolution": [
+        480,
+        360
+      ],
+      "brightness_gain": 0.7,
+      "detection_ms": 4.7649,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 1.0,
+        "mean_centroid_error_px": 0.0
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            225,
+            115,
+            240,
+            131
+          ],
+          "centroid": [
+            231.95945945945945,
+            122.10810810810811
+          ],
+          "area": 222,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            291,
+            234,
+            306,
+            249
+          ],
+          "centroid": [
+            297.7395348837209,
+            241.13023255813954
+          ],
+          "area": 215,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            230,
+            228,
+            245,
+            242
+          ],
+          "centroid": [
+            237.0625,
+            234.5625
+          ],
+          "area": 208,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            290,
+            116,
+            304,
+            132
+          ],
+          "centroid": [
+            296.5882352941176,
+            123.47058823529412
+          ],
+          "area": 221,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            230,
+            228,
+            245,
+            242
+          ],
+          "centroid": [
+            237.0625,
+            234.5625
+          ],
+          "area": 208
+        },
+        {
+          "color": "green",
+          "bbox": [
+            291,
+            234,
+            306,
+            249
+          ],
+          "centroid": [
+            297.7395348837209,
+            241.13023255813954
+          ],
+          "area": 215
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            225,
+            115,
+            240,
+            131
+          ],
+          "centroid": [
+            231.95945945945945,
+            122.10810810810811
+          ],
+          "area": 222
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            290,
+            116,
+            304,
+            132
+          ],
+          "centroid": [
+            296.5882352941176,
+            123.47058823529412
+          ],
+          "area": 221
+        }
+      ],
+      "matches": [
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 105,
+      "resolution": [
+        640,
+        480
+      ],
+      "brightness_gain": 0.7,
+      "detection_ms": 9.9579,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9777667984189724,
+        "mean_centroid_error_px": 0.01607610438418628
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            300,
+            153,
+            320,
+            174
+          ],
+          "centroid": [
+            309.43037974683546,
+            162.67848101265824
+          ],
+          "area": 395,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            388,
+            305,
+            408,
+            324
+          ],
+          "centroid": [
+            397.4749340369393,
+            313.97625329815304
+          ],
+          "area": 379,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            305,
+            310,
+            326,
+            329
+          ],
+          "centroid": [
+            314.9541984732824,
+            318.95674300254456
+          ],
+          "area": 393,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            381,
+            153,
+            401,
+            175
+          ],
+          "centroid": [
+            390.6297229219144,
+            163.8765743073048
+          ],
+          "area": 397,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            305,
+            310,
+            326,
+            329
+          ],
+          "centroid": [
+            314.9541984732824,
+            318.95674300254456
+          ],
+          "area": 393
+        },
+        {
+          "color": "green",
+          "bbox": [
+            388,
+            305,
+            408,
+            324
+          ],
+          "centroid": [
+            397.4749340369393,
+            313.97625329815304
+          ],
+          "area": 379
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            300,
+            152,
+            320,
+            174
+          ],
+          "centroid": [
+            309.44444444444446,
+            162.65151515151516
+          ],
+          "area": 396
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            381,
+            153,
+            401,
+            176
+          ],
+          "centroid": [
+            390.6105527638191,
+            163.90452261306532
+          ],
+          "area": 398
+        }
+      ],
+      "matches": [
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 0.9565217391304348,
+          "centroid_error_px": 0.03389104241952637
+        },
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 0.9545454545454546,
+          "centroid_error_px": 0.030413375117218755
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 106,
+      "resolution": [
+        320,
+        240
+      ],
+      "brightness_gain": 1.0,
+      "detection_ms": 3.848,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9772727272727273,
+        "mean_centroid_error_px": 0.02926174977679825
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            153,
+            80,
+            163,
+            90
+          ],
+          "centroid": [
+            157.5,
+            84.5
+          ],
+          "area": 98,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            190,
+            152,
+            200,
+            162
+          ],
+          "centroid": [
+            194.5,
+            156.5
+          ],
+          "area": 100,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            152,
+            152,
+            162,
+            161
+          ],
+          "centroid": [
+            156.5,
+            156.0
+          ],
+          "area": 90,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            193,
+            73,
+            203,
+            84
+          ],
+          "centroid": [
+            197.62857142857143,
+            77.91428571428571
+          ],
+          "area": 105,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            152,
+            152,
+            162,
+            161
+          ],
+          "centroid": [
+            156.5,
+            156.0
+          ],
+          "area": 90
+        },
+        {
+          "color": "green",
+          "bbox": [
+            190,
+            152,
+            200,
+            162
+          ],
+          "centroid": [
+            194.5,
+            156.5
+          ],
+          "area": 100
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            153,
+            79,
+            163,
+            90
+          ],
+          "centroid": [
+            157.54,
+            84.39
+          ],
+          "area": 100
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            193,
+            73,
+            203,
+            84
+          ],
+          "centroid": [
+            197.62857142857143,
+            77.91428571428571
+          ],
+          "area": 105
+        }
+      ],
+      "matches": [
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 0.9090909090909091,
+          "centroid_error_px": 0.117046999107193
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 107,
+      "resolution": [
+        480,
+        360
+      ],
+      "brightness_gain": 1.0,
+      "detection_ms": 4.391,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9852941176470589,
+        "mean_centroid_error_px": 0.022201368446069562
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            226,
+            118,
+            242,
+            133
+          ],
+          "centroid": [
+            233.43965517241378,
+            125.04741379310344
+          ],
+          "area": 232,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            293,
+            231,
+            307,
+            246
+          ],
+          "centroid": [
+            299.609756097561,
+            237.82926829268294
+          ],
+          "area": 205,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            224,
+            230,
+            240,
+            245
+          ],
+          "centroid": [
+            231.49321266968326,
+            237.0316742081448
+          ],
+          "area": 221,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            285,
+            109,
+            299,
+            125
+          ],
+          "centroid": [
+            291.47058823529414,
+            116.52941176470588
+          ],
+          "area": 221,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            224,
+            230,
+            240,
+            245
+          ],
+          "centroid": [
+            231.49321266968326,
+            237.0316742081448
+          ],
+          "area": 221
+        },
+        {
+          "color": "green",
+          "bbox": [
+            293,
+            231,
+            307,
+            246
+          ],
+          "centroid": [
+            299.609756097561,
+            237.82926829268294
+          ],
+          "area": 205
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            226,
+            118,
+            242,
+            133
+          ],
+          "centroid": [
+            233.43965517241378,
+            125.04741379310344
+          ],
+          "area": 232
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            285,
+            108,
+            299,
+            125
+          ],
+          "centroid": [
+            291.5156950672646,
+            116.45291479820628
+          ],
+          "area": 223
+        }
+      ],
+      "matches": [
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 0.9411764705882353,
+          "centroid_error_px": 0.08880547378427825
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 108,
+      "resolution": [
+        640,
+        480
+      ],
+      "brightness_gain": 1.0,
+      "detection_ms": 11.317,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 1.0,
+        "mean_centroid_error_px": 0.0
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            300,
+            158,
+            320,
+            179
+          ],
+          "centroid": [
+            309.5215189873418,
+            168.35949367088608
+          ],
+          "area": 395,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            389,
+            311,
+            409,
+            331
+          ],
+          "centroid": [
+            398.61636828644504,
+            320.3299232736573
+          ],
+          "area": 391,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            298,
+            305,
+            319,
+            324
+          ],
+          "centroid": [
+            307.8578811369509,
+            313.85271317829455
+          ],
+          "area": 387,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            379,
+            153,
+            398,
+            175
+          ],
+          "centroid": [
+            388.0,
+            163.59798994974875
+          ],
+          "area": 398,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            298,
+            305,
+            319,
+            324
+          ],
+          "centroid": [
+            307.8578811369509,
+            313.85271317829455
+          ],
+          "area": 387
+        },
+        {
+          "color": "green",
+          "bbox": [
+            389,
+            311,
+            409,
+            331
+          ],
+          "centroid": [
+            398.61636828644504,
+            320.3299232736573
+          ],
+          "area": 391
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            300,
+            158,
+            320,
+            179
+          ],
+          "centroid": [
+            309.5215189873418,
+            168.35949367088608
+          ],
+          "area": 395
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            379,
+            153,
+            398,
+            175
+          ],
+          "centroid": [
+            388.0,
+            163.59798994974875
+          ],
+          "area": 398
+        }
+      ],
+      "matches": [
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 109,
+      "resolution": [
+        320,
+        240
+      ],
+      "brightness_gain": 1.2,
+      "detection_ms": 3.2743,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9791666666666666,
+        "mean_centroid_error_px": 0.016414073942432057
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            151,
+            75,
+            161,
+            86
+          ],
+          "centroid": [
+            155.4607843137255,
+            79.7156862745098
+          ],
+          "area": 102,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            193,
+            157,
+            203,
+            167
+          ],
+          "centroid": [
+            197.58163265306123,
+            161.40816326530611
+          ],
+          "area": 98,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            150,
+            154,
+            160,
+            164
+          ],
+          "centroid": [
+            154.54255319148936,
+            158.2127659574468
+          ],
+          "area": 94,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            192,
+            75,
+            202,
+            86
+          ],
+          "centroid": [
+            196.4257425742574,
+            79.66336633663366
+          ],
+          "area": 101,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            150,
+            154,
+            160,
+            164
+          ],
+          "centroid": [
+            154.54255319148936,
+            158.2127659574468
+          ],
+          "area": 94
+        },
+        {
+          "color": "green",
+          "bbox": [
+            193,
+            157,
+            203,
+            167
+          ],
+          "centroid": [
+            197.58163265306123,
+            161.40816326530611
+          ],
+          "area": 98
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            151,
+            75,
+            161,
+            86
+          ],
+          "centroid": [
+            155.4607843137255,
+            79.7156862745098
+          ],
+          "area": 102
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            192,
+            74,
+            202,
+            86
+          ],
+          "centroid": [
+            196.4607843137255,
+            79.6078431372549
+          ],
+          "area": 102
+        }
+      ],
+      "matches": [
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 0.9166666666666666,
+          "centroid_error_px": 0.06565629576972823
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 110,
+      "resolution": [
+        480,
+        360
+      ],
+      "brightness_gain": 1.2,
+      "detection_ms": 5.8888,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9852941176470589,
+        "mean_centroid_error_px": 0.011392376142147555
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            226,
+            118,
+            242,
+            134
+          ],
+          "centroid": [
+            233.42307692307693,
+            125.3076923076923
+          ],
+          "area": 234,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            292,
+            234,
+            306,
+            249
+          ],
+          "centroid": [
+            298.5,
+            241.0
+          ],
+          "area": 210,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            229,
+            232,
+            245,
+            246
+          ],
+          "centroid": [
+            236.52941176470588,
+            238.52941176470588
+          ],
+          "area": 221,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            288,
+            116,
+            302,
+            132
+          ],
+          "centroid": [
+            294.5,
+            123.43636363636364
+          ],
+          "area": 220,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            229,
+            232,
+            245,
+            246
+          ],
+          "centroid": [
+            236.52941176470588,
+            238.52941176470588
+          ],
+          "area": 221
+        },
+        {
+          "color": "green",
+          "bbox": [
+            292,
+            234,
+            306,
+            249
+          ],
+          "centroid": [
+            298.5,
+            241.0
+          ],
+          "area": 210
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            226,
+            118,
+            242,
+            134
+          ],
+          "centroid": [
+            233.42307692307693,
+            125.3076923076923
+          ],
+          "area": 234
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            288,
+            115,
+            302,
+            132
+          ],
+          "centroid": [
+            294.52488687782807,
+            123.39819004524887
+          ],
+          "area": 221
+        }
+      ],
+      "matches": [
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 0.9411764705882353,
+          "centroid_error_px": 0.04556950456859022
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 111,
+      "resolution": [
+        640,
+        480
+      ],
+      "brightness_gain": 1.2,
+      "detection_ms": 9.7687,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9875,
+        "mean_centroid_error_px": 0.016768531569162543
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            301,
+            154,
+            321,
+            175
+          ],
+          "centroid": [
+            310.5175879396985,
+            164.0929648241206
+          ],
+          "area": 398,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            390,
+            310,
+            409,
+            330
+          ],
+          "centroid": [
+            399.09562841530055,
+            319.1366120218579
+          ],
+          "area": 366,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            304,
+            311,
+            325,
+            330
+          ],
+          "centroid": [
+            314.4315789473684,
+            320.12631578947367
+          ],
+          "area": 380,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            380,
+            153,
+            399,
+            175
+          ],
+          "centroid": [
+            389.025,
+            163.75
+          ],
+          "area": 400,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            304,
+            311,
+            325,
+            330
+          ],
+          "centroid": [
+            314.4315789473684,
+            320.12631578947367
+          ],
+          "area": 380
+        },
+        {
+          "color": "green",
+          "bbox": [
+            390,
+            310,
+            410,
+            330
+          ],
+          "centroid": [
+            399.1494565217391,
+            319.1766304347826
+          ],
+          "area": 368
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            301,
+            154,
+            321,
+            175
+          ],
+          "centroid": [
+            310.5175879396985,
+            164.0929648241206
+          ],
+          "area": 398
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            380,
+            153,
+            399,
+            175
+          ],
+          "centroid": [
+            389.025,
+            163.75
+          ],
+          "area": 400
+        }
+      ],
+      "matches": [
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 0.95,
+          "centroid_error_px": 0.06707412627665017
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 112,
+      "resolution": [
+        320,
+        240
+      ],
+      "brightness_gain": 0.5,
+      "detection_ms": 5.4733,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9772727272727273,
+        "mean_centroid_error_px": 0.02926174977679825
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            153,
+            76,
+            163,
+            86
+          ],
+          "centroid": [
+            157.5,
+            80.5
+          ],
+          "area": 98,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            193,
+            153,
+            203,
+            163
+          ],
+          "centroid": [
+            197.56521739130434,
+            157.6304347826087
+          ],
+          "area": 92,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            151,
+            153,
+            161,
+            162
+          ],
+          "centroid": [
+            155.5,
+            157.0
+          ],
+          "area": 90,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            190,
+            76,
+            200,
+            87
+          ],
+          "centroid": [
+            194.55769230769232,
+            81.1826923076923
+          ],
+          "area": 104,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            151,
+            153,
+            161,
+            162
+          ],
+          "centroid": [
+            155.5,
+            157.0
+          ],
+          "area": 90
+        },
+        {
+          "color": "green",
+          "bbox": [
+            193,
+            153,
+            203,
+            163
+          ],
+          "centroid": [
+            197.56521739130434,
+            157.6304347826087
+          ],
+          "area": 92
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            153,
+            76,
+            163,
+            87
+          ],
+          "centroid": [
+            157.46,
+            80.61
+          ],
+          "area": 100
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            190,
+            76,
+            200,
+            87
+          ],
+          "centroid": [
+            194.55769230769232,
+            81.1826923076923
+          ],
+          "area": 104
+        }
+      ],
+      "matches": [
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 0.9090909090909091,
+          "centroid_error_px": 0.117046999107193
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 113,
+      "resolution": [
+        480,
+        360
+      ],
+      "brightness_gain": 0.5,
+      "detection_ms": 5.8866,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9833333333333334,
+        "mean_centroid_error_px": 0.011534624994978584
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            227,
+            118,
+            242,
+            134
+          ],
+          "centroid": [
+            233.99551569506727,
+            125.58744394618834
+          ],
+          "area": 223,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            291,
+            236,
+            306,
+            251
+          ],
+          "centroid": [
+            297.6056338028169,
+            243.07042253521126
+          ],
+          "area": 213,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            223,
+            228,
+            238,
+            242
+          ],
+          "centroid": [
+            230.02898550724638,
+            234.53140096618358
+          ],
+          "area": 207,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            291,
+            109,
+            305,
+            126
+          ],
+          "centroid": [
+            297.47767857142856,
+            117.20089285714286
+          ],
+          "area": 224,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            223,
+            228,
+            238,
+            242
+          ],
+          "centroid": [
+            230.02898550724638,
+            234.53140096618358
+          ],
+          "area": 207
+        },
+        {
+          "color": "green",
+          "bbox": [
+            291,
+            236,
+            306,
+            251
+          ],
+          "centroid": [
+            297.6056338028169,
+            243.07042253521126
+          ],
+          "area": 213
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            227,
+            118,
+            242,
+            134
+          ],
+          "centroid": [
+            233.99551569506727,
+            125.58744394618834
+          ],
+          "area": 223
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            290,
+            109,
+            305,
+            126
+          ],
+          "centroid": [
+            297.44444444444446,
+            117.16888888888889
+          ],
+          "area": 225
+        }
+      ],
+      "matches": [
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 0.9333333333333333,
+          "centroid_error_px": 0.04613849997991434
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 114,
+      "resolution": [
+        640,
+        480
+      ],
+      "brightness_gain": 0.5,
+      "detection_ms": 8.8339,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9761363636363636,
+        "mean_centroid_error_px": 0.029401804959312383
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            303,
+            158,
+            323,
+            179
+          ],
+          "centroid": [
+            312.54219948849106,
+            168.41943734015345
+          ],
+          "area": 391,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            387,
+            312,
+            407,
+            332
+          ],
+          "centroid": [
+            396.17922077922077,
+            321.6181818181818
+          ],
+          "area": 385,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            299,
+            312,
+            320,
+            331
+          ],
+          "centroid": [
+            308.9355670103093,
+            321.16237113402065
+          ],
+          "area": 388,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            388,
+            148,
+            407,
+            170
+          ],
+          "centroid": [
+            397.0248138957816,
+            158.2803970223325
+          ],
+          "area": 403,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            299,
+            312,
+            320,
+            332
+          ],
+          "centroid": [
+            308.9641025641026,
+            321.2128205128205
+          ],
+          "area": 390
+        },
+        {
+          "color": "green",
+          "bbox": [
+            387,
+            312,
+            407,
+            332
+          ],
+          "centroid": [
+            396.17922077922077,
+            321.6181818181818
+          ],
+          "area": 385
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            303,
+            158,
+            323,
+            180
+          ],
+          "centroid": [
+            312.5165394402036,
+            168.4732824427481
+          ],
+          "area": 393
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            388,
+            148,
+            407,
+            170
+          ],
+          "centroid": [
+            397.0248138957816,
+            158.2803970223325
+          ],
+          "area": 403
+        }
+      ],
+      "matches": [
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 0.9545454545454546,
+          "centroid_error_px": 0.05964673630252142
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 0.95,
+          "centroid_error_px": 0.057960483534728116
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 115,
+      "resolution": [
+        320,
+        240
+      ],
+      "brightness_gain": 0.7,
+      "detection_ms": 2.8687,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.975,
+        "mean_centroid_error_px": 0.03272505991427837
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            152,
+            75,
+            163,
+            86
+          ],
+          "centroid": [
+            157.09259259259258,
+            80.30555555555556
+          ],
+          "area": 108,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            191,
+            157,
+            201,
+            166
+          ],
+          "centroid": [
+            195.3448275862069,
+            161.10344827586206
+          ],
+          "area": 87,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            153,
+            155,
+            163,
+            165
+          ],
+          "centroid": [
+            157.4516129032258,
+            159.83870967741936
+          ],
+          "area": 93,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            194,
+            74,
+            204,
+            85
+          ],
+          "centroid": [
+            198.6039603960396,
+            78.65346534653466
+          ],
+          "area": 101,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            153,
+            155,
+            163,
+            165
+          ],
+          "centroid": [
+            157.4516129032258,
+            159.83870967741936
+          ],
+          "area": 93
+        },
+        {
+          "color": "green",
+          "bbox": [
+            191,
+            157,
+            201,
+            167
+          ],
+          "centroid": [
+            195.41573033707866,
+            161.2134831460674
+          ],
+          "area": 89
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            152,
+            75,
+            163,
+            86
+          ],
+          "centroid": [
+            157.09259259259258,
+            80.30555555555556
+          ],
+          "area": 108
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            194,
+            74,
+            204,
+            85
+          ],
+          "centroid": [
+            198.6039603960396,
+            78.65346534653466
+          ],
+          "area": 101
+        }
+      ],
+      "matches": [
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 0.9,
+          "centroid_error_px": 0.13090023965711348
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 116,
+      "resolution": [
+        480,
+        360
+      ],
+      "brightness_gain": 0.7,
+      "detection_ms": 5.8831,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 1.0,
+        "mean_centroid_error_px": 0.0
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            228,
+            114,
+            243,
+            130
+          ],
+          "centroid": [
+            235.04484304932734,
+            121.85650224215247
+          ],
+          "area": 223,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            291,
+            236,
+            306,
+            251
+          ],
+          "centroid": [
+            297.6056338028169,
+            243.07042253521126
+          ],
+          "area": 213,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            228,
+            230,
+            244,
+            245
+          ],
+          "centroid": [
+            235.60888888888888,
+            236.78222222222223
+          ],
+          "area": 225,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            287,
+            112,
+            302,
+            129
+          ],
+          "centroid": [
+            294.0340425531915,
+            120.19148936170212
+          ],
+          "area": 235,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            228,
+            230,
+            244,
+            245
+          ],
+          "centroid": [
+            235.60888888888888,
+            236.78222222222223
+          ],
+          "area": 225
+        },
+        {
+          "color": "green",
+          "bbox": [
+            291,
+            236,
+            306,
+            251
+          ],
+          "centroid": [
+            297.6056338028169,
+            243.07042253521126
+          ],
+          "area": 213
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            228,
+            114,
+            243,
+            130
+          ],
+          "centroid": [
+            235.04484304932734,
+            121.85650224215247
+          ],
+          "area": 223
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            287,
+            112,
+            302,
+            129
+          ],
+          "centroid": [
+            294.0340425531915,
+            120.19148936170212
+          ],
+          "area": 235
+        }
+      ],
+      "matches": [
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 117,
+      "resolution": [
+        640,
+        480
+      ],
+      "brightness_gain": 0.7,
+      "detection_ms": 9.9778,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 1.0,
+        "mean_centroid_error_px": 0.0
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            301,
+            159,
+            321,
+            180
+          ],
+          "centroid": [
+            310.52777777777777,
+            169.0
+          ],
+          "area": 396,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            384,
+            313,
+            404,
+            333
+          ],
+          "centroid": [
+            393.4035532994924,
+            322.5812182741117
+          ],
+          "area": 394,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            299,
+            312,
+            320,
+            331
+          ],
+          "centroid": [
+            308.97680412371136,
+            320.79639175257734
+          ],
+          "area": 388,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            383,
+            149,
+            403,
+            171
+          ],
+          "centroid": [
+            392.52911392405065,
+            159.6278481012658
+          ],
+          "area": 395,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            299,
+            312,
+            320,
+            331
+          ],
+          "centroid": [
+            308.97680412371136,
+            320.79639175257734
+          ],
+          "area": 388
+        },
+        {
+          "color": "green",
+          "bbox": [
+            384,
+            313,
+            404,
+            333
+          ],
+          "centroid": [
+            393.4035532994924,
+            322.5812182741117
+          ],
+          "area": 394
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            301,
+            159,
+            321,
+            180
+          ],
+          "centroid": [
+            310.52777777777777,
+            169.0
+          ],
+          "area": 396
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            383,
+            149,
+            403,
+            171
+          ],
+          "centroid": [
+            392.52911392405065,
+            159.6278481012658
+          ],
+          "area": 395
+        }
+      ],
+      "matches": [
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 118,
+      "resolution": [
+        320,
+        240
+      ],
+      "brightness_gain": 1.0,
+      "detection_ms": 4.2932,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 1.0,
+        "mean_centroid_error_px": 0.0
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            152,
+            78,
+            163,
+            89
+          ],
+          "centroid": [
+            157.0,
+            83.0
+          ],
+          "area": 109,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            191,
+            155,
+            200,
+            165
+          ],
+          "centroid": [
+            195.0,
+            159.5
+          ],
+          "area": 90,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            152,
+            156,
+            162,
+            165
+          ],
+          "centroid": [
+            156.5,
+            160.0
+          ],
+          "area": 90,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            194,
+            74,
+            203,
+            85
+          ],
+          "centroid": [
+            198.0408163265306,
+            78.94897959183673
+          ],
+          "area": 98,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            152,
+            156,
+            162,
+            165
+          ],
+          "centroid": [
+            156.5,
+            160.0
+          ],
+          "area": 90
+        },
+        {
+          "color": "green",
+          "bbox": [
+            191,
+            155,
+            200,
+            165
+          ],
+          "centroid": [
+            195.0,
+            159.5
+          ],
+          "area": 90
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            152,
+            78,
+            163,
+            89
+          ],
+          "centroid": [
+            157.0,
+            83.0
+          ],
+          "area": 109
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            194,
+            74,
+            203,
+            85
+          ],
+          "centroid": [
+            198.0408163265306,
+            78.94897959183673
+          ],
+          "area": 98
+        }
+      ],
+      "matches": [
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 119,
+      "resolution": [
+        480,
+        360
+      ],
+      "brightness_gain": 1.0,
+      "detection_ms": 5.8546,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9696691176470589,
+        "mean_centroid_error_px": 0.0214551754005378
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            230,
+            116,
+            245,
+            131
+          ],
+          "centroid": [
+            237.0,
+            123.0
+          ],
+          "area": 219,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            291,
+            232,
+            306,
+            247
+          ],
+          "centroid": [
+            298.0967741935484,
+            238.74193548387098
+          ],
+          "area": 217,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            229,
+            234,
+            245,
+            248
+          ],
+          "centroid": [
+            236.43693693693695,
+            240.44144144144144
+          ],
+          "area": 222,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            287,
+            116,
+            301,
+            132
+          ],
+          "centroid": [
+            293.52941176470586,
+            123.4027149321267
+          ],
+          "area": 221,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            229,
+            234,
+            245,
+            248
+          ],
+          "centroid": [
+            236.43693693693695,
+            240.44144144144144
+          ],
+          "area": 222
+        },
+        {
+          "color": "green",
+          "bbox": [
+            291,
+            232,
+            306,
+            247
+          ],
+          "centroid": [
+            298.0967741935484,
+            238.74193548387098
+          ],
+          "area": 217
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            230,
+            116,
+            245,
+            132
+          ],
+          "centroid": [
+            236.98181818181817,
+            123.03636363636363
+          ],
+          "area": 220
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            287,
+            115,
+            301,
+            132
+          ],
+          "centroid": [
+            293.55405405405406,
+            123.36486486486487
+          ],
+          "area": 222
+        }
+      ],
+      "matches": [
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 0.9411764705882353,
+          "centroid_error_px": 0.045164920193062966
+        },
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 0.9375,
+          "centroid_error_px": 0.04065578140908824
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 120,
+      "resolution": [
+        640,
+        480
+      ],
+      "brightness_gain": 1.0,
+      "detection_ms": 10.7593,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 1.0,
+        "mean_centroid_error_px": 0.0
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            303,
+            151,
+            323,
+            172
+          ],
+          "centroid": [
+            312.41,
+            160.85
+          ],
+          "area": 400,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            390,
+            308,
+            410,
+            328
+          ],
+          "centroid": [
+            399.17922077922077,
+            317.6025974025974
+          ],
+          "area": 385,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            301,
+            311,
+            322,
+            331
+          ],
+          "centroid": [
+            311.031007751938,
+            320.52454780361757
+          ],
+          "area": 387,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            379,
+            147,
+            398,
+            169
+          ],
+          "centroid": [
+            388.0448877805486,
+            157.67581047381546
+          ],
+          "area": 401,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            301,
+            311,
+            322,
+            331
+          ],
+          "centroid": [
+            311.031007751938,
+            320.52454780361757
+          ],
+          "area": 387
+        },
+        {
+          "color": "green",
+          "bbox": [
+            390,
+            308,
+            410,
+            328
+          ],
+          "centroid": [
+            399.17922077922077,
+            317.6025974025974
+          ],
+          "area": 385
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            303,
+            151,
+            323,
+            172
+          ],
+          "centroid": [
+            312.41,
+            160.85
+          ],
+          "area": 400
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            379,
+            147,
+            398,
+            169
+          ],
+          "centroid": [
+            388.0448877805486,
+            157.67581047381546
+          ],
+          "area": 401
+        }
+      ],
+      "matches": [
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 121,
+      "resolution": [
+        320,
+        240
+      ],
+      "brightness_gain": 1.2,
+      "detection_ms": 2.5435,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 1.0,
+        "mean_centroid_error_px": 0.0
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            152,
+            77,
+            162,
+            88
+          ],
+          "centroid": [
+            156.3960396039604,
+            81.94059405940594
+          ],
+          "area": 101,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            192,
+            152,
+            202,
+            162
+          ],
+          "centroid": [
+            196.54545454545453,
+            156.54545454545453
+          ],
+          "area": 99,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            149,
+            153,
+            159,
+            163
+          ],
+          "centroid": [
+            153.4255319148936,
+            157.69148936170214
+          ],
+          "area": 94,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            194,
+            76,
+            204,
+            87
+          ],
+          "centroid": [
+            198.42156862745097,
+            80.7156862745098
+          ],
+          "area": 102,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            149,
+            153,
+            159,
+            163
+          ],
+          "centroid": [
+            153.4255319148936,
+            157.69148936170214
+          ],
+          "area": 94
+        },
+        {
+          "color": "green",
+          "bbox": [
+            192,
+            152,
+            202,
+            162
+          ],
+          "centroid": [
+            196.54545454545453,
+            156.54545454545453
+          ],
+          "area": 99
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            152,
+            77,
+            162,
+            88
+          ],
+          "centroid": [
+            156.3960396039604,
+            81.94059405940594
+          ],
+          "area": 101
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            194,
+            76,
+            204,
+            87
+          ],
+          "centroid": [
+            198.42156862745097,
+            80.7156862745098
+          ],
+          "area": 102
+        }
+      ],
+      "matches": [
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 122,
+      "resolution": [
+        480,
+        360
+      ],
+      "brightness_gain": 1.2,
+      "detection_ms": 6.084,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 1.0,
+        "mean_centroid_error_px": 0.0
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            228,
+            114,
+            243,
+            130
+          ],
+          "centroid": [
+            235.15859030837004,
+            121.60352422907489
+          ],
+          "area": 227,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            287,
+            229,
+            302,
+            243
+          ],
+          "centroid": [
+            294.0,
+            235.5
+          ],
+          "area": 210,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            226,
+            230,
+            242,
+            245
+          ],
+          "centroid": [
+            233.56756756756758,
+            236.6891891891892
+          ],
+          "area": 222,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            287,
+            110,
+            301,
+            126
+          ],
+          "centroid": [
+            293.55855855855856,
+            117.43693693693693
+          ],
+          "area": 222,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            226,
+            230,
+            242,
+            245
+          ],
+          "centroid": [
+            233.56756756756758,
+            236.6891891891892
+          ],
+          "area": 222
+        },
+        {
+          "color": "green",
+          "bbox": [
+            287,
+            229,
+            302,
+            243
+          ],
+          "centroid": [
+            294.0,
+            235.5
+          ],
+          "area": 210
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            228,
+            114,
+            243,
+            130
+          ],
+          "centroid": [
+            235.15859030837004,
+            121.60352422907489
+          ],
+          "area": 227
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            287,
+            110,
+            301,
+            126
+          ],
+          "centroid": [
+            293.55855855855856,
+            117.43693693693693
+          ],
+          "area": 222
+        }
+      ],
+      "matches": [
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    },
+    {
+      "seed": 123,
+      "resolution": [
+        640,
+        480
+      ],
+      "brightness_gain": 1.2,
+      "detection_ms": 10.9772,
+      "metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_iou": 0.9664031620553359,
+        "mean_centroid_error_px": 0.02388305457510192
+      },
+      "excluded": {},
+      "predictions": [
+        {
+          "object_class": "block",
+          "color": "blue",
+          "bbox": [
+            306,
+            160,
+            326,
+            180
+          ],
+          "centroid": [
+            315.45384615384614,
+            169.54102564102564
+          ],
+          "area": 390,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "green",
+          "bbox": [
+            384,
+            314,
+            404,
+            334
+          ],
+          "centroid": [
+            393.60309278350513,
+            323.25773195876286
+          ],
+          "area": 388,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "red",
+          "bbox": [
+            297,
+            312,
+            318,
+            332
+          ],
+          "centroid": [
+            306.9458762886598,
+            321.3582474226804
+          ],
+          "area": 388,
+          "frame_id": 0
+        },
+        {
+          "object_class": "block",
+          "color": "yellow",
+          "bbox": [
+            384,
+            152,
+            403,
+            174
+          ],
+          "centroid": [
+            392.7645569620253,
+            162.24556962025318
+          ],
+          "area": 395,
+          "frame_id": 0
+        }
+      ],
+      "references": [
+        {
+          "color": "red",
+          "bbox": [
+            297,
+            312,
+            318,
+            332
+          ],
+          "centroid": [
+            306.9458762886598,
+            321.3582474226804
+          ],
+          "area": 388
+        },
+        {
+          "color": "green",
+          "bbox": [
+            384,
+            314,
+            404,
+            334
+          ],
+          "centroid": [
+            393.60309278350513,
+            323.25773195876286
+          ],
+          "area": 388
+        },
+        {
+          "color": "blue",
+          "bbox": [
+            306,
+            159,
+            326,
+            181
+          ],
+          "centroid": [
+            315.46564885496184,
+            169.51399491094148
+          ],
+          "area": 393
+        },
+        {
+          "color": "yellow",
+          "bbox": [
+            384,
+            151,
+            403,
+            174
+          ],
+          "centroid": [
+            392.7984886649874,
+            162.1889168765743
+          ],
+          "area": 397
+        }
+      ],
+      "matches": [
+        {
+          "detection": 1,
+          "reference": 1,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 2,
+          "reference": 0,
+          "iou": 1.0,
+          "centroid_error_px": 0.0
+        },
+        {
+          "detection": 3,
+          "reference": 3,
+          "iou": 0.9565217391304348,
+          "centroid_error_px": 0.06603706407959684
+        },
+        {
+          "detection": 0,
+          "reference": 2,
+          "iou": 0.9090909090909091,
+          "centroid_error_px": 0.02949515422081085
+        }
+      ],
+      "unmatched_predictions": [],
+      "unmatched_references": []
+    }
+  ]
+}
