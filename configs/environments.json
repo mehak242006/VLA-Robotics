@@ -1,0 +1,179 @@
+{
+  "benchmark": {
+    "display_name": "Benchmark Lab",
+    "description": "Original seeded colored cubes",
+    "inventory": [],
+    "examples": [
+      "Move the blue block to the right of the green cube"
+    ],
+    "regions": {},
+    "position_jitter_m": 0.023,
+    "camera_overrides": {}
+  },
+  "household": {
+    "display_name": "Household Assistant",
+    "description": "Bottles, mug and fruit",
+    "inventory": [
+      {
+        "asset": "bottle_blue",
+        "xy": [
+          -0.06,
+          -0.2
+        ]
+      },
+      {
+        "asset": "mug_red",
+        "xy": [
+          0.22,
+          -0.2
+        ]
+      },
+      {
+        "asset": "apple_red",
+        "xy": [
+          -0.06,
+          0.16
+        ]
+      },
+      {
+        "asset": "bottle_yellow",
+        "xy": [
+          0.22,
+          0.16
+        ]
+      }
+    ],
+    "examples": [
+      "Move the bottle to the right of the cup",
+      "Place the apple beside the mug",
+      "Move the smallest bottle behind the mug"
+    ],
+    "regions": {},
+    "position_jitter_m": 0.023,
+    "camera_overrides": {
+      "position": [
+        0.31,
+        -0.17,
+        1.56
+      ],
+      "target": [
+        0.04,
+        0.0,
+        0.6
+      ]
+    }
+  },
+  "warehouse": {
+    "display_name": "Smart Warehouse",
+    "description": "Scaled packages and cylindrical inventory",
+    "inventory": [
+      {
+        "asset": "package_blue",
+        "xy": [
+          -0.06,
+          -0.2
+        ]
+      },
+      {
+        "asset": "package_cardboard",
+        "xy": [
+          0.22,
+          -0.2
+        ]
+      },
+      {
+        "asset": "container_red",
+        "xy": [
+          -0.06,
+          0.16
+        ]
+      },
+      {
+        "asset": "bottle_green",
+        "xy": [
+          0.22,
+          0.16
+        ]
+      }
+    ],
+    "examples": [
+      "Move the smallest package beside the largest package",
+      "Place the red container in the sorting region",
+      "Move the blue package to the left of the cardboard box"
+    ],
+    "regions": {
+      "sorting region": [
+        0.025,
+        -0.105,
+        0.155,
+        0.05
+      ]
+    },
+    "position_jitter_m": 0.023,
+    "camera_overrides": {
+      "position": [
+        0.31,
+        -0.17,
+        1.56
+      ],
+      "target": [
+        0.04,
+        0.0,
+        0.6
+      ]
+    }
+  },
+  "office": {
+    "display_name": "Office Assistant",
+    "description": "Two notebooks, a mug and a stationery container",
+    "inventory": [
+      {
+        "asset": "notebook_green",
+        "xy": [
+          -0.06,
+          -0.2
+        ]
+      },
+      {
+        "asset": "mug_ycb",
+        "xy": [
+          0.22,
+          -0.2
+        ]
+      },
+      {
+        "asset": "container_yellow",
+        "xy": [
+          -0.06,
+          0.16
+        ]
+      },
+      {
+        "asset": "notebook_blue",
+        "xy": [
+          0.22,
+          0.16
+        ]
+      }
+    ],
+    "examples": [
+      "Move the smallest notebook behind the mug",
+      "Place the notebook beside the stationery container",
+      "Move the largest notebook without disturbing the cup"
+    ],
+    "regions": {},
+    "position_jitter_m": 0.023,
+    "camera_overrides": {
+      "position": [
+        0.31,
+        -0.17,
+        1.56
+      ],
+      "target": [
+        0.04,
+        0.0,
+        0.6
+      ]
+    }
+  }
+}

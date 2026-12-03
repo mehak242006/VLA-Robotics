@@ -55,7 +55,7 @@ class BaselineInterpreter:
                 if motion[1]:
                     fields["distance"] = motion[1]
                 remaining = remaining[:motion.start()]
-            elif (destination := re.search(r"\s+(?:into|onto|inside|to)\s+(.+)$", remaining)):
+            elif (destination := re.search(r"\s+(?:into|onto|inside|to|in(?= the sorting region$))\s+(.+)$", remaining)):
                 fields["destination"] = destination[1]
                 remaining = remaining[:destination.start()]
             fields["target"] = remaining

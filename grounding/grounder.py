@@ -8,7 +8,9 @@ from .scene_objects import SceneObject
 from language.schema import Command, ObjectDescription, SpatialFrame, explicit_spatial_frame
 from language.task_schema import Task
 
-ALIASES = {"block": "cube", "toy block": "cube", "ball": "sphere", "box": "cuboid"}
+ALIASES = {"block": "cube", "toy block": "cube", "ball": "sphere", "box": "cuboid",
+           "cardboard box": "package", "cardboard package": "package", "cup": "mug",
+           "coffee mug": "mug", "stationery container": "container", "cylindrical container": "container"}
 
 @dataclass(frozen=True)
 class Candidate:
@@ -110,11 +112,16 @@ class Grounder:
                 scores = [None if v is None else sign*v[axis] for v in values]
                 tolerance = settings["position_tie_m"]
             else:
-                if desc.size not in {"smallest","largest","biggest","shortest","tallest"}:
+                smaller = {"small","smaller","smallest","tiny","shortest","short"}
+                larger = {"large","larger","largest","big","bigger","biggest","tall","tallest"}
+                if desc.size not in smaller | larger:
                     return Match("unsupported_attribute", rankings=rankings)
+                comparative = {"small","smaller","tiny","short","large","larger","big","bigger","tall"}
+                if desc.size in comparative and len(ranked)<2:
+                    return Match("requires_scene_information", rankings=rankings)
                 dims = [by_id[r.observation_id].dimensions for r in ranked]
-                sign = -1 if desc.size in {"smallest","shortest"} else 1
-                scores = [None if not v else sign*(v[2] if desc.size in {"shortest","tallest"} else math.prod(v)) for v in dims]
+                sign = -1 if desc.size in smaller else 1
+                scores = [None if not v else sign*(v[2] if desc.size in {"short","shortest","tall","tallest"} else math.prod(v)) for v in dims]
                 tolerance = max((abs(x) for x in scores if x is not None), default=0)*settings["volume_tie_fraction"]
             if any(x is None for x in scores):
                 return Match("insufficient_localization", rankings=rankings)

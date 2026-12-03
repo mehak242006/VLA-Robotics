@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import math
 
 import numpy as np
+from perception.shape_localizer import PLACEMENT_GEOMETRIES
 
 from .contracts import Observation
 from .geometry import Rect, Tabletop
@@ -79,7 +80,7 @@ def from_depth(obs: Observation, table: Tabletop, objects: tuple, cfg: dict) -> 
     cells = np.where(above > 0, OCCUPIED, np.where(returns >= cfg["min_table_samples"], FREE, UNKNOWN))
     owners = {}
     for o in objects:
-        if not o.world or not o.dimensions or o.geometry != "upright_cube_fit" or o.detection.mask is None:
+        if not o.world or not o.dimensions or o.geometry not in PLACEMENT_GEOMETRIES or o.detection.mask is None:
             continue
         a, b, c, d = o.detection.bbox
         rect = Rect.centered(o.world, o.dimensions)

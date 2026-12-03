@@ -595,3 +595,67 @@ Camera occupancy matched 3,683 of 4,320 sampled cells against fixture geometry, 
 In the earlier layouts 700–709, one accepted pose missed clearance from a cylinder without a classical object node. The fix checks raw-depth foreground within the clearance buffer. A diagnostic reproduced the failed layout and confirmed the corrected rejection before the 710–719 run. In the fresh run, camera-derived feasible-case success fell short of 90%. The main misses were explicit displacements and the missing cylinder node. The end-to-end parser also missed the conversational template on all ten layouts. Commands reuse families across layouts and provide limited evidence about paraphrases written independently. A finite candidate set and unobserved space can cause safe rejections.
 
 For seed 42, the default right-of command selected world XYZ (0.1785, -0.3132, 0.6250) m. The between example selected (0.1622, -0.2404, 0.6250) m and the protected next-to example selected (0.2135, -0.1387, 0.6250) m. The multi-step demo generated only the first destination and deferred the second step until a new observation.
+
+## Phase 6C environments and realistic objects
+
+The environment registry adds three distinct inventories and preserves the default Benchmark Lab interface, scene setup and previous benchmark artifacts.
+
+| Environment | Inventory |
+| --- | --- |
+| Benchmark Lab | Original red, green, blue and yellow cubes |
+| Household Assistant | Two bottles, a mug and a scanned apple |
+| Smart Warehouse | Two packages, a cylinder container and a bottle, with a calibrated sorting region |
+| Office Assistant | Two thin notebooks, a scanned mug and a stationery container |
+
+There are 12 added instances in six categories. The apple and mug use attributed, metric YCB Google 16k scans. The other ten use labeled procedural collision and visual geometry. Source assets, centered geometry, texture changes, licensing, object scales, masses, friction, collision models and cohort assignments are recorded in the [asset manifest and attribution](assets/README.md).
+
+**Registry interface.** The [registry](simulation/environments.py) exposes ordinary Python functions for listing environments, retrieving serializable metadata without initializing Bullet, and selecting an environment through the shared factory. A scene retains reset(seed=...) and metadata(). The metadata is catalog and calibration data. Observation files contain camera-derived object and geometry estimates. A future frontend can consume the identifiers, inventories, example commands, capabilities and observation records through a service layer. There is no web service or frontend in this phase.
+
+**Perception and grounding.** The original cube localizer and RGB threshold detector remain available in Benchmark Lab. Other classical scenes use calibrated elevated-depth components and optional HSV color, without claiming semantic labels. Neural runs the pretrained YOLO-World RGB detector with explicit prompts for bottle, coffee mug, apple, cardboard box, cylindrical container, notebook and cube. Hybrid adds foreground refinement, color and geometric checks to the YOLO boxes. A separate depth-CLIP mode classifies depth proposals using cosine scores from local pretrained CLIP, with a 0.22 floor and 0.008 top-two margin. It never runs as a fallback for YOLO. Deterministic, CLIP semantic and hybrid grounding are selected independently. Observations carry the class evidence, visible surface point, visible point bounds, and optional inferred center, dimensions, uncertainty and upright-axis evidence.
+
+**Geometry.** Upright cuboids use a supported planar top and robust metric bounds. Cylinders use observed sidewall coverage plus a conservative diameter and estimated tabletop-supported height. The sphere hypothesis uses a least-squares fit with coverage, support and residual gates. Missing or sparse depth and unsupported contours retain an explicit failure reason. The mug remains a surface observation where reliable geometry is unavailable. AABB estimates are conservative approximations for supported shapes and do not establish yaw. Sphere fits are descriptive at this stage. The Phase 6B reasoner accepts sufficiently reliable tabletop footprints for cubes, cuboids, thin cuboids and cylinders. Its previous raw-depth clearance, protection, freshness and stacking checks still apply.
+
+**Sorting.** Warehouse contains a fixed world XY region spanning (0.025, -0.105) to (0.155, 0.050) m. The visual marker has no collision body. A region destination requires the entire uncertainty-inflated footprint to fit inside the calibrated rectangle, clear obstacles and remain within the configured workspace. Candidate geometry alone does not establish contact feasibility or a collision-free route.
+
+### Run the scenes
+
+~~~powershell
+python -m examples.environment_demo --list
+python -m examples.environment_demo --environment benchmark --seed 42
+python -m examples.environment_demo --environment household --seed 42
+python -m examples.environment_demo --environment office --seed 42
+python -m examples.environment_demo --environment warehouse --direct --seed 42 --command "Place the red object in the sorting region"
+.\.venv-neural\Scripts\python.exe -m examples.environment_demo --environment household --direct --mode hybrid --device cpu
+.\.venv-neural\Scripts\python.exe -m examples.environment_demo --environment office --direct --mode depth-clip --grounding hybrid --device cpu
+.\.venv-neural\Scripts\python.exe -m examples.environment_demo --direct --benchmark
+~~~
+
+The default mode is classical with baseline language and deterministic grounding. Use --direct for headless rendering, --language transformer for the local FLAN-T5 backend, and --output-dir to override outputs/environments/<identifier>. Files include RGB and depth previews, semantic labels and visible 3D bounds, the top-down occupancy and candidate map, and JSON metadata, graph and goal results. Environment demonstrations initialize and settle physics without arm or gripper commands.
+
+### Evaluation protocol
+
+The benchmark uses 150 instruction–scene pairs per pipeline, with 24 fresh layouts (six seeds per environment), 16 asset identities including benchmark cubes, and 25 instruction families. Alternate viewpoints and masked depth strips are included. Detector boxes match simulator-rendered fixture boxes one-to-one at IoU ≥ 0.50. Semantic TP requires the correct class as well. A missed fixture remains in the denominator. Center and dimension errors use only observations where the estimator returned those fields and are reported alongside coverage. The spatial oracle uses independent fixture footprint inequalities, a 12 mm feasibility sweep, and support, reference and protection checks for every accepted candidate. These measure geometric predictions and verification, with no task execution.
+
+The Phase 6B audit attributes 880 of 916 unknown binary comparisons to missing observations and 36 to unresolved comparisons among matched objects. The archived counters contain zero decisive disagreements out of 2,200 tests. The matched-unknown remainder can include unavailable fits, uncertainty bands and definitions near thresholds. The archive cannot uniquely allocate those 36 among those causes. [Phase 6B baseline](benchmarks/phase6b.json) · [Phase 6C per-case metrics](benchmarks/phase6c.json)
+
+### Measured Phase 6C results
+
+All 96 objects initialized stably across the 24 layouts. All 24 seeded resets reproduced their poses and velocities. No object had an unintended contact or penetration beyond the 4 mm contact tolerance. The nominal aperture screen passed 84/96 placements. The scanned apple and mug account for the 12 aperture flags.
+
+| Pipeline | Exact outcomes | Correct targets | Correct references | Feasible destinations | Invalid accepted candidates |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Classical + deterministic grounding | 54/150 | 42/120 | 36/126 | 36/108 | 0/430 |
+| YOLO hybrid perception + hybrid grounding | 18/150 | 0/120 | 0/126 | 0/108 | 0/0 |
+| Depth-CLIP + deterministic grounding | 22/150 | 13/120 | 13/126 | 4/108 | 0/24 |
+| Depth-CLIP + semantic grounding | 30/150 | 17/120 | 20/126 | 6/108 | 0/51 |
+| Depth-CLIP + hybrid grounding | 62/150 | 56/120 | 40/126 | 35/108 | 0/406 |
+
+The YOLO-World pass emitted zero boxes under the Phase 6C vocabulary and 0.12 confidence threshold. Its realistic semantic recall and F1 were 0%, with undefined precision and mean IoU. The Phase 4D primitive benchmark reported 26.5% F1 under a different vocabulary and scene distribution. The original opt-in YOLO regression still passed on CPU offline. The 18 exact outcomes with YOLO-only observations were expected rejections. That pipeline generated no accepted candidate.
+
+On realistic scenes, depth proposals matched 72/72 fixture boxes at mean IoU 0.975 and also produced 18 unmatched proposals. With explicit CLIP classification, they yielded 9 semantic true positives, 35 false positives and 63 false negatives (20.5% precision, 12.5% recall, 15.5% F1). Correct classifications were six apples and three packages. Classical depth geometry localized 35/72 realistic fixtures with 1.24 mm mean center error and 1.80 mm mean dimension MAE over those fits. Depth-CLIP localized 35/72 with 1.74 mm and 2.58 mm, respectively. In both cases 55 of 90 proposals had unknown geometry. These errors describe successful fits and should be read with coverage.
+
+Depth-CLIP with hybrid grounding correctly detected 14/18 ambiguity cases and bound 10/24 requested protections. It grounded 18/48 familiar-target cases and 4/42 held-out-instance cases; benchmark-cube targets scored 35/36. These cohorts reuse command families across layouts and have different object and wording distributions. Classical and depth-CLIP scene graphs scored 1,384/3,168 and 1,068/3,168 binary relationships respectively. In both, unresolved geometry and uncertainty account for the remaining comparisons. Every failed instruction trial has a category in the benchmark JSON.
+
+On CPU with three Torch threads, YOLO initialization took 11.47 s, separate CLIP initialization took 3.09 s, and YOLO median forward-path latency was 337 ms per frame. The process working set was about 1.40 GiB with both models loaded. Median measured pipeline time for depth-CLIP plus hybrid grounding was 1.01 s. Reported times exclude asset loading, unrelated visualization and offline oracle checks.
+
+The direct warehouse run selected object-center world XYZ (0.0900, 0.0035, 0.6395) m for “Place the red object in the sorting region.” Phase 7A still needs verified gripper contact and orientation models, object-to-TCP transforms, IK and clearance validation through the approach, transport and release. The full regression suite passed 178 tests with four opt-in tests skipped. All four opt-in YOLO, CLIP and FLAN-T5 tests passed separately offline.

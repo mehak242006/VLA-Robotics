@@ -46,6 +46,10 @@ def export(path: Path, obs: Observation, objects: tuple, graph: SceneGraph | Non
     view[ul[1]:lr[1], ul[0]:lr[0]] = cv2.resize(raster, (lr[0]-ul[0], lr[1]-ul[1]),
                                                  interpolation=cv2.INTER_NEAREST)
     outline(view, graph.tabletop.workspace_xy, (80, 80, 100))
+    for name, region in graph.tabletop.regions:
+        outline(view,region,(56,125,112),2)
+        x,y = pixel(region.xmax,region.ymax)
+        cv2.putText(view,name,(x+4,y+15),FONT,.41,(20,65,59),1,cv2.LINE_AA)
     network = view.copy()
     centers = {}
     protected_margin = settings()["cell"]["protected_margin_m"]

@@ -41,6 +41,7 @@ class Tabletop:
     bounds: Rect
     height_m: float
     workspace_xy: Rect
+    regions: tuple[tuple[str, Rect], ...] = ()
 
     @classmethod
     def from_config(cls, config: dict) -> "Tabletop":
@@ -48,7 +49,11 @@ class Tabletop:
         x, y = table["center_xy"]
         w, d, h = table["size"]
         lo, hi = config["cartesian"]["workspace_min"], config["cartesian"]["workspace_max"]
-        return cls(Rect(x-w/2, y-d/2, x+w/2, y+d/2), h, Rect(lo[0], lo[1], hi[0], hi[1]))
+        bounds = Rect(x-w/2, y-d/2, x+w/2, y+d/2)
+        regions = tuple((name, Rect(*extent)) for name, extent in config.get("semantic_regions", {}).items())
+        if any(not bounds.contains(region) for _,region in regions):
+            raise ValueError("Semantic region extends beyond the calibrated tabletop")
+        return cls(bounds,h,Rect(lo[0], lo[1], hi[0], hi[1]),regions)
 
 
 def settings() -> dict:

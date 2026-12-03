@@ -1,0 +1,441 @@
+{
+  "version": 1,
+  "future_holdout_categories": [
+    "irregular tools",
+    "deformable accessories"
+  ],
+  "objects": [
+    {
+      "identifier": "bottle_blue",
+      "category": "bottle",
+      "shape": "bottle",
+      "dimensions_m": [
+        0.044,
+        0.044,
+        0.102
+      ],
+      "original_dimensions_m": [
+        0.044,
+        0.044,
+        0.102
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "kilograms": 0.075,
+      "friction": 0.64,
+      "rgba": [
+        0.09,
+        0.29,
+        0.86,
+        1
+      ],
+      "cohort": "familiar",
+      "provenance": "repository_procedural",
+      "source": "simulation/assets.py",
+      "attribution": "VLA-Robotics original procedural geometry",
+      "license": "repository terms",
+      "visual_mesh": null,
+      "collision_geometry": "compound cylinders",
+      "limitations": "Approximate metric geometry and mass. Nominal aperture is a screen only."
+    },
+    {
+      "identifier": "bottle_yellow",
+      "category": "bottle",
+      "shape": "bottle",
+      "dimensions_m": [
+        0.053,
+        0.053,
+        0.125
+      ],
+      "original_dimensions_m": [
+        0.053,
+        0.053,
+        0.125
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "kilograms": 0.102,
+      "friction": 0.64,
+      "rgba": [
+        0.92,
+        0.72,
+        0.06,
+        1
+      ],
+      "cohort": "held_out",
+      "provenance": "repository_procedural",
+      "source": "simulation/assets.py",
+      "attribution": "VLA-Robotics original procedural geometry",
+      "license": "repository terms",
+      "visual_mesh": null,
+      "collision_geometry": "compound cylinders",
+      "limitations": "Approximate metric geometry and mass. Nominal aperture is a screen only."
+    },
+    {
+      "identifier": "mug_red",
+      "category": "mug",
+      "shape": "mug",
+      "dimensions_m": [
+        0.087,
+        0.067,
+        0.066
+      ],
+      "original_dimensions_m": [
+        0.087,
+        0.067,
+        0.066
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "kilograms": 0.138,
+      "friction": 0.64,
+      "rgba": [
+        0.83,
+        0.08,
+        0.09,
+        1
+      ],
+      "cohort": "familiar",
+      "provenance": "repository_procedural",
+      "source": "simulation/assets.py",
+      "attribution": "VLA-Robotics original procedural geometry",
+      "license": "repository terms",
+      "visual_mesh": null,
+      "collision_geometry": "convex cylinder with approximate handle envelope",
+      "limitations": "Approximate metric geometry and mass. Nominal aperture is a screen only."
+    },
+    {
+      "identifier": "apple_red",
+      "category": "apple",
+      "shape": "mesh",
+      "dimensions_m": [
+        0.075448,
+        0.074871,
+        0.07188900000000001
+      ],
+      "original_dimensions_m": [
+        0.075448,
+        0.074871,
+        0.07188900000000001
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "kilograms": 0.132,
+      "friction": 0.64,
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "cohort": "familiar",
+      "provenance": "ycb_google_16k_scan",
+      "source": "https://ycb-benchmarks.s3.amazonaws.com/data/google/013_apple_google_16k.tgz",
+      "attribution": "Yale-CMU-Berkeley (YCB) Object and Model Set, Google scanner, accessed 2026-12-03",
+      "license": "CC BY 4.0",
+      "visual_mesh": "assets/ycb/013_apple/textured.obj",
+      "collision_geometry": "Dynamic convex hull of centered visual mesh",
+      "limitations": "Convex hull fills concavities. Textures downsampled; mass is an approximation."
+    },
+    {
+      "identifier": "package_blue",
+      "category": "package",
+      "shape": "box",
+      "dimensions_m": [
+        0.047,
+        0.059,
+        0.045
+      ],
+      "original_dimensions_m": [
+        0.047,
+        0.059,
+        0.045
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "kilograms": 0.07,
+      "friction": 0.64,
+      "rgba": [
+        0.16,
+        0.31,
+        0.78,
+        1
+      ],
+      "cohort": "familiar",
+      "provenance": "repository_procedural",
+      "source": "simulation/assets.py",
+      "attribution": "VLA-Robotics original procedural geometry",
+      "license": "repository terms",
+      "visual_mesh": null,
+      "collision_geometry": "box",
+      "limitations": "Approximate metric geometry and mass. Nominal aperture is a screen only."
+    },
+    {
+      "identifier": "package_cardboard",
+      "category": "package",
+      "shape": "box",
+      "dimensions_m": [
+        0.081,
+        0.061,
+        0.059
+      ],
+      "original_dimensions_m": [
+        0.081,
+        0.061,
+        0.059
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "kilograms": 0.118,
+      "friction": 0.64,
+      "rgba": [
+        0.61,
+        0.38,
+        0.21,
+        1
+      ],
+      "cohort": "held_out",
+      "provenance": "repository_procedural",
+      "source": "simulation/assets.py",
+      "attribution": "VLA-Robotics original procedural geometry",
+      "license": "repository terms",
+      "visual_mesh": null,
+      "collision_geometry": "box",
+      "limitations": "Approximate metric geometry and mass. Nominal aperture is a screen only."
+    },
+    {
+      "identifier": "container_red",
+      "category": "container",
+      "shape": "cylinder",
+      "dimensions_m": [
+        0.055,
+        0.055,
+        0.078
+      ],
+      "original_dimensions_m": [
+        0.055,
+        0.055,
+        0.078
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "kilograms": 0.111,
+      "friction": 0.64,
+      "rgba": [
+        0.79,
+        0.12,
+        0.11,
+        1
+      ],
+      "cohort": "familiar",
+      "provenance": "repository_procedural",
+      "source": "simulation/assets.py",
+      "attribution": "VLA-Robotics original procedural geometry",
+      "license": "repository terms",
+      "visual_mesh": null,
+      "collision_geometry": "cylinder",
+      "limitations": "Approximate metric geometry and mass. Nominal aperture is a screen only."
+    },
+    {
+      "identifier": "bottle_green",
+      "category": "bottle",
+      "shape": "bottle",
+      "dimensions_m": [
+        0.046,
+        0.046,
+        0.087
+      ],
+      "original_dimensions_m": [
+        0.046,
+        0.046,
+        0.087
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "kilograms": 0.084,
+      "friction": 0.64,
+      "rgba": [
+        0.16,
+        0.64,
+        0.25,
+        1
+      ],
+      "cohort": "held_out",
+      "provenance": "repository_procedural",
+      "source": "simulation/assets.py",
+      "attribution": "VLA-Robotics original procedural geometry",
+      "license": "repository terms",
+      "visual_mesh": null,
+      "collision_geometry": "compound cylinders",
+      "limitations": "Approximate metric geometry and mass. Nominal aperture is a screen only."
+    },
+    {
+      "identifier": "notebook_green",
+      "category": "notebook",
+      "shape": "notebook",
+      "dimensions_m": [
+        0.081,
+        0.054,
+        0.015
+      ],
+      "original_dimensions_m": [
+        0.081,
+        0.054,
+        0.015
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "kilograms": 0.061,
+      "friction": 0.64,
+      "rgba": [
+        0.14,
+        0.57,
+        0.24,
+        1
+      ],
+      "cohort": "familiar",
+      "provenance": "repository_procedural",
+      "source": "simulation/assets.py",
+      "attribution": "VLA-Robotics original procedural geometry",
+      "license": "repository terms",
+      "visual_mesh": null,
+      "collision_geometry": "box",
+      "limitations": "Approximate metric geometry and mass. Nominal aperture is a screen only."
+    },
+    {
+      "identifier": "notebook_blue",
+      "category": "notebook",
+      "shape": "notebook",
+      "dimensions_m": [
+        0.112,
+        0.069,
+        0.019
+      ],
+      "original_dimensions_m": [
+        0.112,
+        0.069,
+        0.019
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "kilograms": 0.082,
+      "friction": 0.64,
+      "rgba": [
+        0.15,
+        0.29,
+        0.68,
+        1
+      ],
+      "cohort": "held_out",
+      "provenance": "repository_procedural",
+      "source": "simulation/assets.py",
+      "attribution": "VLA-Robotics original procedural geometry",
+      "license": "repository terms",
+      "visual_mesh": null,
+      "collision_geometry": "box",
+      "limitations": "Approximate metric geometry and mass. Nominal aperture is a screen only."
+    },
+    {
+      "identifier": "mug_ycb",
+      "category": "mug",
+      "shape": "mesh",
+      "dimensions_m": [
+        0.116984,
+        0.093131,
+        0.081303
+      ],
+      "original_dimensions_m": [
+        0.116984,
+        0.093131,
+        0.081303
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "kilograms": 0.125,
+      "friction": 0.64,
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "cohort": "held_out",
+      "provenance": "ycb_google_16k_scan",
+      "source": "https://ycb-benchmarks.s3.amazonaws.com/data/google/025_mug_google_16k.tgz",
+      "attribution": "Yale-CMU-Berkeley (YCB) Object and Model Set, Google scanner, accessed 2026-12-03",
+      "license": "CC BY 4.0",
+      "visual_mesh": "assets/ycb/025_mug/textured.obj",
+      "collision_geometry": "Dynamic convex hull of centered visual mesh",
+      "limitations": "Convex hull fills concavities. Textures downsampled; mass is an approximation."
+    },
+    {
+      "identifier": "container_yellow",
+      "category": "container",
+      "shape": "cylinder",
+      "dimensions_m": [
+        0.061,
+        0.061,
+        0.091
+      ],
+      "original_dimensions_m": [
+        0.061,
+        0.061,
+        0.091
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "kilograms": 0.113,
+      "friction": 0.64,
+      "rgba": [
+        0.88,
+        0.64,
+        0.07,
+        1
+      ],
+      "cohort": "held_out",
+      "provenance": "repository_procedural",
+      "source": "simulation/assets.py",
+      "attribution": "VLA-Robotics original procedural geometry",
+      "license": "repository terms",
+      "visual_mesh": null,
+      "collision_geometry": "cylinder",
+      "limitations": "Approximate metric geometry and mass. Nominal aperture is a screen only."
+    }
+  ]
+}

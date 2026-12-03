@@ -10,6 +10,8 @@ import pybullet as bullet
 import pybullet_data
 
 from .cartesian import CartesianController
+from .assets import spawn, validate_placement
+from .environments import environment_metadata, environment_spec
 from .grasp import GraspController
 from .objects import BLOCK_COLORS, create_box
 from .placement import PickPlaceController
@@ -28,7 +30,9 @@ class SimulationEnvironment:
         gui: bool = False,
         config_path: str | Path = DEFAULT_CONFIG,
         seed: int | None = None,
+        environment: str = "benchmark",
     ) -> None:
+        self.spec = environment_spec(environment)
         with Path(config_path).open("rb") as config_file:
             self.config = tomllib.load(config_file)
         if Path(config_path).resolve() != DEFAULT_CONFIG:
@@ -45,6 +49,9 @@ class SimulationEnvironment:
             self.config["placement"] = defaults["placement"] | self.config.get("placement", {})
             self.config["blocks"] = defaults["blocks"] | self.config["blocks"]
             self.config["rgbd_camera"] = defaults["rgbd_camera"] | self.config.get("rgbd_camera", {})
+        self.config["rgbd_camera"].update(dict(self.spec.camera_overrides))
+        if self.spec.regions:
+            self.config["semantic_regions"] = dict(self.spec.regions)
         self.time_step: float = self.config["physics"]["time_step"]
         self.seed = self.config["blocks"]["seed"] if seed is None else seed
         self.gui = gui
@@ -108,7 +115,8 @@ class SimulationEnvironment:
         jitter = blocks["position_jitter"]
         spawn_z = self.table_height + size / 2 + blocks["drop_height"]
         self.block_ids: dict[str, int] = {}
-        for color, rgba in BLOCK_COLORS.items():
+        self.asset_ids: dict[str, int] = {}
+        for color, rgba in (BLOCK_COLORS.items() if self.spec.identifier == "benchmark" else ()):
             x, y = blocks["positions"][color]
             spawn_xy = (x + rng.uniform(-jitter, jitter), y + rng.uniform(-jitter, jitter))
             self.block_ids[color] = create_box(
@@ -121,6 +129,18 @@ class SimulationEnvironment:
                 rollingFriction=blocks["rolling_friction"],
                 physicsClientId=client,
             )
+
+        placements = tuple(self.spec.positions(rng))
+        validate_placement(self.config, placements)
+        for asset, xy in placements:
+            self.asset_ids[asset.identifier] = spawn(client, asset, xy, self.table_height)
+        for _, (x0,y0,x1,y1) in self.spec.regions:
+            half = ((x1-x0)/2,(y1-y0)/2,.00025)
+            visual = bullet.createVisualShape(bullet.GEOM_BOX, halfExtents=half,
+                                             rgbaColor=(.29,.44,.42,1), physicsClientId=client)
+            bullet.createMultiBody(baseMass=0, baseVisualShapeIndex=visual,
+                                   basePosition=((x0+x1)/2,(y0+y1)/2,self.table_height+.0004),
+                                   physicsClientId=client)
 
         if self.gui:
             camera = self.config["camera"]
@@ -139,6 +159,10 @@ class SimulationEnvironment:
         for _ in range(steps):
             bullet.stepSimulation(physicsClientId=self.client_id)
             self._steps += 1
+
+    def metadata(self) -> dict:
+        """Return static configuration without exposing observed or true poses."""
+        return environment_metadata(self.spec.identifier,config=self.config,seed=self.seed)
 
     @property
     def simulation_time(self) -> float:

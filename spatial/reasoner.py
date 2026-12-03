@@ -9,6 +9,7 @@ import numpy as np
 from grounding.grounder import GroundedTask
 from grounding.scene_objects import SceneObject
 from language.task_schema import Constraint, Dependency, Task
+from perception.shape_localizer import PLACEMENT_GEOMETRIES
 from .contracts import Observation, Pose
 from .geometry import Rect, Tabletop, settings
 from .occupancy import Occupancy, from_depth
@@ -17,7 +18,7 @@ from .scene_graph import SceneGraph, build
 
 DISPLACEMENT = {"right": (1, -1), "left": (1, 1), "forward": (0, 1), "backward": (0, -1)}
 UNIT = {"mm": .001, "cm": .01, "m": 1., "in": .0254, "ft": .3048}
-GOALS = {"left of", "right of", "in front of", "behind", "near", "next to", "between", "displacement"}
+GOALS = {"left of", "right of", "in front of", "behind", "near", "next to", "between", "displacement","region"}
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,8 @@ class Goal:
     step_constraints: tuple[Constraint, ...]
     support: str = "tabletop"
     orientation_policy: str = "upright_yaw_unspecified"
+    destination_region: str | None = None
+    region_bounds_world: Rect | None = None
 
 
 @dataclass(frozen=True)
@@ -97,7 +100,7 @@ def _extent(obj: SceneObject, obs: Observation, frame: str, axis: int) -> float:
 
 
 def _trusted(obj: SceneObject, cfg: dict) -> bool:
-    return (obj.world is not None and obj.base is not None and obj.geometry == "upright_cube_fit"
+    return (obj.world is not None and obj.base is not None and obj.geometry in PLACEMENT_GEOMETRIES
             and obj.dimensions is not None and len(obj.dimensions) == 3
             and all(math.isfinite(d) and d > 0 for d in obj.dimensions)
             and obj.uncertainty_m is not None
@@ -108,6 +111,12 @@ def _points(goal: Goal, target: SceneObject, refs: tuple[SceneObject, ...], obs:
     """Enumerate stable, deterministic samples in the declared language frame."""
     start = _position(target, goal.frame)
     kind = goal.relation
+    if kind == "region":
+        r = goal.region_bounds_world
+        for u,v in product((.5,.3,.7,.2,.8),repeat=2):
+            world = (r.xmin+u*(r.xmax-r.xmin),r.ymin+v*(r.ymax-r.ymin),target.world[2])
+            yield world if goal.frame=="world" else obs.base.from_world(world)
+        return
     if kind == "displacement":
         axis, sign = DISPLACEMENT[goal.direction]
         yield tuple(value + (sign*goal.displacement_m if i == axis else 0) for i, value in enumerate(start))
@@ -181,7 +190,10 @@ def _validate(p, goal: Goal, target: SceneObject, refs, objects, obs: Observatio
     ):
         reasons.append("insufficient_depth_clearance")
     relation = None
-    if goal.relation == "displacement":
+    if goal.relation == "region":
+        if not goal.region_bounds_world.contains(box):
+            reasons.append("outside_destination_region")
+    elif goal.relation == "displacement":
         axis, sign = DISPLACEMENT[goal.direction]
         end, start = _position(candidate, goal.frame), _position(target, goal.frame)
         delta = tuple(b-a for a, b in zip(start, end))
@@ -251,17 +263,22 @@ def solve(obs: Observation, objects: tuple[SceneObject, ...], table: Tabletop,
         constraints = (*task.global_constraints, *step.constraints)
         distance = cmd.distance.value*UNIT.get(cmd.distance.unit, math.nan) if cmd.distance else None
         relation = cmd.relationship or ("displacement" if cmd.direction else None)
+        destination = cmd.destination.removeprefix("the ") if cmd.destination else None
+        region = dict(table.regions).get(destination)
+        if relation is None and region is not None:
+            relation = "region"
         goal = Goal(cmd.action, relation, t, r, protected, grounded.spatial_frame,
                     step.targets.quantifier, step.targets.quantity, cfg["goals"]["edge_clearance_m"],
                     cmd.direction, distance if distance is None or math.isfinite(distance) else None,
                     task.global_constraints, step.constraints,
                     orientation_policy=("preserve_existing_orientation"
                                         if any(c.kind == "preserve_orientation" for c in constraints)
-                                        else "upright_yaw_unspecified"))
+                                        else "upright_yaw_unspecified"),
+                    destination_region=destination if region else None,region_bounds_world=region)
         def result(status, explanation, satisfaction="unknown", candidates=(), selected=None):
             return StepResult(step.step_id, goal, status, explanation, satisfaction, resolved.capability,
                               step.dependencies, resolved.fresh_observation_required, candidates, selected)
-        required = 2 if relation == "between" else 0 if relation == "displacement" else 1
+        required = 2 if relation == "between" else 0 if relation in {"displacement","region"} else 1
         if resolved.fresh_observation_required:
             answer = result("requires_fresh_observation", "Re-ground after the earlier step updates the scene")
         elif relation in {"on top of", "above", "below"} or cmd.direction in {"up", "down"}:

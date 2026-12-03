@@ -4,6 +4,7 @@ from itertools import permutations
 
 from grounding.grounder import GroundedTask
 from grounding.scene_objects import SceneObject
+from perception.shape_localizer import PLACEMENT_GEOMETRIES
 from .contracts import Observation, Pose
 from .geometry import Rect, Tabletop
 from .relationships import BINARY, Relationship, measure
@@ -23,6 +24,10 @@ class Node:
     detection_quality: dict
     geometry_status: str
     timestamp_s: float
+    visible_surface_m: tuple | None = None
+    visible_bounds_world_m: tuple | None = None
+    localization_reason: str | None = None
+    upright_axis_world: tuple | None = None
 
 
 @dataclass(frozen=True)
@@ -55,7 +60,8 @@ def build(obs: Observation, objects: tuple[SceneObject, ...], tabletop: Tabletop
                        Pose("object_center", "robot_base", o.base, timestamp_s=time, uncertainty_m=o.uncertainty_m) if o.base else None,
                        o.dimensions, Rect.centered(o.world, o.dimensions) if o.world and o.dimensions else None,
                        o.source, o.detection.record(),
-                       "upright_fit" if o.geometry == "upright_cube_fit" else "unsupported_or_unknown", time)
+                       "upright_fit" if o.geometry in PLACEMENT_GEOMETRIES else "unsupported_or_unknown", time,
+                       o.surface_world,o.visible_bounds_world,o.localization_reason,o.upright_axis_world)
                   for o in objects)
     roles = []
     for step, grounded in zip(grounding.task.steps, grounding.steps):
