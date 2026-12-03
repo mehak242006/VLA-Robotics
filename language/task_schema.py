@@ -3,7 +3,7 @@
 from dataclasses import asdict, dataclass
 from typing import Literal, Protocol
 
-from .schema import Command, ObjectDescription
+from .schema import Command, ObjectDescription, SpatialFrame
 
 
 TaskStatus = Literal[
@@ -76,6 +76,7 @@ class Task:
     validation_errors: tuple[str, ...] = ()
     unsupported_operations: tuple[str, ...] = ()
     requires_scene_grounding: bool = True
+    spatial_frame: SpatialFrame = "robot_base"
 
 
 @dataclass(frozen=True)

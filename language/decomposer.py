@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass, replace
 
 from .reference_resolution import Discourse
-from .schema import Command
+from .schema import Command, explicit_spatial_frame
 from .task_schema import Constraint, Dependency, Task, TaskStep
 from .task_validation import validate_task
 from .validation import clean, descriptor
@@ -86,6 +86,6 @@ def build_task(
         context.remember(group, step_id, changes_position=ordered and command.action in {"pick", "lift", "move", "place"})
     task = Task(
         instruction, task_id(instruction), tuple(steps), tuple(constraint(text) for text in global_constraints),
-        validation_errors=errors,
+        validation_errors=errors, spatial_frame=explicit_spatial_frame(instruction),
     )
     return validate_task(task)

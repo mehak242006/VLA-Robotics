@@ -20,6 +20,7 @@ _LABEL_RGB = {
 
 def annotate(
     rgb: NDArray[np.uint8], detections: Sequence[Detection], *, labels: Sequence[str] | None = None,
+    outlines: Sequence[tuple[int, int, int] | None] | None = None,
 ) -> NDArray[np.uint8]:
     """Draw bounding boxes, color labels and centroids on an RGB copy."""
     validate_rgb(rgb)
@@ -27,10 +28,14 @@ def annotate(
     height, width = canvas.shape[:2]
     if labels is not None and len(labels) != len(detections):
         raise ValueError("Expected one label per detection")
+    if outlines is not None and len(outlines) != len(detections):
+        raise ValueError("Expected one outline per detection")
     occupied = [item.bbox for item in detections] if labels is not None else []
     for index, detection in enumerate(detections):
         x0, y0, x1, y1 = detection.bbox
         color = _LABEL_RGB.get(detection.color, (255, 255, 255))
+        if outlines is not None and outlines[index] is not None:
+            color = outlines[index]
         cv2.rectangle(canvas, (x0, y0), (x1 - 1, y1 - 1), color, 2)
         u, v = (round(value) for value in detection.centroid)
         cv2.drawMarker(canvas, (u, v), color, cv2.MARKER_CROSS, 8, 1)

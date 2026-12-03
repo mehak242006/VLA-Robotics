@@ -1,0 +1,10 @@
+{
+  "phase": "6A",
+  "datasets": [
+    {"name":"CLIPort","role":"primary candidate","release":"original published benchmark","official_source":"https://github.com/cliport/cliport","code_license":"MIT","dataset_terms":"Generated episodes and third-party task assets require provenance and terms review","intended_use":"RGB-D language-conditioned tabletop pick/place","sample":"Source serializer and renderer inspected. Local public-task episode generation pending."},
+    {"name":"Ravens","role":"CLIPort upstream","release":"original published benchmark","official_source":"https://github.com/google-research/ravens","code_license":"Apache-2.0","dataset_terms":"Verify terms for generated episodes and assets","intended_use":"Embodiment and action-format cross-check","sample":"Upstream format and task workflow reviewed"},
+    {"name":"LIBERO","role":"fallback candidate","release":"LIBERO benchmark, Spatial/Object/Goal/90/10","official_source":"https://github.com/Lifelong-Robot-Learning/LIBERO","dataset_source":"https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets","code_license":"MIT","dataset_terms":"Repository says CC BY 4.0. Author mirror metadata says Apache-2.0. Resolution pending.","intended_use":"Language, compositional evaluation and Panda action adaptation","sample":"libero_sample.json"},
+    {"name":"Open X-Embodiment","role":"supplementary candidate","release":"2023 release","official_source":"https://github.com/google-deepmind/open_x_embodiment","code_license":"Apache-2.0","dataset_terms":"Check individual constituent dataset terms","intended_use":"Selective cross-embodiment observations and action transfer","sample":"Documentation only"},
+    {"name":"COCO","role":"supplementary candidate","release":"2017","official_source":"https://cocodataset.org/dataset/download.htm","code_license":"BSD-style upstream API license","dataset_terms":"Annotations CC BY 4.0 and separate image rights","intended_use":"RGB recognition and captions","sample":"Documentation only"}
+  ]
+}

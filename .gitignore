@@ -26,3 +26,12 @@ weights/
 secrets/
 .aws/
 
+
+# Preserve only the small language annotation sources.
+!datasets/
+datasets/*
+!datasets/language/
+datasets/language/*
+!datasets/language/*.md
+!datasets/language/schema.json
+!datasets/language/seed_examples.jsonl

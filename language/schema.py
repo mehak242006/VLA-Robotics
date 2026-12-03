@@ -1,10 +1,25 @@
 """Typed single-step command and interpreter contracts."""
 
 from dataclasses import asdict, dataclass
+import re
 from typing import Literal, Protocol
 
 
 Status = Literal["success", "ambiguous", "incomplete", "unsupported", "invalid_model_output", "inference_failure"]
+SpatialFrame = Literal["robot_base", "world", "camera_optical"]
+
+
+def explicit_spatial_frame(instruction: str) -> SpatialFrame:
+    """Detect an explicit view/world qualifier without interpreting directions."""
+    if re.search(
+        r"\b(?:camera|image|screen|viewer)[ -](?:relative|left|right|view|frame)"
+        r"|\b(?:from|in) (?:the )?(?:camera|image|viewer)(?:'s)? (?:view|perspective|frame)\b",
+        instruction, re.I,
+    ):
+        return "camera_optical"
+    if re.search(r"\b(?:world frame|world-relative|world coordinates)\b", instruction, re.I):
+        return "world"
+    return "robot_base"
 
 
 @dataclass(frozen=True)
@@ -43,6 +58,7 @@ class Command:
     ambiguity: tuple[str, ...] = ()
     validation_errors: tuple[str, ...] = ()
     requires_scene_resolution: bool = False
+    spatial_frame: SpatialFrame = "robot_base"
 
 
 @dataclass(frozen=True)

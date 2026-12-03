@@ -448,3 +448,74 @@ Exact match requires status and action count for each trial. For successful refe
 For one-, two-, three-, and four-action tasks, deterministic exact results were 22/23, 69/73, 7/7, and 1/1. FLAN-T5 results were 0/23, 3/73, 1/7, and 0/1. The model missed the 85% target. Its frequent failures included 86 trials with target mismatches, 56 invalid outputs, and 39 incorrect action counts. Categories can overlap. The deterministic grammar missed “back” and four conversational instructions with passive constructions, implicit sequence markers, or indirect restrictions. [Per-trial benchmark and error analysis](benchmarks/phase5b.json)
 
 The default suite passed 146 tests, including all 129 prior offline tests, with three opt-in model tests skipped. The real CPU FLAN-T5 decomposition test passed separately with the Hub offline. Future fine-tuning should use independently annotated task graphs with reversed temporal clauses, coreference, group selectors, explicit constraint scope, and examples that require clarification. Preserve the current held-out set and include a separate blind free-form test. This phase measures symbolic decomposition only.
+
+## Phase 6A grounding
+
+The demo connects a synchronized RGB-D camera to detection and localization, and a language interpreter to structured tasks. Detection supplies image regions and visual labels. Localization estimates observed 3D positions and uncertainty from calibrated depth. Language interpretation supplies actions, descriptors, relationships, dependencies and constraints. Grounding binds target, reference and protected-object slots to observations. Planning would determine destinations and safe motion. Execution would dispatch that motion and verify the result. Phase 6A ends at grounding.
+
+A scene object carries an observation-scoped ID, source frame, region and mask when available, a read-only RGB crop, observed color, optional semantic category, pose-fit geometry, dimensions, surface centroid, world/base positions and uncertainty. Classical detection uses color and cube-fit evidence without emitting a semantic category from color. Observation IDs expire with their frame. The result retains the original task, candidate rankings, role bindings and readiness per step. Anaphora such as “it” reuses the object binding. Later steps that mention moved objects require fresh observations. Explicit groups retain member bindings, “both” requires exactly two matches and “all” remains conditional on scene coverage.
+
+### Coordinate convention
+
+The Panda base origin is at the configured base XY on the tabletop. Its mount has identity rotation relative to world. Base and world use metres. The calibrated camera optical frame uses X image-right, Y image-down and positive Z along the optical ray axis. World/base transforms come from calibration and the installed base pose. Robot-relative qualifiers follow these axes across camera viewpoints.
+
+~~~text
+                     +X forward
+                          ^
+                          |
+          +Y left <--- Panda ---> -Y right
+                          |
+                          v
+                     -X backward
+
+               +Z up, -Z down
+~~~
+
+Existing commands default to robot_base. The schema also distinguishes world and camera_optical. Camera-relative spatial requests receive an unsupported status. Relative destination geometry remains symbolic. A successful visual match can describe an unsupported grasp shape. “On top of” and elevated “above” placements retain their language and reference bindings and receive unsupported physical capability. Basic cube stacking is a possible Phase 7 extension subject to feasibility experiments. Future execution benchmarks should report unsupported requests separately from attempted tasks.
+
+### Matching and demonstration
+
+Deterministic mode matches observed category, color and geometric qualifiers. Positional comparators use base coordinates by default and reject unresolved ties or insufficient localization. Semantic mode reuses the local pretrained OpenAI CLIP ViT-B/32 checkpoint from Phase 4D. It encodes padded RGB crops with available masks and the text prompt “a tabletop image of …”, normalizes the vectors and ranks by cosine similarity. Scores are uncalibrated. The official CLIP release uses MIT terms. [OpenAI CLIP source and license](https://github.com/openai/CLIP)
+
+Hybrid mode filters known color/category contradictions, then ranks by 0.65 cosine + 0.30 attribute compatibility + 0.05 localization quality. The neural similarity floor is 0.20 and the ranking margin is 0.025. Ties, absent objects and unsupported attributes have explicit outcomes and clarification text. Semantic and hybrid mode surface CLIP failures. [Thresholds and weights](configs/grounding.toml)
+
+The held-out run used fixed 10% neutral padding, optional region masks, and a single fixed prompt. A separate development diagnostic run afterward used four color-cube prompts on each of seeds 42 and 43, using detector colors to check top-1 retrieval. Both padding levels (0% and 10%) scored 8/8 without masks and 7/8 with masks. The held-out configuration remains frozen. Evaluate mask effects on independently annotated clutter and occlusion before changing defaults.
+
+~~~powershell
+python -m examples.grounding_demo --direct --seed 42 --command "Move the blue block to the right of the green cube"
+.\.venv-neural\Scripts\python.exe -m examples.grounding_demo --mode hybrid --device cpu --command "Pick up the yellow cube, then place it beside the red cube" --output-dir outputs/grounding-gui
+.\.venv-neural\Scripts\python.exe -m examples.grounding_demo --direct --benchmark --device cpu
+python -m scripts.validate_language_dataset
+~~~
+
+Omit --direct for the PyBullet GUI. Use --language transformer and --perception neural or hybrid with the existing neural environment. Use --novel for the novel-color scene and --device cuda on a CUDA installation. The default is baseline language, classical RGB-D and deterministic grounding. Neural-only detection can ground categories from RGB and reports missing depth geometry for positional qualifiers. Outputs include a JSON report and an annotated copy of the RGB image showing roles, highest applicable cosine on each candidate, and base coordinates. The default seed grounded the blue target as frame-0-object-1 and green reference as frame-0-object-2 while preserving “right of” for future planning.
+
+### Held-out evaluation
+
+The CPU run used 174 authored instruction-scene pairs across scene seeds 610–627, separate from development seeds 42–43. Cohorts include two camera viewpoints, partial visibility, same-color distractors, size and position qualifiers, groups, multiple references and dependencies, negatives, and two novel cases. Each instruction has independently specified slots and identity roles. Evaluation alone projects simulator reference boxes and greedily associates detections one-to-one at IoU ≥ 0.50 without comparing labels. Unmatched expected objects count against accuracy. Both settings use camera-derived classical perception. Isolated grounding uses annotated language slots. End-to-end grounding adds baseline parsing of the original instruction. Exact match scores statuses and role bindings, including capability on stacking cases and freshness on dependent tasks. The supported-case denominator excludes 40 stacking, missing and intentionally ambiguous cases. Top-k is for the first expected target among the first k ranked entries, regardless of the final status.
+
+| CPU grounding result | Deterministic | CLIP semantic | Hybrid |
+| --- | ---: | ---: | ---: |
+| Isolated exact | 161/174 | 46/174 | 166/174 |
+| End-to-end exact | 149/174 | 42/174 | 154/174 |
+| Isolated supported exact | 122/134 | 28/134 | 127/134 |
+| End-to-end supported exact | 110/134 | 24/134 | 115/134 |
+| End-to-end targets | 128/150 | 44/150 | 131/150 |
+| End-to-end references | 69/72 | 26/72 | 71/72 |
+| End-to-end constraints | 11/12 | 1/12 | 11/12 |
+| End-to-end group exact | 26/28 | 0/28 | 27/28 |
+| End-to-end group precision / recall | 100% / 95% | 32% / 52% | 98% / 98% |
+| End-to-end top-1 / top-3 | 114/150 · 119/150 | 105/150 · 126/150 | 115/150 · 126/150 |
+| End-to-end error coverage | 25/25 | 132/132 | 20/20 |
+
+Localization was available for 69/74 camera detections across the held-out scenes. Multi-reference, ambiguity, missing, group and cohort denominators are in the JSON report. The dedicated coordinate regression checks confirm robot-relative qualifier invariance for two views. CLIP initialized in about 12.0 s. Isolated mean/median grounding times were 0.092/0.086 ms deterministic, 47.91/0.172 ms semantic and 0.768/0.127 ms hybrid. The shared cache charges the first CLIP encodes to isolated semantic mode, so these timings do not measure standalone cold pipelines. Per-trial perception and language timings are recorded separately. [Per-case benchmark](benchmarks/phase6a.json)
+
+Pure semantic ranking had 85 ambiguous-target outcomes among failed isolated cases and struggled to distinguish actual absence from weak visual similarity. Isolated hybrid failed two position-qualifier cases with incomplete localization and missed the novel orange object under classical perception. It resolved the one novel-sphere test. Baseline parsing failed all 12 repetitions of the benchmark's conversational template, which isolated hybrid solved. Reused language templates across held-out scenes and the small novel-category cohort limit generalization claims. Independently authored evaluation is still needed, including the external reviewer's preliminary concern. These component results do not measure manipulation success or establish the final robot KPIs.
+
+A separate smoke run with FLAN-T5, hybrid perception and semantic grounding processed “Lift the blue cube” and returned object_not_found with zero accepted detections. The benchmark table uses classical perception and baseline language. The default regression suite passed 153 tests with four opt-in tests skipped. The opt-in real CLIP CPU test passed with Hugging Face offline.
+
+### Dataset preparation
+
+There are 120 synthetic, unreviewed candidates and zero human-reviewed examples. Keep paraphrase families together, collect new phrases independently, and reserve human-authored and reviewed commands for evaluation. The validator checks provenance, split and review gates, exact and near duplicates, and Phase 5 holdout overlap. [Annotation guide](datasets/language/annotation_guide.md) · [Dataset workflow](datasets/language/README.md)
+
+CLIPort is the primary public candidate for RGB-D tabletop pick/place. LIBERO is the fallback, pending clarification of its dataset terms. The assessment documents an actual LIBERO HDF5 range inspection, Panda retargeting, COCO and Open X-Embodiment, and input/action schema requirements. Phase 10 remains the milestone for actual public dataset ingestion, vision and language fine-tuning, and action-policy training. [Feasibility assessment](docs/dataset_feasibility.md) · [Dataset manifest](docs/dataset_manifest.json)

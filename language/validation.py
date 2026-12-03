@@ -4,7 +4,7 @@ import math
 import re
 from dataclasses import replace
 
-from .schema import Command, Distance, ObjectDescription
+from .schema import Command, Distance, ObjectDescription, explicit_spatial_frame
 
 
 ACTIONS = {
@@ -69,7 +69,7 @@ def descriptor(value: str) -> tuple[ObjectDescription | None, tuple[str, ...]]:
 
 def validate(instruction: str, fields: dict[str, str], *, require_grounding: bool = False) -> Command:
     """Validate typed slots from a parser. Never inspect the instruction for repairs."""
-    command = Command(instruction)
+    command = Command(instruction, spatial_frame=explicit_spatial_frame(instruction))
     if not isinstance(fields, dict) or any(not isinstance(value, str) for value in fields.values()):
         return replace(command, status="invalid_model_output", validation_errors=("invalid_field_type",))
     kind = clean(fields.get("kind", "single"))
@@ -152,5 +152,5 @@ def validate(instruction: str, fields: dict[str, str], *, require_grounding: boo
         status = "incomplete"
     return Command(
         instruction, action, target, tuple(refs), relation, direction, distance, destination,
-        constraints, status, ambiguity, tuple(errors), bool(target or refs),
+        constraints, status, ambiguity, tuple(errors), bool(target or refs), command.spatial_frame,
     )
