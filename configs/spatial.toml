@@ -1,0 +1,21 @@
+[cell]
+resolution_m = 0.012
+table_tolerance_m = 0.006
+min_table_samples = 2
+obstacle_margin_m = 0.008
+protected_margin_m = 0.025
+max_uncertainty_m = 0.015
+
+[relations]
+ordering_m = 0.015
+near_m = 0.15
+far_m = 0.30
+next_to_m = 0.075
+alignment_m = 0.025
+between_perpendicular_m = 0.030
+
+[goals]
+edge_clearance_m = 0.020
+distance_tolerance_m = 0.003
+directional_lateral_offsets_m = [0.0, -0.035, 0.035, -0.075, 0.075]
+extra_clearances_m = [0.0, 0.035, 0.075]

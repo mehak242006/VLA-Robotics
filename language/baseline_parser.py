@@ -43,8 +43,9 @@ class BaselineInterpreter:
                 remaining, reference = remaining[:location.start()].strip(), location[2]
                 if fields["relationship"] == "between":
                     refs = reference.split(" and ", 1)
-                    if len(refs) == 2 and re.fullmatch(r"(?:the )?\w+", refs[0]) and refs[1].endswith(" blocks"):
-                        refs[0] += " block"
+                    if (len(refs) == 2 and re.fullmatch(r"(?:the )?\w+", refs[0])
+                            and (shared := re.search(r"\b(block|cube|object)s$", refs[1]))):
+                        refs[0] += " " + shared[1]
                         refs[1] = refs[1][:-1]
                     fields["references"] = ";".join(refs)
                 else:

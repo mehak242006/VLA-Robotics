@@ -519,3 +519,79 @@ A separate smoke run with FLAN-T5, hybrid perception and semantic grounding proc
 There are 120 synthetic, unreviewed candidates and zero human-reviewed examples. Keep paraphrase families together, collect new phrases independently, and reserve human-authored and reviewed commands for evaluation. The validator checks provenance, split and review gates, exact and near duplicates, and Phase 5 holdout overlap. [Annotation guide](datasets/language/annotation_guide.md) · [Dataset workflow](datasets/language/README.md)
 
 CLIPort is the primary public candidate for RGB-D tabletop pick/place. LIBERO is the fallback, pending clarification of its dataset terms. The assessment documents an actual LIBERO HDF5 range inspection, Panda retargeting, COCO and Open X-Embodiment, and input/action schema requirements. Phase 10 remains the milestone for actual public dataset ingestion, vision and language fine-tuning, and action-policy training. [Feasibility assessment](docs/dataset_feasibility.md) · [Dataset manifest](docs/dataset_manifest.json)
+
+## Phase 6B scene graphs and spatial reasoning
+
+~~~text
+Natural language -> Language interpretation ------+
+                                                   v
+Camera RGB-D -----> Detection and localization -> Grounding -> Observed 3D scene graph
+                                                       |                 |
+                                                       +--------> Spatial goal conditions
+                                                                         |
+                                           Candidate object poses -> Geometric validation
+                                                                         |
+                                                                  Future action planning
+~~~
+
+Language interpretation and perception can run independently before grounding. The scene graph contains calibrated tabletop geometry and camera-derived object nodes. Object IDs are local to an observation, and symbolic bindings and target, reference and protection roles are recorded separately. Nodes carry world and base position, fitted dimensions, planar bounds, detection metadata and uncertainty. A cube fit supports upright geometry when localization quality is sufficient. It does not establish semantic class or yaw. The graph keeps uncertain and unsupported observations and records true, false and unknown relations. A graph edge describes an observation. A requested goal is a condition for a future scene.
+
+### Frames and dataset contracts
+
+Robot base remains the default, with +X forward, +Y left and +Z up. Simulation world has its own origin. Camera optical coordinates use +X pixel-right, +Y pixel-down and +Z forward. Camera-relative language remains unsupported. A transform T_reference_subject maps subject coordinates into the named reference. Pose contracts distinguish the hand, grasp target, TCP, observed object center and desired object pose. The contract uses metres, radians and normalized XYZW quaternions. Missing yaw stays unspecified, while goals can require an upright placement or preservation of existing orientation.
+
+The observation contract wraps synchronized RGB uint8 and float metric optical Z, with NaN or clipped depth invalid, along with image dimensions, intrinsics, bidirectional extrinsics, base transform, calibration fingerprint, episode/frame identity, freshness, and a timestamp in simulation seconds. Scene graph JSON includes calibration metadata without embedding image buffers. The action contracts distinguish absolute Cartesian poses, relative translation and rotation-vector deltas, joint values with absolute/delta/velocity semantics, and width/open/close or suction gripper commands for a named embodiment. [Dataset adapter implications](docs/dataset_feasibility.md)
+
+### Predicates, occupancy and candidates
+
+- Directional edges use signed center displacement over 15 mm. The uncertainty band is the sum of the involved horizontal fit uncertainties. The sign-reversed edge gives the inverse relation. Above and below are descriptive, and elevated placement receives an unsupported status.
+- For XY footprints, let gx and gy be the positive gaps on each axis. Boundary distance is hypot(gx, gy). Near uses 150 mm, far uses 300 mm and next-to requires disjoint footprints within 75 mm. Alignment uses a 25 mm tolerance along either axis. Overlap uses signed penetration on both projected axes. Directional goals additionally require edge-to-edge clearance along the requested axis.
+- Between is ternary. The target footprint must fit along the reference segment, its center must be within 30 mm of that segment, and it must clear both references. Static table support uses bottom height and XY containment. Geometry at thresholds can remain indeterminate.
+- A 12 mm tabletop raster uses calibrated depth transformed from optical to world coordinates. Two or more returns within 6 mm of the tabletop establish a free cell when no foreground return is present. Foreground marks occupancy even without an object detection. Insufficient evidence stays unknown. Candidate footprints are inflated by target uncertainty. Fitted obstacles add their own uncertainty, and depth obstacles are checked within the obstacle clearance cushion even when absent from the graph. Only depth assigned to a reliable moving-target footprint may be removed from future occupancy. A single view cannot certify occluded areas or recover unobserved shapes.
+- The generator enumerates deterministic lateral and gap offsets for directional goals, several sides for near and next-to, and sample points along the segment for between. Explicit distances mean signed center displacement from the current object center, with no alternative displacement silently substituted. Direction-only commands without a distance and arbitrary tabletop coordinates outside the language schema are unresolved.
+- Candidate validation checks target pose geometry, tabletop support, projected footprint within the configured Cartesian XY workspace, pose relationship, occupancy, clearance and protection. The default reference gap is 20 mm, obstacle gap 8 mm and protected gap 25 mm. Hard failures precede ranking by displacement, uncertainty and capped clearance. The desired Z is tabletop height plus half the fitted height. JSON retains rejected reasons and scores and reports selected poses in world and robot-base coordinates. The XY workspace test is a conservative destination screen. Phase 7A still needs grasp and release transforms, IK, collision checks and transport constraints.
+- Protection retains task-wide and step scope. Destination clearance alone cannot enforce protection during transport. Later goals involving an updated reference retain the dependency and wait for a new observation. Multi-object target bindings and quantifiers are preserved. Destination allocation for groups is deferred so multiple objects cannot be assigned the same footprint.
+
+The configuration is in [spatial.toml](configs/spatial.toml). Axis-aligned fits can overestimate extents for rotated objects and may miss unsupported contours. Finite sampling and conservative rasterization may reject a scene with a feasible placement. Generated poses describe future object centers and carry no independent reachability or trajectory guarantee.
+
+### Run the demonstration
+
+~~~powershell
+python -m examples.spatial_reasoning_demo --direct --seed 42 --command "Move the blue block to the right of the green cube"
+python -m examples.spatial_reasoning_demo --direct --command "Place the yellow cube between the red and green cubes" --output-dir outputs/spatial-between
+python -m examples.spatial_reasoning_demo --direct --command "Move the blue block beside the green cube without disturbing the red block" --output-dir outputs/spatial-protected
+python -m examples.spatial_reasoning_demo --direct --command "Move the blue block to the right of the green cube, then move the red block behind the blue block" --output-dir outputs/spatial-multi
+python -m examples.spatial_reasoning_demo --direct --benchmark
+.\.venv-neural\Scripts\python.exe -m examples.spatial_reasoning_demo --direct --benchmark --mode hybrid
+~~~
+
+Omit --direct for the PyBullet GUI. Baseline language, classical perception and deterministic grounding are defaults. Use --language transformer, --perception neural or hybrid, --mode semantic or hybrid, and --device cpu, cuda or auto in the appropriate model environment. Use --novel for a scene with unfamiliar colors and geometry. Exports include annotated_rgb.png, top_down.png, scene_graph.png, scene_graph.json and spatial_reasoning.json. The top-down map uses light gray for observed free space, dark gray for unknown, brown for depth obstacles, and outlines for future candidates. Green, cyan and pink mark target, reference and protected objects. A yellow outline marks the selected candidate. Phase 6B demonstrations issue no motion or gripper commands.
+
+### Evaluation protocol
+
+The benchmark uses 200 instruction-scene pairs, 10 deterministic held-out layouts (710–719) and 20 command families. Development layouts are 42–43. Layouts vary positions, cube sizes and viewpoint. Two have a masked RGB-D strip. The cylinder and the raw-depth obstacle check test geometry absent from classical cube detections. A uses controlled geometry and annotated task slots, B uses actual camera perception and those slots, and C uses raw text with baseline parsing and actual camera perception. A separate hybrid-grounding run uses the same B/C protocol. All earlier phase benchmarks remain intact.
+
+The oracle uses fixture positions and dimensions, direct geometric inequalities, and an independent 10 mm XY feasibility sweep (exact endpoint for explicit displacement). It tests each accepted candidate using independent support, workspace, ground-truth obstacle and protected clearances, and the requested predicate. Truth association for observed nodes is one-to-one at box IoU ≥ 0.50, without using predicted color to form matches. Binary relation precision and recall are computed over all ordered fixture pairs and 11 relation types once per scene. Unknown edges contribute to recall misses when true and remain in accuracy denominators. Occupancy counts compare sampled raster centers against fixture footprints; the comparison does not label unseen geometric free space as observed. Candidate validity is over all accepted candidate poses. Feasible success requires an independently valid selected pose or independently satisfied current goal and correct binding. The all-case metric also scores expected safe rejection and preservation of symbolic dependencies, with error labels on failed rows. These are geometric results. [Per-trial metrics](benchmarks/phase6b.json)
+
+| Held-out CPU metric | A controlled | B camera-derived | C end-to-end |
+| --- | ---: | ---: | ---: |
+| All-case exact outcomes | 198/200 | 176/200 | 166/200 |
+| Independently feasible success | 116/118 | 104/118 | 94/118 |
+| Feasible cases rejected | 2/118 | 14/118 | 24/118 |
+| Correct goal and object bindings | 180/200 | 170/200 | 160/200 |
+| Independently valid accepted candidates | 1,640/1,640 | 1,378/1,378 | 1,147/1,147 |
+| Invalid candidate acceptance | 0/1,640 | 0/1,378 | 0/1,147 |
+| Matched scene graph nodes | 50/50 | 40/50 | 40/50 |
+| Relationship precision / recall / F1 | 100% / 100% / 100% | 100% / 57.5% / 73.0% | 100% / 57.5% / 73.0% |
+| Relationship accuracy / unknown | 100% / 0% | 58.4% / 41.6% | 58.4% / 41.6% |
+| Protected-cohort candidates independently valid | 234/234 | 234/234 | 234/234 |
+| Dynamic dependency and group allocation deferrals | 10/10 each | 10/10 each | 10/10 each |
+| Categorized failures | 2/2 | 24/24 | 34/34 |
+| Reasoning mean / median, ms | 5.8 / 5.0 | 55.9 / 53.1 | 62.1 / 60.3 |
+| Pipeline mean / median, ms | 6.4 / 5.6 | 368.5 / 300.1 | 375.1 / 312.1 |
+
+Camera occupancy matched 3,683 of 4,320 sampled cells against fixture geometry, with 368 unknown. It marked 52 of 54 sampled fixture-occupied centers occupied. The two unsupported cohorts produced no accepted candidate in any setting. On the same layouts, offline CLIP hybrid grounding produced identical exact outcomes and valid-candidate counts to deterministic grounding in B and C. Its pipeline median was 400 ms in B and 372 ms in C. Timings reflect the measured CPU runs and include capture, detection and localization in B/C, with simulation setup and export outside the measurement.
+
+In the earlier layouts 700–709, one accepted pose missed clearance from a cylinder without a classical object node. The fix checks raw-depth foreground within the clearance buffer. A diagnostic reproduced the failed layout and confirmed the corrected rejection before the 710–719 run. In the fresh run, camera-derived feasible-case success fell short of 90%. The main misses were explicit displacements and the missing cylinder node. The end-to-end parser also missed the conversational template on all ten layouts. Commands reuse families across layouts and provide limited evidence about paraphrases written independently. A finite candidate set and unobserved space can cause safe rejections.
+
+For seed 42, the default right-of command selected world XYZ (0.1785, -0.3132, 0.6250) m. The between example selected (0.1622, -0.2404, 0.6250) m and the protected next-to example selected (0.2135, -0.1387, 0.6250) m. The multi-step demo generated only the first destination and deferred the second step until a new observation.

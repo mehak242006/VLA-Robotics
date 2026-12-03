@@ -36,7 +36,7 @@ def constraint(phrase: str) -> Constraint:
         obj, conflicts = descriptor(match[1])
         if obj and not conflicts:
             return Constraint("avoid" if text.startswith("avoid") else "no_move", text, obj)
-    match = re.fullmatch(r"keep (.+) in (?:its|their) original position", text)
+    match = re.fullmatch(r"keep (.+) (?:in (?:its|their) original position|where (?:it is|they are))", text)
     if match:
         obj, conflicts = descriptor(match[1])
         if obj and not conflicts:
