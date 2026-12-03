@@ -1,0 +1,4 @@
+[transformer]
+max_plan_tokens = 96
+max_steps = 12
+prompt = "Rewrite as a numbered list of the separate actions, sorted in the order they should happen:"

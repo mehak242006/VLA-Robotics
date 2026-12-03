@@ -1,0 +1,46 @@
+[sequential]
+Move the blue block beside the green cube, then lift the red block.|move~blue block~next to~green cube;lift~red block
+Lift the red cube, then release the blue disk.|lift~red cube;release~blue disk
+Grab the white lid, followed by lifting the brown puck.|grasp~white lid;lift~brown puck
+First take the white ring, then lift the green prism, and finally release the ring.|pick~white ring;lift~green prism;release~=white ring
+Release the gray gear and grasp the violet handle.|release~gray gear;grasp~violet handle
+Pick up the yellow cube, then place it beside the red cube.|pick~yellow cube;place~=yellow cube~next to~red cube
+First move the green cube, then lift the smallest yellow object, and finally place it beside the green cube.|@3||ambiguous
+Grasp the slate peg; release that peg.|grasp~slate peg;release~=slate peg
+[temporal]
+Before moving the red block, place the blue block behind the green cube.|@2||incomplete
+Before lifting the beige disk, release the plum ring.|release~plum ring;lift~beige disk
+After picking up the copper clamp, move the pink lid forward.|pick~copper clamp;move~pink lid~~~forward
+Lift the ruby washer after releasing the silver tile.|release~silver tile;lift~ruby washer
+Move the ivory rod backward before grasping the teal screw.|move~ivory rod~~~backward;grasp~teal screw
+[groups]
+Move the red and yellow blocks to the left of the green cube.|move~red block+yellow block~left of~green cube
+Move all cylinders to the left of the blue object.|move~all*?cylinder~left of~blue object
+Move every cylinder away from the green object.|move~all*?cylinder~away from~green object
+Place both red cubes behind the blue block.|place~2*?red cube~behind~blue block
+Grab the copper rod and the black cap.|grasp~copper rod+black cap
+Lift the green and white disks, then release them.|lift~green disk+white disk;release~=green disk+=white disk
+[bindings]
+Move the blue block to the right of the green cube, then place the red block behind the blue block.|move~blue block~right of~green cube;place~red block~behind~=blue block~~~1
+Move the blue block beside the green cube, then lift the same blue block.|move~blue block~next to~green cube;lift~=blue block
+Lift the smallest yellow cube, then move the first object forward.|lift~smallest yellow cube;move~=smallest yellow cube~~~forward
+Shift the turquoise pen right, then pick up the previously moved pen.|move~turquoise pen~~~right;pick~=turquoise pen
+Release the navy puck, then lift the other puck.|release~navy puck;lift~?puck
+Pick up the cyan nut, then release it.|pick~cyan nut;release~=cyan nut
+[constraints]
+Move the red block forward without disturbing the yellow cube.|move~red block~~~forward~no_move=yellow cube
+Move the red block without moving the red block.|@1||contradictory
+Move the blue block beside the green cube, then lift it.|@2||ambiguous
+Lift the green ring; globally, do not move the purple disk.|lift~green ring|no_move=purple disk
+Shift the ochre cup left slowly, then release it.|move~ochre cup~~~left~slow;release~=ochre cup
+Place the orange lid next to the peg without turning it.|place~orange lid~next to~peg~~preserve_orientation
+Pick the cyan clip; globally, keep the green cube in its original position.|pick~cyan clip|no_move=green cube
+Lift the brass cap; avoid the white disk.|lift~brass cap|avoid=white disk
+[negative]
+Lift it, then release the amber hinge.|@2||ambiguous
+Lift the pink trivet while moving the white tray forward.|@2||ambiguous
+Pick up the black handle, then paint the blue jar.|@2||unsupported
+Place the red cube on top of the green cube; do not stack objects.|@1||contradictory
+Lift the rusted lever, then move the cream jug.|@2||incomplete
+Lift the oval lid; polish the blue stopper.|@2||unsupported
+Please grab the red wheel and lift the blue axle.|grasp~red wheel;lift~blue axle

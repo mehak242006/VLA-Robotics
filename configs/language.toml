@@ -1,0 +1,5 @@
+model_dir = "weights/flan-t5-base"
+device = "cpu"
+max_input_tokens = 512
+max_new_tokens = 18
+batch_size = 12

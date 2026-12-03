@@ -1,0 +1,113 @@
+[sequential]
+Lift the amber spacer, then release the navy cap.|lift~amber spacer;release~navy cap
+Pick up the teal collet and grasp the beige cork.|pick~teal collet;grasp~beige cork
+Grasp the ivory holder, followed by raising the black puck.|grasp~ivory holder;lift~black puck
+Lift the yellow socket. Next, release the silver hook.|lift~yellow socket;release~silver hook
+First grasp the lilac funnel, then lift the pearl disk, and finally release the green pin.|grasp~lilac funnel;lift~pearl disk;release~green pin
+Raise the brown lid; take the gray rod; release the jade peg.|lift~brown lid;pick~gray rod;release~jade peg
+Take the orange knob, then lift the pink barrel, next hold the tray.|@3||unsupported
+Release the red latch, then grab the teal bearing, then lift the dark clip.|release~red latch;grasp~teal bearing;lift~dark clip
+Grip the black cord and move the lime spacer forward.|grasp~black cord;move~lime spacer~~~forward
+Slide the silver crank left, next lift the violet sleeve.|move~silver crank~~~left;lift~violet sleeve
+Reposition the square cap backward and release the round nut.|move~square cap~~~backward;release~round nut
+First lift the ceramic bead, then grasp the white shell, then move the navy pin right, and finally release the brass cup.|lift~ceramic bead;grasp~white shell;move~navy pin~~~right;release~brass cup
+[temporal]
+Before lifting the gray key, grasp the orange clamp.|grasp~orange clamp;lift~gray key
+After releasing the violet jar, lift the blue clasp.|release~violet jar;lift~blue clasp
+Place the green ring behind the lid after raising the navy cap.|lift~navy cap;place~green ring~behind~lid
+Take the black hook before moving the white tile right.|pick~black hook;move~white tile~~~right
+Before shifting the teal peg forward, put the gold fitting near the blue cylinder.|place~gold fitting~near~blue cylinder;move~teal peg~~~forward
+After moving the ivory puck to the left of the gray spacer, release the orange cap.|move~ivory puck~left of~gray spacer;release~orange cap
+Move the white knob back before releasing the black peg.|move~white knob~~~backward;release~black peg
+Grip the purple ball after picking up the red lid.|pick~red lid;grasp~purple ball
+Before placing the pink cork beside the funnel, lift the steel washer.|lift~steel washer;place~pink cork~next to~funnel
+After grasping the brown wedge, pick up the gray cover, then lift the teal wheel.|grasp~brown wedge;pick~gray cover;lift~teal wheel
+Release the white magnet before grabbing the yellow spring.|release~white magnet;grasp~yellow spring
+Before raising the blue axle, move the green rod left.|move~green rod~~~left;lift~blue axle
+[groups]
+Lift the beige and coral cones.|lift~beige cone+coral cone
+Move every orange sphere away from the white lid.|move~all*?orange sphere~away from~white lid
+Pick both pink washers.|pick~2*?pink washer
+Grasp the black wire and the silver handle.|grasp~black wire+silver handle
+Place three navy cubes behind the teal tray.|place~3*?navy cube~behind~teal tray
+Move all yellow pegs to the right of the black cup.|move~all*?yellow peg~right of~black cup
+Release the purple and orange rings, then lift them.|release~purple ring+orange ring;lift~=purple ring+=orange ring
+Take each blue box.|pick~all*?blue box
+Shift 4 red clips left.|move~4*?red clip~~~left
+Put both violet tiles on top of the green mat.|place~2*?violet tile~on top of~green mat
+Grab the copper plate and the wooden pin.|grasp~copper plate+wooden pin
+Move all white rings behind the tab.|move~all*?white ring~behind~tab
+[bindings]
+Lift the violet nut, then move it to the right of the jade cup.|lift~violet nut;move~=violet nut~right of~jade cup
+Pick up the brown ring, then release the same ring.|pick~brown ring;release~=brown ring
+Grab the gray cup, then lift that object.|grasp~gray cup;lift~=gray cup
+Pick up the lilac cap, then raise the first object.|pick~lilac cap;lift~=lilac cap
+Shift the copper pin backward, then pick up the previously moved pin.|move~copper pin~~~backward;pick~=copper pin
+Grab the white block, then release the other block.|grasp~white block;release~?block
+Lift the green collar, then move the same green collar up.|lift~green collar;move~=green collar~~~up
+Lift the violet box, then release the violet box.|lift~violet box;release~=violet box
+Release the ceramic cone, then grasp the same ceramic cone.|release~ceramic cone;grasp~=ceramic cone
+Move the white vial forward, then lift the previously moved vial.|move~white vial~~~forward;lift~=white vial
+Raise both fuchsia bolts, then release them.|lift~2*?fuchsia bolt;release~2*=fuchsia bolt
+Grasp the smallest blue ring, then release that ring.|grasp~smallest blue ring;release~=smallest blue ring
+[dynamic]
+Move the olive block behind the gray jar, then place the yellow lid in front of the olive block.|move~olive block~behind~gray jar;place~yellow lid~in front of~=olive block~~~1
+Shift the black spool forward, then put the green handle near the black spool.|move~black spool~~~forward;place~green handle~near~=black spool~~~1
+Move the red disk left, then lift the pink cap, then place the brass knob beside the red disk.|move~red disk~~~left;lift~pink cap;place~brass knob~next to~=red disk~~~1
+Place the white ring beside the bowl, then position the tan clamp behind the white ring.|place~white ring~next to~bowl;place~tan clamp~behind~=white ring~~~1
+Move the white puck right, then move the white puck up, then put the blue jar above the white puck.|move~white puck~~~right;move~=white puck~~~up;place~blue jar~above~=white puck~~~2
+Place the yellow cone behind the block, then set the gray mug on top of the yellow cone.|place~yellow cone~behind~block;place~gray mug~on top of~=yellow cone~~~1
+Move the lavender clip backward, then place the screw beside the first object.|move~lavender clip~~~backward;place~screw~next to~=lavender clip~~~1
+Lift the brown pillar, then place the pink tab near that pillar.|lift~brown pillar;place~pink tab~near~=brown pillar~~~1
+Slide the green ring left, then move the copper lid away from the green ring.|move~green ring~~~left;move~copper lid~away from~=green ring~~~1
+Move the blue jar up, then put the blue cap between the blue jar and the green bowl.|move~blue jar~~~up;place~blue cap~between~=blue jar+green bowl~~~1
+[constraints]
+Move the amber puck forward without disturbing the violet wheel.|move~amber puck~~~forward~no_move=violet wheel
+Shift the beige tile right slowly, then lift the brown wedge.|move~beige tile~~~right~slow;lift~brown wedge
+Place the cerulean lid beside the orange plate without rotating it.|place~cerulean lid~next to~orange plate~~preserve_orientation
+Lift the white wedge; globally, avoid the red wire.|lift~white wedge|avoid=red wire
+Throughout, do not move the ochre nut; shift the blue lid right.|move~blue lid~~~right|no_move=ochre nut
+Pick up the white magnet; maintain object orientation.|pick~white magnet|preserve_orientation
+Release the green cylinder; keep the violet prism in its original position.|release~green cylinder|no_move=violet prism
+Raise the long tube, then move the steel key left without moving the slate puck.|lift~long tube;move~steel key~~~left~no_move=slate puck
+Place the white spool near the lid while keeping it upright; do not stack objects.|place~white spool~near~lid~~preserve_orientation|no_stack
+Move the gray piston forward slowly; avoid the beige latch.|move~gray piston~~~forward~slow|avoid=beige latch
+Lift the brown spacer, then release the bronze disk; globally, move slowly.|lift~brown spacer;release~bronze disk|slow
+Shift the black cover right without disturbing the gray screw, then raise the screw cap.|move~black cover~~~right~no_move=gray screw;lift~screw cap
+[novel]
+Lift the indigo plumb bob, then grip the maroon escutcheon.|lift~indigo plumb bob;grasp~maroon escutcheon
+Take the coral heat sink, then place the lime relay beside the copper caliper.|pick~coral heat sink;place~lime relay~next to~copper caliper
+Move the lavender densitometer left, then raise the ivory reticle.|move~lavender densitometer~~~left;lift~ivory reticle
+Raise the turquoise feeler gauge before placing the red shim behind the pulley.|lift~turquoise feeler gauge;place~red shim~behind~pulley
+Grasp the maroon lathe chuck, then release the same chuck.|grasp~maroon lathe chuck;release~=maroon lathe chuck
+Take the rightmost silver flux brush; set the cyan gasket near the bore gauge.|pick~rightmost silver flux brush;place~cyan gasket~near~bore gauge
+Move the smallest olive grommet forward, then release the indigo bobbin.|move~smallest olive grommet~~~forward;release~indigo bobbin
+Lift the tallest navy rivet; grip the smallest pink linkage.|lift~tallest navy rivet;grasp~smallest pink linkage
+Move the turquoise drill shank 3 cm forward, then lift the gray clamp.|move~turquoise drill shank~~~forward~~~3 cm;lift~gray clamp
+Put the maroon chamfer tool into the parts tray, then lift the blue disk.|place~maroon chamfer tool~~~~~~~the parts tray;lift~blue disk
+[free_form]
+Could you lift the amber tile, then take the black square?|lift~amber tile;pick~black square
+Please move the navy rod right. Next, grab the brass clip.|move~navy rod~~~right;grasp~brass clip
+I need you to release the teal washer before lifting the lime roller.|release~teal washer;lift~lime roller
+Would you pick the tin lid and release the copper insert?|pick~tin lid;release~copper insert
+It would help if the gray square were lifted, with the orange peg released afterwards.|lift~gray square;release~orange peg
+Get the little blue plug into the tray, and once that's done, set the red handle beside the plug.|place~little blue plug~~~~~~~the tray;place~red handle~next to~=little blue plug~~~1
+I'd like you to move the blue screw up, then leave the white pin alone.|move~blue screw~~~up|no_move=white pin
+Can you take the white sprocket, followed by lifting the pink dowel?|pick~white sprocket;lift~pink dowel
+Please release the green handle, then put the smallest amber ring behind the tray.|release~green handle;place~smallest amber ring~behind~tray
+The gray washer should go beside the nut, but only after the disk is picked up.|pick~disk;place~gray washer~next to~nut
+Please lift the purple bump stop and then release that object.|lift~purple bump stop;release~=purple bump stop
+After moving the blue coil forward, could you raise the yellow bracket?|move~blue coil~~~forward;lift~yellow bracket
+[negative]
+Pick the green cap, then lift it beside the red cap.|pick~green cap;lift~=green cap~next to~red cap
+Lift the red knob and the blue knob, then release it.|@2||ambiguous
+Move the purple cube behind the orange disk, then grasp it.|@2||ambiguous
+Lift that object, then release the copper ring.|@2||ambiguous
+Lift the white vial while releasing the black stopper.|@2||ambiguous
+Move the green block right without moving the green block.|@1||contradictory
+Place the blue plate on top of the tan puck; globally, do not stack objects.|@1||contradictory
+Lift the red funnel; globally, keep the red funnel in its original position.|@1||contradictory
+Lift the blue washer, then move the cream plug.|@2||incomplete
+Pick the green bracket, then place the yellow rod between the spool.|@2||incomplete
+Raise the amber hinge, then count the objects.|@2||unsupported
+Release the teal cap, then paint the silver plate.|@2||unsupported

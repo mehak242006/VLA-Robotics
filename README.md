@@ -324,3 +324,127 @@ The neural model correctly recognized 12 of 12 spheres. It matched boxes for 10 
 These results show sphere recognition and substantial domain mismatch on the synthetic tabletop. The classical baseline remains the reliable choice for the default cubes. Depth refinement can improve an existing box but cannot recover an object the pretrained model missed. Mixed-geometry classical demos report color regions without fitting cube geometry. Camera-driven manipulation remains outside Phase 4D.
 
 The default environment passed 109 tests with one opt-in test skipped, including all 97 prior tests. The opt-in pretrained CPU test passed separately in the neural environment, which reported no broken dependencies. Both GUI neural and DIRECT hybrid demos returned two native boxes on the mixed fixture. A separate DIRECT pick-and-place run in the neural environment completed with 1.92 mm horizontal error. The pinned CLIP package emits a `pkg_resources` deprecation warning during initialization.
+
+## Natural-language command interpretation
+
+Phase 5A interprets one English command at a time. The language package can run by itself. It has no dependency on the simulator, perception, or robot control. FLAN-T5 is an instruction-tuned encoder-decoder Transformer. Small was tried first and scored 2/15 on the development comparison. Base scored 6/15 with the same extraction pipeline and was selected for held-out evaluation. The Small and Base SafeTensors files are 308 MB and 990 MB respectively. They use the Apache 2.0 license. [FLAN-T5 Small](https://huggingface.co/google/flan-t5-small) [FLAN-T5 Base](https://huggingface.co/google/flan-t5-base)
+
+Install the optional Transformers 4.57.3 and SentencePiece dependencies in the existing neural environment. Verification used Windows, Python 3.11.9, and PyTorch 2.8.0 CPU on an Intel Core Ultra 7 256V with 15.7 GiB RAM. The selected tokenizer files and model are cached under the ignored `weights/` directory. Set the local path or device in [language configuration](configs/language.toml). The CPU build reported CUDA unavailable. CUDA selection requires a matching CUDA-enabled PyTorch build.
+
+```powershell
+.\.venv-neural\Scripts\Activate.ps1
+python -m pip install -r requirements-language.txt
+$env:HF_HOME = Join-Path (Get-Location) "weights/huggingface"
+python -c "from huggingface_hub import snapshot_download; snapshot_download('google/flan-t5-base', revision='7bcac572ce56db69c1ea7c8af255c5d7c9672fc2', local_dir='weights/flan-t5-base', allow_patterns=['config.json','generation_config.json','model.safetensors','spiece.model','tokenizer.json','tokenizer_config.json','special_tokens_map.json'])"
+$env:HF_HUB_OFFLINE = "1"
+$env:OMP_NUM_THREADS = "4"
+python -m examples.language_demo --command "Grasp the red cube" --mode transformer --device cpu
+python -m examples.language_demo --command "Pick up the red cube" --mode baseline
+python -m examples.language_demo --interactive --mode transformer --output outputs/language.json
+python -m examples.language_demo --benchmark --device cpu
+```
+
+Once downloaded, the backend loads only local SafeTensors and tokenizer files. A single model instance answers short extraction questions with greedy decoding under `inference_mode`. It records each answer and the elapsed time. The validator normalizes generated slot formatting and supported synonyms, checks required fields and generated source evidence, and retains raw answers when validation rejects a prediction. It does not obtain fields from the baseline. Baseline mode runs a separately labeled deterministic grammar. Neither mode executes actions.
+
+The schema records the original instruction, canonical action, typed target and references (descriptor, color, category, size and positional qualifiers), relation, direction, distance and original units, explicit destination, constraints, ambiguity indicators, validation errors and scene-resolution flag. Supported canonical actions are pick, grasp, lift, move, place and release. Relations include left of, right of, behind, in front of, next to, near, between, above and on top of. Object descriptions can include previously unseen nouns. Linguistic issues such as an unresolved pronoun can produce `ambiguous`. A valid referring phrase can instead receive `success` with `requires_scene_resolution` set. Other statuses are `incomplete`, `unsupported`, `invalid_model_output` and `inference_failure`. Multiple detected actions are deferred to Phase 5B.
+
+The independently annotated dataset has [40 development commands](benchmarks/language/development.txt) and [120 held-out commands](benchmarks/language/held_out.txt), with no exact duplicates across splits. Each held-out success requires the correct status and exact canonical slots, including absent fields. Negative examples are scored on status. Field metrics use annotated values, with color also scored when absent from an annotated target. The held-out file spans spatial language, numerical movements, qualifiers, novel categories and combinations, explicit destinations, constraints, incomplete instructions, ambiguity and unsupported or multi-step commands. These are authored project fixtures.
+
+```powershell
+python -m pytest -q
+$env:VLA_REAL_LANGUAGE_TEST = "1"
+python -m pytest -q tests/test_language.py -k real_flan
+Remove-Item Env:VLA_REAL_LANGUAGE_TEST
+```
+
+### Phase 5A benchmark
+
+| Metric | FLAN-T5 Base | Baseline |
+| --- | ---: | ---: |
+| Exact interpretation | 30/120 (25.0%) | 119/120 (99.2%) |
+| Exact supported commands | 21/96 (21.9%) | 95/96 (99.0%) |
+| Valid structured output | 88/120 | 120/120 |
+| Ambiguity detected | 0/8 | 8/8 |
+| Unsupported detected / false positives | 8/8 / 10 | 8/8 / 0 |
+| Novel category exact | 4/16 | 16/16 |
+| Novel combination exact | 0/8 | 8/8 |
+| Mean / median latency | 936.46 / 690.86 ms | 0.143 / 0.052 ms |
+| Failed trials with a recorded error category | 90/90 | 1/1 |
+
+CPU model initialization, including the first framework import, took 24.52 seconds. The benchmark did not meet the 85% Transformer target. The baseline benefited from the benchmark's restricted one-step grammar and missed the unmatched direction spelling “upwards.” That score measures the authored fixture, with broader English coverage still unverified.
+
+The default suite passed 129 tests, including all 109 prior offline tests, with two opt-in model tests skipped. The separately executed pretrained language test passed with the Hub offline and reached a process peak working set of 1,211 MiB. A separate DIRECT manipulation regression completed with 1.92 mm horizontal placement error.
+
+| Scored field | FLAN-T5 Base | Baseline |
+| --- | ---: | ---: |
+| Action | 89/96 | 96/96 |
+| Full target | 37/96 | 95/96 |
+| Target color | 55/96 | 96/96 |
+| Target semantic category | 73/96 | 95/96 |
+| Spatial relationship | 14/24 | 24/24 |
+| Reference objects | 1/24 | 24/24 |
+| Direction | 15/18 | 17/18 |
+| Distance and unit | 4/16 | 15/16 |
+| Explicit destination | 1/7 | 7/7 |
+| Constraints | 0/3 | 3/3 |
+
+Base produced an exact grasp for “Grasp the red cube” and extracted both references for “Place the sphere between the red and green blocks” in development. It interpreted “Move the blue block to the right of the green cube” as a directional move and dropped the reference. The held-out benchmark found 59 target mismatches, 23 reference mismatches, and 32 invalid model outputs. Error categories overlap. The benchmark records all original inputs, model answers, validated outputs, and field failures. [Full Phase 5A benchmark](benchmarks/phase5a.json)
+
+A later fine-tuning iteration should train on independently annotated commands with varied wording, explicit missing-value labels, reference binding, ambiguous alternatives, and numeric units. Use canonical structured targets and keep validation separate. Partition by paraphrase family and object/relation combinations. Keep this benchmark frozen and add a separate blind set before evaluating a tuned model.
+
+## Complex command decomposition
+
+Phase 5B turns English instructions into symbolic task graphs. Each task has a stable identifier, ordered step IDs, Phase 5A commands, target groups, reference bindings, dependencies, local and global constraints, validation diagnostics, and backend provenance. The decomposition CLI defaults to the deterministic backend. The separate Transformer backend reuses the Phase 5A FLAN-T5 Base checkpoint and optional environment.
+
+```powershell
+python -m examples.decomposition_demo --command "Move the blue block beside the green cube, then lift the red block"
+python -m examples.decomposition_demo --command "Pick up the yellow cube, then place it beside the red cube" --mode baseline
+python -m examples.decomposition_demo --command "Move the blue block beside the green cube, then lift the red block" --mode transformer --device cpu
+python -m examples.decomposition_demo --interactive --mode baseline --output outputs/task-demo.json
+$env:HF_HUB_OFFLINE = "1"
+$env:OMP_NUM_THREADS = "4"
+python -m examples.decomposition_demo --benchmark --device cpu
+python -m pytest -q
+$env:VLA_REAL_DECOMPOSITION_TEST = "1"
+python -m pytest -q tests/test_decomposition.py -k real_pretrained
+Remove-Item Env:VLA_REAL_DECOMPOSITION_TEST
+```
+
+Run Transformer commands from the Phase 5A neural environment. Use `--device cuda` with a CUDA-enabled PyTorch build. The demo writes JSON to ignored `outputs/decomposition.json` or the supplied `--output` path.
+
+- **Deterministic grammar.** `then`, `first`, `next`, `finally`, `followed by`, and action conjunctions sequence steps. Recognized `before` and `after` clauses may reverse textual order. An object conjunction stays inside a step. A concurrent action introduced by `while` is ambiguous and receives no ordering edge.
+- **Groups and references.** Explicit groups retain the named member descriptors. `all`, `every`, and exact quantifiers such as `both` remain symbolic, with quantity supplied only by an explicit count. The graph binds unambiguous pronouns, named repeats, `same`, `first`, and `previously moved` within the task. For `the other block`, it keeps a scene-dependent selector and excludes prior candidates. When several objects could be “it,” clarification is required. In grouped actions, `targets` is authoritative and `command.target` exposes the first descriptor for Phase 5A compatibility.
+- **Dependencies.** Ordered steps carry sequence edges. A later relative destination referencing a previously moved object gains an `updated_spatial_reference` edge from its last writer. Its relationship is explicitly deferred to execution time. The graph checks step identifiers, reference bindings, cycles, missing destinations, and contradictory restrictions. It stores no computed destination coordinates.
+- **Constraints.** An inline `without` clause or speed modifier applies to its step. A standalone clause separated by a sequence delimiter is task-wide. Recognized kinds include avoid, immobility, slow movement, orientation preservation, and no stacking. Unknown restrictions are retained as unsupported. These are language-level declarations for a future planner.
+- **Pretrained path.** FLAN-T5 first generates ordered clauses using [the decomposition configuration](configs/decomposition.toml). A decoder splits generated list punctuation or sequence markers. The same checkpoint interprets each clause through the Phase 5A Transformer. Shared code validates and binds the generated fields. The original and atomic model output are retained, and missing clauses or generated facts lacking source evidence can be rejected. This path never calls the deterministic interpreter.
+
+“Pick up the yellow cube, then place it beside the red cube” links both actions to the same yellow cube binding. “Move the blue block to the right of the green cube, then place the red block behind the blue block” gives the second step an updated-spatial-reference dependency on the first. “Before moving the red block, place the blue block behind the green cube” orders the blue placement first and reports the missing destination for the red move.
+
+### Decomposition evaluation
+
+The [40 development instructions](benchmarks/language/decomposition_development.txt) include the supplied examples. The [104 held-out instructions](benchmarks/language/decomposition_held_out.txt) use independently written ordered annotations and no exact duplicates from development. Cohorts include basic sequences, temporal reversals, groups, pronouns, updated spatial references, constraints, novel terms, conversational phrasing, and negative cases. Each successful annotation lists atomic fields, expected binding states, dynamic producer indices, and global restrictions. Negative annotations record status and expected action count. Review used the English meaning of each instruction and the documented task schema. Phase 5A data and results are separate.
+
+Exact match requires status and action count for each trial. For successful references it additionally requires all ordered atomic fields, target groups, binding states, sequence and dynamic edges, relation timing, and constraints. Field denominators are counted separately over supported annotated slots. Execution order is scored on multi-step tasks and compares the ordered action/target pairs. Error coverage counts failed predictions that received at least one error category.
+
+| Held-out metric | Deterministic | FLAN-T5 Base |
+| --- | ---: | ---: |
+| Exact task | 99/104 (95.2%) | 4/104 (3.8%) |
+| Exact supported task | 87/92 | 2/92 |
+| Correct action count | 100/104 | 65/104 |
+| Valid structured task | 104/104 | 48/104 |
+| Exact atomic action | 165/172 | 23/172 |
+| Execution order | 68/72 | 3/72 |
+| Multi-object target group | 15/15 | 0/15 |
+| Reference binding | 36/37 | 3/37 |
+| Dependencies | 77/80 | 49/80 |
+| Updated spatial dependency | 10/11 | 5/11 |
+| Constraints | 14/15 | 0/15 |
+| Ambiguities detected / false positives | 4/4 / 0 | 1/4 / 1 |
+| Contradictions detected / false positives | 3/3 / 0 | 0/3 / 4 |
+| Free-form exact | 8/12 | 0/12 |
+| Mean / median latency | 0.582 / 0.426 ms | 2,487 / 2,104 ms |
+| Failed trials with error categories | 5/5 | 100/100 |
+
+For one-, two-, three-, and four-action tasks, deterministic exact results were 22/23, 69/73, 7/7, and 1/1. FLAN-T5 results were 0/23, 3/73, 1/7, and 0/1. The model missed the 85% target. Its frequent failures included 86 trials with target mismatches, 56 invalid outputs, and 39 incorrect action counts. Categories can overlap. The deterministic grammar missed “back” and four conversational instructions with passive constructions, implicit sequence markers, or indirect restrictions. [Per-trial benchmark and error analysis](benchmarks/phase5b.json)
+
+The default suite passed 146 tests, including all 129 prior offline tests, with three opt-in model tests skipped. The real CPU FLAN-T5 decomposition test passed separately with the Hub offline. Future fine-tuning should use independently annotated task graphs with reversed temporal clauses, coreference, group selectors, explicit constraint scope, and examples that require clarification. Preserve the current held-out set and include a separate blind free-form test. This phase measures symbolic decomposition only.

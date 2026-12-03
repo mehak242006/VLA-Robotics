@@ -1,0 +1,48 @@
+[basic success]
+Pick up the blue block.|pick|block/blue
+Grasp the red cube.|grasp|cube/red
+Lift the yellow object.|lift|object/yellow
+Release the white peg.|release|peg/white
+Grab the green disk.|grasp|disk/green
+Raise a purple lid.|lift|lid/purple
+Take the orange cap.|pick|cap/orange
+Pick up the black ring.|pick|ring/black
+Grip the white handle.|grasp|handle/white
+Let go of the red tile.|release|tile/red
+[spatial success]
+Move the blue block to the right of the green cube.|move|block/blue|right of|cube/green
+Place the red block behind the yellow block.|place|block/red|behind|block/yellow
+Put the green cube next to the blue object.|place|cube/green|next to|object/blue
+Shift the orange cylinder to the left of the red block.|move|cylinder/orange|left of|block/red
+Place the sphere between the red and green blocks.|place|sphere|between|block/red;block/green
+Put the bottle near the cup.|place|bottle|near|cup
+Put the grey cone above the dark plate.|place|cone/gray|above|dark plate
+Set the black lid on top of the silver box.|place|lid/black|on top of|box/silver
+Move the tube in front of the tray.|move|tube|in front of|tray
+Put the white disk beside the red ring.|place|disk/white|next to|ring/red
+[qualifier success]
+Pick up the smallest yellow object.|pick|object/yellow/smallest
+Move the leftmost cube forward.|move|cube///leftmost|||forward
+Take the largest blue cup.|pick|cup/blue/largest
+Grab the rightmost green cone.|grasp|cone/green//rightmost
+Lift the shortest purple bolt.|lift|bolt/purple/shortest
+[numeric success]
+Move the blue block 10 centimeters to the right.|move|block/blue|||right|10 cm
+Slide the peg 3 mm left.|move|peg|||left|3 mm
+Move the disk 2 inches backward.|move|disk|||backward|2 in
+Shift the ring 0.4 metres forward.|move|ring|||forward|0.4 m
+[explicit success]
+Put the copper fitting into the tray.|place|copper fitting|||||the tray
+Move the red nut inside the drawer.|move|nut/red|||||the drawer
+Place the green lid onto the mat without tilting it.|place|lid/green|||||the mat|without tilting it
+[ambiguity ambiguous]
+Pick the blue cube or the yellow disk.
+Lift it.
+Take the red or green peg.
+[incomplete incomplete]
+Move the gray cylinder.
+Put the ivory plate.
+Pick up.
+[unsupported unsupported]
+Paint the blue block.
+Pick up the cup and then release it.

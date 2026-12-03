@@ -1,0 +1,129 @@
+[basic success]
+Lift the steel washer.|lift|steel washer
+Release the tan stopper.|release|tan stopper
+Grab that violet spool.|grasp|spool/violet
+Take a brass rod.|pick|brass rod
+Raise the blue saucer.|lift|saucer/blue
+Let go of the brown cork.|release|cork/brown
+Pick the black gear.|pick|gear/black
+Grip this pink shell.|grasp|shell/pink
+Lift a white prism.|lift|prism/white
+Release the navy wrench.|release|wrench/navy
+Grasp the cyan sleeve.|grasp|sleeve/cyan
+Pick up a gray pad.|pick|pad/gray
+Take the gold bolt.|pick|bolt/gold
+Raise the olive pin.|lift|pin/olive
+Let go of that teal button.|release|button/teal
+Grab the silver spoon.|grasp|spoon/silver
+Pick the beige key.|pick|key/beige
+Lift the yellow wedge.|lift|wedge/yellow
+Release a black cap.|release|cap/black
+Grasp the lime magnet.|grasp|magnet/lime
+[spatial success]
+Set the oval tray behind the brown jar.|place|oval tray|behind|jar/brown
+Slide the white marble to the left of the tin.|move|marble/white|left of|tin
+Position the yellow knob in front of the blue hose.|place|knob/yellow|in front of|hose/blue
+Put the iron ring near the lid.|place|iron ring|near|lid
+Move the cyan clip to the right of the paperweight.|move|clip/cyan|right of|paperweight
+Shift the olive disc beside a bracket.|move|disc/olive|next to|bracket
+Put the flat token on top of the green coaster.|place|flat token|on top of|coaster/green
+Place the gold bead between the pink cap and the black dish.|place|bead/gold|between|cap/pink;dish/black
+Set the white ring above the purple token.|place|ring/white|above|token/purple
+Move the navy cap close to the ivory jar.|move|cap/navy|near|jar/ivory
+Place the beige cone next to the amber vial.|place|cone/beige|next to|vial/amber
+Shift the gray bracket behind the steel plate.|move|bracket/gray|behind|steel plate
+Put the silver button to the right of the green spool.|place|button/silver|right of|spool/green
+Reposition the blue cube in front of the orange bottle.|move|cube/blue|in front of|bottle/orange
+Put the wooden disk on the black mat.|place|wooden disk|on top of|mat/black
+Place the handle over the circle.|place|handle|above|circle
+Position the brass nut between the washer and the hinge.|place|brass nut|between|washer;hinge
+Move the lime sphere to the left of the cream jug.|move|sphere/lime|left of|cream jug
+Set the spare tube beside the red container.|place|spare tube|next to|container/red
+Put the brown pin behind the largest block.|place|pin/brown|behind|block//largest
+[qualifiers success]
+Grab the smallest teal washer.|grasp|washer/teal/smallest
+Raise the largest white cone.|lift|cone/white/largest
+Release the rightmost brass clip.|release|brass clip///rightmost
+Take the leftmost magenta bead.|pick|bead/magenta//leftmost
+Grasp the shortest black wrench.|grasp|wrench/black/shortest
+Pick the tallest pink mug.|pick|mug/pink/tallest
+Lift the small beige saucer.|lift|saucer/beige/small
+Pick up the large silver clasp.|pick|clasp/silver/large
+Let go of the smallest olive peg.|release|peg/olive/smallest
+Move the nearest white disk backwards.|move|disk/white//nearest|||backward
+Shift the farthest pink cube left.|move|cube/pink//farthest|||left
+Raise the rightmost ring.|lift|ring///rightmost
+Grab the tiny green screw.|grasp|screw/green/tiny
+Release the leftmost amber cone.|release|cone/amber//leftmost
+Pick up the biggest purple plate.|pick|plate/purple/biggest
+Grip the frontmost brown clip.|grasp|clip/brown//frontmost
+[numeric success]
+Shift the gray disc by 12 mm forward.|move|disc/gray|||forward|12 mm
+Move the white cylinder 7 centimeters left.|move|cylinder/white|||left|7 cm
+Slide the brass hinge 0.25 meters right.|move|brass hinge|||right|0.25 m
+Reposition the pink cap 1 inch backwards.|move|cap/pink|||backward|1 in
+Move the wooden puck 30 millimetres up.|move|wooden puck|||up|30 mm
+Shift the violet prism 0.5 metres down.|move|prism/violet|||down|0.5 m
+Slide the ceramic bowl 2 feet forward.|move|ceramic bowl|||forward|2 ft
+Move the navy bracket 4 inches to the left.|move|bracket/navy|||left|4 in
+Shift the plastic washer 15 millimeters backward.|move|plastic washer|||backward|15 mm
+Move the cyan sleeve 6 cm upwards.|move|sleeve/cyan|||up|6 cm
+Slide the dark token 0.1 m to the right.|move|dark token|||right|0.1 m
+Reposition the amber jar 9 centimetres downward.|move|jar/amber|||down|9 cm
+Move the teal key 1.5 inches forward.|move|key/teal|||forward|1.5 in
+Shift the square pad 18 mm left.|move|square pad|||left|18 mm
+Slide the copper ring 0.3 meters backwards.|move|copper ring|||backward|0.3 m
+Move the plastic lid 2 centimeters up.|move|plastic lid|||up|2 cm
+[novel_category success]
+Take the turquoise funnel.|pick|funnel/turquoise
+Grasp the coral carabiner.|grasp|carabiner/coral
+Lift the ivory chess knight.|lift|chess knight/ivory
+Release the lavender thimble.|release|thimble/lavender
+Pick up the maroon ladle.|pick|ladle/maroon
+Grab the indigo pipette.|grasp|pipette/indigo
+Raise the crimson bobbin.|lift|bobbin/crimson
+Take the bronze caliper.|pick|bronze caliper
+Place the turquoise spatula beside the cork.|place|spatula/turquoise|next to|cork
+Move the coral funnel behind the stand.|move|funnel/coral|behind|stand
+Put the lavender capsule above the socket.|place|capsule/lavender|above|socket
+Lift the smallest ivory grommet.|lift|grommet/ivory/smallest
+Release the maroon binder clip.|release|binder clip/maroon
+Grip the indigo relay housing.|grasp|relay housing/indigo
+Pick the rightmost crimson nozzle.|pick|nozzle/crimson//rightmost
+Place the orange carabiner near the white pulley.|place|carabiner/orange|near|pulley/white
+[novel_combination success]
+Set the purple gasket inside the parts bin.|place|gasket/purple|||||the parts bin
+Move the green pitcher into the holding area.|move|pitcher/green|||||the holding area
+Put the lime dowel onto the felt pad while keeping it upright.|place|dowel/lime|||||the felt pad|while keeping it upright
+Shift the gold fan to the inspection station without turning it.|move|fan/gold|||||the inspection station|without turning it
+Take the smallest amber bowl without nudging the tray.|pick|bowl/amber/smallest||||||without nudging the tray
+Set the rightmost silver clamp inside the shallow drawer.|place|clamp/silver//rightmost|||||the shallow drawer
+Move the white wrench to x=0.2, y=0.1, z=0.6.|move|wrench/white|||||x=0.2, y=0.1, z=0.6
+Place the largest black tumbler onto the cork square.|place|tumbler/black/largest|||||the cork square
+[ambiguity ambiguous]
+Take the silver cog or the gray pin.
+Release it.
+Grab a red or blue marker.
+Lift the largest or the smallest ring.
+Pick the fork or the spoon.
+Shift it right.
+Take the pink cap or yellow cap.
+Grasp them.
+[incomplete incomplete]
+Place the light gray wedge.
+Slide the metal cap.
+Lift.
+Let go of.
+Put the beige ruler between the cone.
+Move the bronze pin 2 cm.
+Set the brown jug next to.
+Reposition the rubber spacer.
+[unsupported unsupported]
+Count the balls on the table.
+Polish the wooden ladle.
+Photograph the block from above.
+Paint the sphere teal.
+Lift the flask; release the clamp.
+Move the white ring and then grab the cap.
+Grasp the cup and raise the lid.
+Pick up the vial, then put it beside the cone.

@@ -1,0 +1,3 @@
+# Optional. Install into .venv-neural after its matching PyTorch wheels.
+transformers==4.57.3
+sentencepiece==0.2.1
