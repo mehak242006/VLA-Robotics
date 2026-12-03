@@ -154,11 +154,15 @@ def motion_from_actions(obs,objects,table,configuration,occupancy,plan,start,*,s
             actions=_actions(candidate,spec.command.action,world.tool)
             result=_candidate_motion(world,candidate,first,start,options,seed,actions)
             attempts.append((candidate,actions,*result))
-            if result[0] in {"trajectory_available","trajectory_conditional_unknown"}:
+            if result[0]=="trajectory_available" or (
+                    result[0]=="trajectory_conditional_unknown" and not options.get("prefer_observed_alternatives")):
                 break
         if not attempts:
             return MotionPlan(plan.instruction,plan.environment,start,"requires_fresh_observation",("stale_grasp_candidate",),seed)
-        candidate,actions,status,reasons,segments=attempts[-1]
+        candidate,actions,status,reasons,segments=next(
+            (item for item in reversed(attempts) if item[2] in {"trajectory_available","trajectory_conditional_unknown"}),
+            attempts[-1],
+        )
         duration=segments[-1].samples[-1].time_s if segments and segments[-1].samples else 0.
         return MotionPlan(plan.instruction,plan.environment,start,status,reasons,seed,candidate,segments,
                           actions,first.protected_ids,first.constraints,deferred,world.checks,world.collision_ms,
@@ -178,6 +182,11 @@ def _candidate_motion(world,candidate,step,start,options,seed,actions):
     clock=0.
     segments=[]
     payload=math.hypot(*candidate.dimensions_m)/2+candidate.uncertainty_m
+    def width_at(name):
+        width=points[name].jaw_width_m
+        if name in {"close_contact","lift","transport_endpoint","pre_release","release"}:
+            width=min(candidate.opening_width_m,width+options.get("contact_width_padding_m",0.))
+        return width
     def run(name,goal,width,policy,keys=(),allow=True):
         nonlocal q,jaw,clock
         seg=build_segment(world,name,q,goal,jaw,width,policy,clock,options,seed+len(segments),
@@ -195,7 +204,7 @@ def _candidate_motion(world,candidate,step,start,options,seed,actions):
         x,y=points[a],points[b]
         tube=(x.pose.position_m,y.pose.position_m)
         keys=tuple(k for k in endpoints if k.startswith(a+"_to_"+b+"_"))
-        return run(a+"_to_"+b,endpoints[b],y.jaw_width_m,
+        return run(a+"_to_"+b,endpoints[b],width_at(b),
                    replace(policy,tube=tube,path_orientation=y.pose.orientation_xyzw),keys,False)
     def choose_orientation():
         strict=any(c.kind=="preserve_orientation" for c in step.constraints)
@@ -210,12 +219,12 @@ def _candidate_motion(world,candidate,step,start,options,seed,actions):
         return fail()
     if not local("pre_grasp","grasp",contacting):
         return fail()
-    if not run("close_gripper",q,points["close_contact"].jaw_width_m,contacting,allow=False):
+    if not run("close_gripper",q,width_at("close_contact"),contacting,allow=False):
         return fail()
     if "lift" in points and not local("close_contact","lift",holding):
         return fail()
     if "release" in points:
-        if not run("lift_to_transport_endpoint",endpoints["transport_endpoint"],points["transport_endpoint"].jaw_width_m,holding):
+        if not run("lift_to_transport_endpoint",endpoints["transport_endpoint"],width_at("transport_endpoint"),holding):
             return fail()
         if q!=endpoints["pre_release"] and not local("transport_endpoint","pre_release",holding):
             return fail()

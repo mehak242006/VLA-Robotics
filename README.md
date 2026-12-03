@@ -788,3 +788,64 @@ Controlled output by environment was 30/40 in Benchmark Lab, 25/40 in Household,
 Four of five isolated scenarios completed. Open-space arm motion used the direct planner. The divider task used RRT-Connect after direct collision rejection and measured a 7.34 mm minimum divider clearance. Cube pick, transport, release and retreat finished with 0.56 mm placement error and under 0.001 mm protected-object displacement. Cylinder sorting finished with 2.83 mm placement error and completed retreat. Both carried objects maintained verified retention during motion. The package trajectory crossed an insufficiently observed region and was withheld without motor commands. No unintended contacts were measured in the four executed trials. The largest joint tracking error was 0.022 rad and the largest TCP tracking error was 15.3 mm. Those are measured tracking errors, so Phase 8 should account for controller lag when choosing physical clearance thresholds.
 
 Verification passed 204 offline tests with four opt-in tests skipped. All four pretrained checks passed separately with the Hub offline. Existing grasp and placement regressions ran in the full suite.
+
+## Phase 8 closed-loop execution
+
+Phase 8 adds a single-object simulator executive. It interprets the command, captures synchronized RGB-D and robot state, grounds the task, makes a spatial goal, selects a grasp and validates the complete timed trajectory. An explicit state machine gates approach, closure, lift, transport, release, retreat and final verification. Completion requires all mandatory observations and tactile checks. Unsupported multi-step or grouped commands return the Phase 9 pending outcome before motor commands.
+
+### Observation, safety and verification
+
+- Planning and revalidation use simulation timestamps, while wall time measures computational latency. The task associates visual identities across unique captures by category or color, observed position, appearance and uncertainty. The robot mask uses the calibrated model and measured joint state. Ambiguous identities are withheld. The configured and oblique cameras have separate calibrated extrinsics and calibration hashes.
+- Preflight checks measured arm and jaw state, target and protected identities, and changed depth. The controller sends bounded motor references at the physics timestep. It checks joint and TCP tracking, native contact, and visual changes near the remaining TCP corridor during transport. Per-link contact points and normal force provide simulated tactile feedback. Runtime uses body identity only for structural robot/table filtering. Fixture poses and identities do not enter runtime perception.
+- Grasp verification checks opposing pad contacts, force and aperture. Lift and transport combine contact retention with observed payload elevation, aperture and tactile centroid drift, and visual motion where observable. A safety stop holds the measured arm and preserves gripper state. Recovery while holding a payload remains deferred.
+- Release verification checks jaw opening and contact loss. Fresh RGB-D after settling verifies identity, support, semantic relation and protected-object displacement. Directional clearance uses the requested axis and an uncertainty band. Planning prefers directional poses with reserve for visual verification. Protected objects retain their pre-action baseline across retries. Unknown conditions never count as success.
+- Default budgets are three total attempts, two grasp retries, two replans, 20 s measured recovery planning time, 75 s simulated task time and 100 s wall time. Recovery captures a fresh scene, reassociates the target, and replans from measured joints. Unknown depth can trigger a calibrated alternate view and another candidate. Persistent unknown depth, ambiguous identities, protected violations and carrying failures withhold motion. Cancellation holds the arm and preserves grip where applicable. [Execution configuration](configs/execution.toml)
+
+This is a simulation research system. Contact feedback is a secondary guard. Camera coverage is incomplete under occlusion. Sampled planning and runtime corridor checks cannot certify continuous clearance around every link or under physical controller lag.
+
+### Run and inspect
+
+~~~powershell
+python -m examples.execution_demo --environment benchmark --direct --command "Move the blue block to the right of the green cube"
+python -m examples.execution_demo --environment benchmark --command "Pick up the red cube"
+python -m examples.execution_demo --environment warehouse --direct --command "Place the red object in the sorting region"
+python -m examples.execution_demo --environment household --direct --command "Pick up the apple"
+python -m examples.execution_demo --failure-demo --direct --seed 42
+python -m examples.execution_demo --environment benchmark --direct --plan-only
+.\.venv-neural\Scripts\python.exe -m examples.execution_demo --direct --benchmark --with-neural
+~~~
+
+Execution operates simulated motors by default. --plan-only stops after preflight. --no-recovery preserves all mandatory guards. --failure-demo injects a stale preflight observation and defaults to a single pickup. Use --mode, --grounding and --language to select explicit backends. The output directory contains initial and final RGB-D, detections, planned and measured TCP projections, tracking, aperture and force plots, structured JSON results and an event log. An event callback exposes the observations and outcomes to future consumers.
+
+### Benchmark results
+
+The benchmark covers 20 layouts across four environments with six command families per layout. The three principal settings share the same 120 cases. Controlled execution starts from matched fixture geometry, camera-derived execution starts from RGB-D detections and a structured task, and end-to-end execution starts from natural language and RGB-D. All three use camera and tactile feedback during execution.
+
+| Setting | Cases | Runtime and independent completion | Independent success after motion | Confirmed grasp / attempted grasp |
+| --- | ---: | ---: | ---: | ---: |
+| Controlled | 120 | 8 | 16 | 16/16 |
+| Camera-derived | 120 | 3 | 9 | 9/9 |
+| End-to-end classical | 120 | 3 | 9 | 9/9 |
+| Depth + CLIP | 48 | 0 | 1 | 1/1 |
+| YOLO | 48 | 0 | 0 | 0/0 |
+| Transformer language | 8 | 1 | 1 | 1/1 |
+
+At least one paired pipeline demonstrated physical feasibility on 18 principal cases. Controlled execution completed 8/18 of these cases and independently succeeded on 16/18. Camera-derived and end-to-end execution each completed 3/18. Across the end-to-end classical cohort, Benchmark Lab completed 2/30 and Warehouse 1/30. Household and Office each completed 0/30. The three completions were two cubes and one cylinder.
+
+Controlled retention was 15/16 and camera-derived and end-to-end retention were each 9/9. The respective release rates after a verified placement grasp were 9/9, 7/7 and 7/7. A released object still needs independent and runtime confirmation of the original goal. The evaluation recorded zero false success claims, zero unintended contact events under its contact criterion and zero motion after a plan invalidation. Sampled checks and the finite cohort limit what those counts establish.
+
+Eleven paired fault cases completed 1/11 with recovery disabled and 3/11 with recovery enabled. Stale input and temporary dropout accounted for the two additional completions. Recovery was entered in nine trials and exhausted its retry budget in four. The exact diagnostic matched eight cases in each arm. The friction intervention did not induce slip. Persistent unknown depth and ambiguity were controlled scene challenges. The full report includes raw rows, environment and geometry breakdowns, timing, verification discrepancies, and the safety investigations. [Phase 8 benchmark](benchmarks/phase8.json)
+
+### Results and Phase 9 boundary
+
+`execution.json` separates the plan disposition, measured motion, runtime conditions, terminal outcome, and recovery attempts. `events.jsonl` records ordered state transitions and monitoring decisions. The benchmark adds independent fixture verification after execution. A plan-only run can produce a validated trajectory with zero executed samples.
+
+Phase 9 will need to compose these single-object results, reobserve at each task boundary, and maintain reference identity and protected-object budgets across actions. It also needs explicit behavior for unknown outcomes and payload-held failures. Broader execution coverage and fewer final-verification misses remain open.
+
+### Historical safety audits
+
+The five Phase 7B classical discrepancies reproduced as target-finger contacts at approach or closure, with about 3.02–3.24 mm penetration in the true fixture replay. The execution profile adds 2 mm to modeled closure aperture and uses a bounded, force-limited tactile close. Independent replay validated 5/5 original and 12/12 fresh targeted proposals with the profile, compared with 0/5 and 10/12 under the Phase 7B profile. These tests address the reproduced contact discrepancy. Wider camera-world completeness remains unverified.
+
+The Phase 7B 65/70 versus 69/70 result uses the same initial tree, search seed and extension budget. All four changes are the narrow fixture at scene seed 1103 and search seed 1106, repeated across four environments. The ten-waypoint raw path failed finer timed replay at a finger-obstacle collision. The four-waypoint shortcut passed both finer audits. Smoothing replaced a failing edge in an already found path. The prior benchmark remains preserved.
+
+The original package transport remains conditional from both calibrated views, including during pickup and lift. Candidate and viewpoint changes did not establish coverage. Phase 8 withholds that execution. Household grasp-waypoint failures, mug and notebook limitations, and the original scanned-apple aperture constraint remain tracked. [Centralized issue tracker](docs/known_issues.md)

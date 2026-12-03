@@ -51,3 +51,9 @@ Waypoint durations and control frequency are assigned by future trajectory gener
 Each [motion sample](../planning/motion_schema.py) records a seconds-relative timestamp, seven URDF-order joint positions in radians, joint velocity in rad/s, joint acceleration in rad/s², total symmetric jaw aperture in metres and a segment identity. The observation clock and frame remain separate from trajectory-relative time. The default sample period is at most 45 ms; isolated physical replay consumes bounded motor references at the simulator timestep. Prediction of the carried object remains tied to the grasp transform and does not verify attachment. Release geometry is also predicted until the scene is observed again.
 
 Timing is a conservative velocity and acceleration contract. It does not identify a source dataset's controller rate, torque targets or gripper semantics. Retargeting CLIPort, LIBERO or Open X-Embodiment still requires checking source frames, units, action rates, embodiment and gripper conventions before conversion.
+
+### Phase 8 measured execution traces
+
+Execution records separate observation timestamps and calibration, validated joint/TCP references, and actual joints, TCP, jaw aperture and pad forces. The simulator applies bounded references at its configured physics frequency (240 Hz by default). The stored trace is subsampled with segment and time labels. Records include selected backends, events, goal checks and recovery outcomes. Evaluation-only fixture ground truth remains outside execution records.
+
+Future imitation-learning exports require explicit selection of independently verified successes and split controls by asset instance and command family. Unknown and failed outcomes retain their labels. The trace contracts do not verify public-dataset action conversions.

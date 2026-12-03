@@ -145,7 +145,7 @@ Historical metrics retain their original denominators. Verified causes and hypot
 - Suspected — Specific clearances may depend on proxy inflation and contact-band height; this is not proven as the sole cause.
 - Investigation — Reproduce baseline candidates, verify surviving body-band contact with collision probes, and compare on fresh fixtures.
 - Acceptance — Demonstrate a justified reachable grasp approach on held-out household layouts with no hidden geometry.
-- Attempted — Replayed the original hypotheses without modifying the fixture or relaxing limits. The dedicated replay reproduced all 45 candidate failures at the grasp waypoint. The three included radial jaw orientations did not fix the original endpoint or its sampled local approach.
+- Attempted — Replayed the original hypotheses without modifying the fixture or relaxing limits. The dedicated replay reproduced all 45 candidate failures at the grasp waypoint. The three included radial jaw orientations did not fix the original endpoint or its sampled local approach. Phase 8 retains Household grasp-waypoint restrictions and does not open a path around an invalid grasp endpoint.
 - References — [benchmarks/phase7a.json](../benchmarks/phase7a.json) · [examples/household_motion_audit.py](../examples/household_motion_audit.py) · [benchmarks/phase7b.json](../benchmarks/phase7b.json)
 
 ## VLA-013 — Mug lacks a supported grasp model
@@ -193,7 +193,7 @@ Historical metrics retain their original denominators. Verified causes and hypot
 - Suspected — Discrete sampling may miss collisions below resolution.
 - Investigation — Validate intermediate joint states plus inverse model clearance and measure execution in isolated cases.
 - Acceptance — Use independent, denser replay and report any proxy-vs-fixture discrepancies; keep continuous guarantees out of scope.
-- Attempted — Added direct interpolation and RRT-Connect with phase checks and replay guards. Independent Phase 7B replay validated 89/90 witnessed cases and 69/70 witnessed blocked-direct cases, with one timeout across the latter slice.
+- Attempted — Added direct interpolation and RRT-Connect with phase checks and replay guards. Independent Phase 7B replay validated 89/90 witnessed cases and 69/70 witnessed blocked-direct cases, with one timeout across the latter slice. Phase 8 reproduced the four narrow raw-path failures from the same RRT tree. Finer timed replay hit a finger obstacle before shortcutting. The same search with the retained shortcut passed both audits.
 - References — [benchmarks/phase7a.json](../benchmarks/phase7a.json) · [benchmarks/phase7b.json](../benchmarks/phase7b.json)
 
 ## VLA-017 — Occlusion limits collision-world completeness
@@ -205,20 +205,20 @@ Historical metrics retain their original denominators. Verified causes and hypot
 - Suspected — Single-view geometry cannot represent occlusion and all object contours.
 - Investigation — Calibrate multiview collision coverage and perception-change handling.
 - Acceptance — Reject unsafe uncertain trajectories or report them as conditional without automatic execution.
-- Attempted — Added raw-depth foreground buffers and a fresh independent rerun.
+- Attempted — Added raw-depth foreground buffers and a fresh independent rerun. Phase 8 tried two calibrated views and alternative motion candidates on the original package task. The pickup and lift regions remained unknown and execution was withheld.
 - References — [benchmarks/phase6b.json](../benchmarks/phase6b.json)
 
 ## VLA-018 — Observed collision proxies missed true fixture contacts in camera proposals
 
-7B · high · motion and collision modeling · open · 8 / 10
+7B · high · motion and collision modeling · partially_resolved · 8 / 10
 
 - Original result — Classical B and C each proposed 47 trajectories; independent fixture replay rejected five in each setting
-- Verified — Independent replay measured robot-obstacle collisions in those proposals.
-- Suspected — Proxy and depth visibility differ from exact geometry; the per-asset discrepancy has not been isolated.
+- Verified — Phase 8 reproduced all five Phase 7B failures at the target finger during approach or closure. True fixture penetration was 3.02 to 3.24 mm.
+- Suspected — The nominal surrogate width and closure policy did not cover the true contact envelope. General proxy differences remain possible.
 - Investigation — Add independent multiview safety validation and compare observed footprints with exact held-out fixtures.
 - Acceptance — No independently invalid camera-derived trajectories in frozen evaluation, with explicit reporting of unknown coverage.
-- Attempted — Excluded all five rejected proposals per setting; conditional trajectories do not execute.
-- References — [benchmarks/phase7b.json](../benchmarks/phase7b.json)
+- Attempted — Excluded all five rejected proposals per setting; conditional trajectories do not execute. Phase 8 adds 2 mm of total modeled closure aperture and a bounded force-limited tactile close. Corrected replay validated 5/5 original and 12/12 fresh targeted cases; the prior policy validated 0/5 and 10/12 respectively.
+- References — [benchmarks/phase7b.json](../benchmarks/phase7b.json) · [examples/execution_investigations.py](../examples/execution_investigations.py)
 
 ## VLA-019 — Two cylindrical carried-fixture models fail at the initial tool state
 
@@ -231,3 +231,51 @@ Historical metrics retain their original denominators. Verified causes and hypot
 - Acceptance — Demonstrate independently valid start poses and transport on diverse cylinders without bypassing tool collisions.
 - Attempted — Kept the original cases with unknown feasibility and ran a separate real-motor warehouse cylinder trial.
 - References — [benchmarks/phase7b.json](../benchmarks/phase7b.json)
+
+## VLA-020 — Package transport remains conditional in both calibrated views
+
+8 · high · collision and observation · open · 9 / 10
+
+- Original result — Original Phase 7B package transport remained conditional in Phase 8 configured and oblique checks.
+- Verified — Both views retained unknown pickup/lift corridor cells. No motors executed that trial.
+- Suspected — Fixed camera visibility around the tool and payload limits corridor coverage.
+- Investigation — Test multiview fusion or an independently supported visible approach.
+- Acceptance — Reproduce verified package transport with observed corridor coverage, identity and retained grasp.
+- Attempted — Tried the calibrated oblique view and validated candidate alternatives under the existing collision guards.
+- References — [README.md](../README.md) · [examples/execution_investigations.py](../examples/execution_investigations.py)
+
+## VLA-021 — Calibration and measured robot state can invalidate a pending plan
+
+8 · high · runtime safety · partially_resolved · 9 / 10
+
+- Original result — The controlled stale-observation intervention changed the simulation clock before preflight. The original plan was withheld.
+- Verified — Freshness and state checks reject old snapshots and changed joints before motor commands.
+- Suspected — Longer inference and changing physical scenes increase the need to revalidate at more checkpoints.
+- Investigation — Exercise asynchronous perception and controller resets with bounded cancellation.
+- Acceptance — No motion from an invalidated plan in frozen tests, with explicit freshness events.
+- Attempted — Implemented fresh preflight capture and bounded replan. The stale red-cube pickup completed after replanning.
+- References — [README.md](../README.md) · [examples/execution_investigations.py](../examples/execution_investigations.py)
+
+## VLA-022 — Occlusion and uncertainty limit visual final-goal verification
+
+8 · high · goal verification · partially_resolved · 9 / 10
+
+- Original result — The first camera could not fit a released cube when the arm partly obscured its top footprint.
+- Verified — An oblique camera recovered the center. At a nominal gap, uncertainty still prevented a definite clearance conclusion.
+- Suspected — Camera placement and coarse geometrical assumptions reduce usable footprint evidence.
+- Investigation — Compare independent multiview verification and test physically witnessed positives.
+- Acceptance — Bound false success at zero on a frozen set and reduce physically verified false failures.
+- Attempted — Added alternate final-view verification, conservative elevation checks and a signed directional verification reserve.
+- References — [README.md](../README.md) · [examples/execution_investigations.py](../examples/execution_investigations.py)
+
+## VLA-023 — Raw RRT comparison differed at replay, not at search
+
+8 · high · benchmark methodology · resolved · 9 / 10
+
+- Original result — Phase 7B reported 65/70 raw versus 69/70 smoothed blocked feasible cases.
+- Verified — The four narrow cases used the same 19-node tree, scene seed 1103 and search seed 1106. Finer timed sampling rejects the raw ten-waypoint path and accepts the four-waypoint shortcut.
+- Suspected — Coarser tree edge validation can miss a collision that denser replay reveals.
+- Investigation — Retain search versus replay counters separately in subsequent metrics.
+- Acceptance — Reproduce all four cases with the same tree and budget and record the replay reasons.
+- Attempted — The matched-budget audit reproduced finger-obstacle rejection on each raw path and passed independent replay on each shortcut.
+- References — [README.md](../README.md) · [examples/execution_investigations.py](../examples/execution_investigations.py)

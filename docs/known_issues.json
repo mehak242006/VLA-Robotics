@@ -257,7 +257,8 @@
       "status": "investigating",
       "attempted_fixes": [
         "Replayed the original hypotheses without modifying the fixture or relaxing limits.",
-        "The dedicated replay reproduced all 45 candidate failures at the grasp waypoint. The three included radial jaw orientations did not fix the original endpoint or its sampled local approach."
+        "The dedicated replay reproduced all 45 candidate failures at the grasp waypoint. The three included radial jaw orientations did not fix the original endpoint or its sampled local approach.",
+        "Phase 8 retains Household grasp-waypoint restrictions and does not open a path around an invalid grasp endpoint."
       ],
       "verification_evidence": [
         "examples/household_motion_audit.py",
@@ -345,7 +346,8 @@
       "status": "partially_resolved",
       "attempted_fixes": [
         "Added direct interpolation and RRT-Connect with phase checks and replay guards.",
-        "Independent Phase 7B replay validated 89/90 witnessed cases and 69/70 witnessed blocked-direct cases, with one timeout across the latter slice."
+        "Independent Phase 7B replay validated 89/90 witnessed cases and 69/70 witnessed blocked-direct cases, with one timeout across the latter slice.",
+        "Phase 8 reproduced the four narrow raw-path failures from the same RRT tree. Finer timed replay hit a finger obstacle before shortcutting. The same search with the retained shortcut passed both audits."
       ],
       "verification_evidence": [
         "benchmarks/phase7b.json"
@@ -368,7 +370,8 @@
       "acceptance_criteria": "Reject unsafe uncertain trajectories or report them as conditional without automatic execution.",
       "status": "partially_resolved",
       "attempted_fixes": [
-        "Added raw-depth foreground buffers and a fresh independent rerun."
+        "Added raw-depth foreground buffers and a fresh independent rerun.",
+        "Phase 8 tried two calibrated views and alternative motion candidates on the original package task. The pickup and lift regions remained unknown and execution was withheld."
       ],
       "verification_evidence": [
         "benchmarks/phase6b.json"
@@ -384,17 +387,19 @@
       "references": [
         "benchmarks/phase7b.json"
       ],
-      "verified_cause": "Independent replay measured robot-obstacle collisions in those proposals.",
-      "suspected_cause": "Proxy and depth visibility differ from exact geometry; the per-asset discrepancy has not been isolated.",
+      "verified_cause": "Phase 8 reproduced all five Phase 7B failures at the target finger during approach or closure. True fixture penetration was 3.02 to 3.24 mm.",
+      "suspected_cause": "The nominal surrogate width and closure policy did not cover the true contact envelope. General proxy differences remain possible.",
       "planned_resolution_phase": "8 / 10",
       "investigation": "Add independent multiview safety validation and compare observed footprints with exact held-out fixtures.",
       "acceptance_criteria": "No independently invalid camera-derived trajectories in frozen evaluation, with explicit reporting of unknown coverage.",
-      "status": "open",
+      "status": "partially_resolved",
       "attempted_fixes": [
-        "Excluded all five rejected proposals per setting; conditional trajectories do not execute."
+        "Excluded all five rejected proposals per setting; conditional trajectories do not execute.",
+        "Phase 8 adds 2 mm of total modeled closure aperture and a bounded force-limited tactile close. Corrected replay validated 5/5 original and 12/12 fresh targeted cases; the prior policy validated 0/5 and 10/12 respectively."
       ],
       "verification_evidence": [
-        "benchmarks/phase7b.json"
+        "benchmarks/phase7b.json",
+        "examples/execution_investigations.py"
       ]
     },
     {
@@ -418,6 +423,98 @@
       ],
       "verification_evidence": [
         "benchmarks/phase7b.json"
+      ]
+    },
+    {
+      "id": "VLA-020",
+      "origin": "8",
+      "description": "Package transport remains conditional in both calibrated views",
+      "severity": "high",
+      "subsystem": "collision and observation",
+      "original_result": "Original Phase 7B package transport remained conditional in Phase 8 configured and oblique checks.",
+      "references": [
+        "README.md"
+      ],
+      "verified_cause": "Both views retained unknown pickup/lift corridor cells. No motors executed that trial.",
+      "suspected_cause": "Fixed camera visibility around the tool and payload limits corridor coverage.",
+      "planned_resolution_phase": "9 / 10",
+      "investigation": "Test multiview fusion or an independently supported visible approach.",
+      "acceptance_criteria": "Reproduce verified package transport with observed corridor coverage, identity and retained grasp.",
+      "status": "open",
+      "attempted_fixes": [
+        "Tried the calibrated oblique view and validated candidate alternatives under the existing collision guards."
+      ],
+      "verification_evidence": [
+        "examples/execution_investigations.py"
+      ]
+    },
+    {
+      "id": "VLA-021",
+      "origin": "8",
+      "description": "Calibration and measured robot state can invalidate a pending plan",
+      "severity": "high",
+      "subsystem": "runtime safety",
+      "original_result": "The controlled stale-observation intervention changed the simulation clock before preflight. The original plan was withheld.",
+      "references": [
+        "README.md"
+      ],
+      "verified_cause": "Freshness and state checks reject old snapshots and changed joints before motor commands.",
+      "suspected_cause": "Longer inference and changing physical scenes increase the need to revalidate at more checkpoints.",
+      "planned_resolution_phase": "9 / 10",
+      "investigation": "Exercise asynchronous perception and controller resets with bounded cancellation.",
+      "acceptance_criteria": "No motion from an invalidated plan in frozen tests, with explicit freshness events.",
+      "status": "partially_resolved",
+      "attempted_fixes": [
+        "Implemented fresh preflight capture and bounded replan. The stale red-cube pickup completed after replanning."
+      ],
+      "verification_evidence": [
+        "examples/execution_investigations.py"
+      ]
+    },
+    {
+      "id": "VLA-022",
+      "origin": "8",
+      "description": "Occlusion and uncertainty limit visual final-goal verification",
+      "severity": "high",
+      "subsystem": "goal verification",
+      "original_result": "The first camera could not fit a released cube when the arm partly obscured its top footprint.",
+      "references": [
+        "README.md"
+      ],
+      "verified_cause": "An oblique camera recovered the center. At a nominal gap, uncertainty still prevented a definite clearance conclusion.",
+      "suspected_cause": "Camera placement and coarse geometrical assumptions reduce usable footprint evidence.",
+      "planned_resolution_phase": "9 / 10",
+      "investigation": "Compare independent multiview verification and test physically witnessed positives.",
+      "acceptance_criteria": "Bound false success at zero on a frozen set and reduce physically verified false failures.",
+      "status": "partially_resolved",
+      "attempted_fixes": [
+        "Added alternate final-view verification, conservative elevation checks and a signed directional verification reserve."
+      ],
+      "verification_evidence": [
+        "examples/execution_investigations.py"
+      ]
+    },
+    {
+      "id": "VLA-023",
+      "origin": "8",
+      "description": "Raw RRT comparison differed at replay, not at search",
+      "severity": "high",
+      "subsystem": "benchmark methodology",
+      "original_result": "Phase 7B reported 65/70 raw versus 69/70 smoothed blocked feasible cases.",
+      "references": [
+        "README.md"
+      ],
+      "verified_cause": "The four narrow cases used the same 19-node tree, scene seed 1103 and search seed 1106. Finer timed sampling rejects the raw ten-waypoint path and accepts the four-waypoint shortcut.",
+      "suspected_cause": "Coarser tree edge validation can miss a collision that denser replay reveals.",
+      "planned_resolution_phase": "9 / 10",
+      "investigation": "Retain search versus replay counters separately in subsequent metrics.",
+      "acceptance_criteria": "Reproduce all four cases with the same tree and budget and record the replay reasons.",
+      "status": "resolved",
+      "attempted_fixes": [
+        "The matched-budget audit reproduced finger-obstacle rejection on each raw path and passed independent replay on each shortcut."
+      ],
+      "verification_evidence": [
+        "examples/execution_investigations.py"
       ]
     }
   ]

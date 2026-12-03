@@ -1,0 +1,40 @@
+[limits]
+max_attempts = 3
+max_grasp_retries = 2
+max_replans = 2
+max_simulation_s = 75.0
+max_wall_s = 100.0
+max_recovery_s = 20.0
+max_observation_age_s = 3.0
+max_joint_start_error_rad = 0.017
+max_jaw_start_error_m = 0.010
+
+[monitor]
+max_joint_error_rad = 0.080
+max_tcp_error_m = 0.028
+unintended_force_n = 0.55
+min_grip_force_n = 0.30
+min_retention_force_n = 0.12
+contact_center_tolerance_m = 0.036
+max_aperture_error_m = 0.012
+max_aperture_change_m = 0.009
+max_relative_drift_m = 0.024
+settle_s = 0.45
+close_wait_s = 0.55
+convergence_s = 0.32
+visual_period_s = 1.2
+intrusion_depth_m = 0.023
+intrusion_pixels = 50
+control_trace_stride = 10
+
+[verification]
+placement_tolerance_m = 0.026
+protected_tolerance_m = 0.022
+association_gate_m = 0.070
+ambiguity_margin_m = 0.014
+minimum_lift_m = 0.065
+support_tolerance_m = 0.012
+
+[planning]
+contact_width_padding_m = 0.0020
+prefer_observed_alternatives = true
