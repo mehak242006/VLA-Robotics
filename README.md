@@ -723,3 +723,68 @@ Exact outcomes include correct unsupported and deferred cases. The isolated feas
 The isolated run generated 324 candidates over 126 cases. Aperture screening rejected 36 candidates. It passed 2,401/2,404 endpoint and local-sample IK checks. Mean FK residuals were 0.719 mm and 0.00024 rad, including evaluated failed fits. Collision checks rejected 118 endpoint or local-sample attempts. Independent tests passed ordering and transform consistency on all 85 selected controlled plans and protection on all ten selected controlled protected-object plans. All six dynamic dependencies retained their fresh-observation requirements. Across all seven settings the independent oracle rejected zero of 251 selected plans. All failed trials have categories.
 
 The CPU benchmark was run in four independent environment partitions. Isolated median planner time was 217 ms, with median IK and collision-check timings of 75 ms and 23 ms per case. Reading the final working sets gave approximately 0.96–1.25 GiB per process, including the neural models and evaluator. These are concurrent-process measurements. [Machine-readable outcomes](benchmarks/phase7a.json)
+
+## Phase 7B collision-aware motion planning
+
+~~~text
+Synchronized RGB-D + measured Panda state -> observed collision world
+                         + Phase 7A grasp and action plan
+                         -> direct joint interpolation
+                         -> RRT-Connect on blocked transit segments
+                         -> collision-checked shortcutting
+                         -> quintic timing
+                         -> denser validation and independent benchmark replay
+~~~
+
+The planner starts at the measured seven-joint position, velocity and jaw aperture for the same observation. A stale frame, mismatched timestamp, joint-limit violation, or moving start above the configured threshold receives an explicit failure. Both software paths use the calibrated robot-base and TCP contracts inherited from Phase 7A. The scratch world loads the actual Panda collision URDF and joint limits. It uses calibrated table and floor geometry, observed obstacle envelopes, and raw depth with explicit unknown regions. Controlled storage-divider geometry and independent true simulator fixtures are confined to the evaluation and physical experiment code. [Motion configuration](configs/motion_planning.toml)
+
+Direct interpolation checks intermediate joint states with bounded angular spacing and a link-displacement bound. The bound includes estimated payload extent. The checker subdivides near modeled obstacles and examines gripper travel, self-collision, environment contact, and protected-object separation. Allowed target contact is scoped to the two fingers and the relevant approach/closure or holding state. The fixed Panda hand/flange contact and mounted base support retain their calibrated allowances. After grasp, FK and the candidate's object-to-TCP transform predict the carried geometry. After release, the placed geometry remains a prediction at the desired pose. Unknown near-tool depth makes an otherwise valid trajectory conditional and blocks the controlled executor.
+
+RRT-Connect alternates trees rooted at the start and goal, samples bounded weighted joint configurations with a seeded generator, tries collision-checked extensions, and greedily connects opposing trees. It reports search timeout and iteration exhaustion as inconclusive. Shortcuts are independently screened against the same clearances. Grasp, lift, and release retain Phase 7A local waypoints and Cartesian corridor, orientation and progress checks. Global transport screens carried orientation. Segment boundaries and explicit gripper actions preserve the action order. Later dependent steps remain deferred until fresh observations are available.
+
+Each retained straight joint edge receives a stop-to-stop quintic time law. The robot-model velocity limits, configured motor limits, arm acceleration limits and jaw speed bound determine duration. The Panda URDF limits are 2.175 rad/s and 87 N·m on joints 1–4 and 2.61 rad/s and 12 N·m on joints 5–7. Planning operates below the configured motor velocities and uses conservative acceleration bounds of 1.1–1.3 rad/s². The validator recomputes limits and finite differences, replays every timed sample and rechecks edges at finer resolution. The benchmark independently replays true simulator meshes at a fixed angular interval in a separate evaluation client. Clearance queries have a finite radius, and discrete sampling does not certify continuous swept-volume freedom or actual tracking. No torque or jerk guarantee is claimed.
+
+### Demonstration and controlled execution
+
+~~~powershell
+python -m examples.motion_planning_demo --environment benchmark --direct
+python -m examples.motion_planning_demo --environment warehouse --direct --command "Place the red object in the sorting region"
+python -m examples.motion_planning_demo --obstacle-demo --direct --seed 42
+python -m examples.motion_planning_demo --environment benchmark --seed 42
+python -m examples.motion_planning_demo --physical
+.\.venv-neural\Scripts\python.exe -m examples.motion_planning_demo --direct --benchmark --with-neural
+~~~
+
+The benchmark without --with-neural uses controlled and classical configurations. Perception remains independently selectable for individual demos. JSON and TCP overlays are written under outputs/motion-planning. The storage-divider overlay contrasts the rejected direct TCP projection with the planned TCP projection. The display also shows segment ends and the predicted payload center; it is a projection of the path, rather than the joint-space search tree. Only --physical streams motor references. Those experiments use fixed isolated scenarios, measured tracking and contact aborts, and no live-object attachments. General language-directed execution remains outside this phase.
+
+### Benchmark and known issues
+
+Phase 7B evaluates 160 cases per setting across 20 environment/seed layouts. Controlled cases have independently specified start-goal pairs. The standalone direct baseline and raw and smoothed RRT paths use the same pair, seed and extension budget. The benchmark uses storage-divider, protected-package, clearance and carry fixtures, limit-invalid endpoints, and a deliberately unclassified-feasibility slice. An independently replayed route is positive evidence of feasibility. Failure to find a route remains unknown. Camera-derived B uses authored descriptors; C passes raw commands through language and grounding. Both include upstream rejections. Camera feasibility is unclassified when no independent route witness is provided. Independently rejected proposals and conditional unknown-depth trajectories are excluded from validated availability. [Per-trial results](benchmarks/phase7b.json)
+
+The tracked Household misses all targeted the blue bottle. The Phase 7A archive records twelve collision-only failures and three with collision and some IK residual failures. The replay reproduced failures at the grasp waypoint in all 45 candidate checks across those 15 cases, including the original alternate radial jaw orientations. Endpoint repair would require a supported contact-band or approach change; RRT-Connect cannot repair the recorded invalid grasp states. The original scanned apple dimensions, mug and notebook cases remain unchanged. [Issue registry](docs/known_issues.md)
+
+Phase 8 will need fresh observation and start-state synchronization, reliable grasp and release verification, runtime tracking and contact monitoring, abort/recovery behavior, and replanning after a changed scene or invalidated payload hypothesis.
+
+### Phase 7B measured results
+
+| Setting | Exact outcomes | Independently validated trajectories | Rejected by independent replay |
+| --- | ---: | ---: | ---: |
+| A controlled | 129/130 with known labels | 109/160 | 0/109 proposals |
+| B classical, authored descriptors | 41/160 | 21/160 | 5/47 proposals |
+| B Depth-CLIP, authored descriptors | 43/160 | 18/160 | 0/38 proposals |
+| B YOLO, authored descriptors | 15/160 | 0/160 | 0 proposals |
+| C classical, raw language | 36/160 | 21/160 | 5/47 proposals |
+| C Depth-CLIP, raw language | 38/160 | 18/160 | 0/38 proposals |
+| C YOLO, raw language | 10/160 | 0/160 | 0 proposals |
+
+Exact outcomes include correct ineligible or unsupported decisions. The controlled denominator excludes 30 cases with unclassified feasibility. In controlled trials, direct interpolation validated 20/160 cases. Raw RRT-Connect plus direct paths validated 105/160, and smoothing plus direct paths validated 109/160. On 70 blocked cases with independent witnesses, raw RRT-Connect validated 65/70 (92.9%) and the smoothed pipeline validated 69/70 (98.6%). Controlled feasible success was 89/90 (98.9%). The one feasible failure timed out. Twenty cases with unclassified feasibility yielded validated trajectories. Ten cylindrical-payload cases lacked a valid starting carry model because the payload intersected the robot. None of those ten establish an infeasible physical task.
+
+Across selected controlled trajectories, mean joint-space length decreased from 2.617 to 1.913 rad and mean waypoint count from 8.66 to 3.98. Mean timed duration was 4.66 s. The lowest tracked modeled protected clearance was 27.25 mm; the lowest tracked carried clearance was 9.47 mm. Median controlled planning time was 69 ms, with a 267 ms mean and 1.46 s 95th percentile. Collision checks averaged 263 per controlled trial. End working sets in the concurrent CPU environment runs ranged from about 0.66 to 1.12 GiB per process. No independently invalid trajectory or velocity/acceleration violation was retained. Conditional depth cases and the five classical replay discrepancies in each camera setting remained separate from validated results. All failures were categorized.
+
+Controlled output by environment was 30/40 in Benchmark Lab, 25/40 in Household, 29/40 in Warehouse and 25/40 in Office. The controlled payload slice validated five of five package routes and five of five cube routes; its five bottle and five container routes remained unclassified after invalid starting carry geometry. In camera runs, validated plans came from Benchmark Lab and Warehouse. Per-geometry, environment and cohort counts are in the benchmark. Every dynamic test retained the later-step deferral.
+
+### Physical outcomes
+
+Four of five isolated scenarios completed. Open-space arm motion used the direct planner. The divider task used RRT-Connect after direct collision rejection and measured a 7.34 mm minimum divider clearance. Cube pick, transport, release and retreat finished with 0.56 mm placement error and under 0.001 mm protected-object displacement. Cylinder sorting finished with 2.83 mm placement error and completed retreat. Both carried objects maintained verified retention during motion. The package trajectory crossed an insufficiently observed region and was withheld without motor commands. No unintended contacts were measured in the four executed trials. The largest joint tracking error was 0.022 rad and the largest TCP tracking error was 15.3 mm. Those are measured tracking errors, so Phase 8 should account for controller lag when choosing physical clearance thresholds.
+
+Verification passed 204 offline tests with four opt-in tests skipped. All four pretrained checks passed separately with the Hub offline. Existing grasp and placement regressions ran in the full suite.

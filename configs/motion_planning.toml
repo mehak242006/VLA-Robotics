@@ -1,0 +1,29 @@
+[joints]
+margin_rad = 0.007
+weights = [1.0, 1.0, 0.9, 1.0, 0.75, 0.70, 0.60]
+acceleration_rad_s2 = [1.1, 1.1, 1.1, 1.1, 1.3, 1.3, 1.3]
+velocity_scale = 0.85
+start_max_speed_rad_s = 0.035
+start_match_rad = 0.012
+snapshot_tolerance_s = 0.005
+
+[edges]
+max_joint_step_rad = 0.075
+max_link_bound_m = 0.065
+near_clearance_m = 0.026
+audit_scale = 0.55
+jaw_step_m = 0.004
+local_tube_m = 0.014
+local_angle_rad = 0.10
+carry_angle_rad = 0.30
+
+[search]
+extension = 0.28
+goal_bias = 0.13
+iterations = 320
+seconds = 2.5
+shortcut_attempts = 22
+
+[time]
+sample_period_s = 0.045
+minimum_segment_s = 0.10

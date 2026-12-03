@@ -159,6 +159,14 @@ class PandaRobot:
         for joint, position in targets.items():
             self._set_motor(joint, position)
 
+    def command_arm_positions(self, positions: Sequence[float]) -> None:
+        """Set bounded arm motor references for a caller-owned timed trajectory."""
+        targets = self._arm_targets(positions)
+        self._require_active()
+        self._targets = targets
+        for joint, position in targets.items():
+            self._set_motor(joint, position)
+
     def wait_for_motion(
         self, *, tolerance: float | None = None, timeout: float | None = None,
     ) -> None:
