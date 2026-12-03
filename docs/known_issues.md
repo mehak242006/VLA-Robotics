@@ -146,6 +146,7 @@ Historical metrics retain their original denominators. Verified causes and hypot
 - Investigation — Reproduce baseline candidates, verify surviving body-band contact with collision probes, and compare on fresh fixtures.
 - Acceptance — Demonstrate a justified reachable grasp approach on held-out household layouts with no hidden geometry.
 - Attempted — Replayed the original hypotheses without modifying the fixture or relaxing limits. The dedicated replay reproduced all 45 candidate failures at the grasp waypoint. The three included radial jaw orientations did not fix the original endpoint or its sampled local approach. Phase 8 retains Household grasp-waypoint restrictions and does not open a path around an invalid grasp endpoint.
+- Stabilization — Measured 42 hand-to-bottle clearance violations and three IK failures. The raised body-band fallback passed endpoint validation in all 15 controlled cases. A seed 1260 runtime regression validates the raised trajectory and stops before motors when camera preflight cannot localize the target.
 - References — [benchmarks/phase7a.json](../benchmarks/phase7a.json) · [examples/household_motion_audit.py](../examples/household_motion_audit.py) · [benchmarks/phase7b.json](../benchmarks/phase7b.json)
 
 ## VLA-013 — Mug lacks a supported grasp model
@@ -266,6 +267,8 @@ Historical metrics retain their original denominators. Verified causes and hypot
 - Investigation — Compare independent multiview verification and test physically witnessed positives.
 - Acceptance — Bound false success at zero on a frozen set and reduce physically verified false failures.
 - Attempted — Added alternate final-view verification, conservative elevation checks and a signed directional verification reserve.
+- Stabilization — Matched replay separates incomplete yellow target footprints from insufficient blue reference top-surface support. Added a bounded opposite-side calibrated view after unknown results, with conflicting target estimates and explicit identity ambiguity withholding success.
+- Verification — The seed 1260 between placement uses the third calibrated view and passes the pose-oracle exclusion regression. The stabilization benchmark records each final condition and its observation.
 - References — [README.md](../README.md) · [examples/execution_investigations.py](../examples/execution_investigations.py)
 
 ## VLA-023 — Raw RRT comparison differed at replay, not at search
@@ -279,3 +282,13 @@ Historical metrics retain their original denominators. Verified causes and hypot
 - Acceptance — Reproduce all four cases with the same tree and budget and record the replay reasons.
 - Attempted — The matched-budget audit reproduced finger-obstacle rejection on each raw path and passed independent replay on each shortcut.
 - References — [README.md](../README.md) · [examples/execution_investigations.py](../examples/execution_investigations.py)
+
+## VLA-024 — Classical grounding lacks non-cube category evidence
+
+8 stabilization · high · perception and grounding · open · 10
+
+- Original result — Fifty of 120 end-to-end cases ended at `unsupported_attribute`, covering ten repeated command families.
+- Verified — The deterministic matcher requires evidence for an explicit noun. The classical observation source omits category labels, and the only category inference in the matcher is the observed upright cube fit.
+- Attempted — Isolated failures by command family and retained category checks. A generic cylinder cannot establish a bottle or container identity.
+- Acceptance — Validate category evidence on a frozen scene cohort and preserve rejection for wrong or ambiguous identities.
+- References — [Failure analysis](execution_failure_analysis.md) · [Baseline audit](../benchmarks/phase8_stabilization_baseline.json)

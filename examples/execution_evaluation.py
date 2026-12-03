@@ -122,7 +122,7 @@ def controlled_observer(scene):
     return capture
 
 
-def row(scene,case,setting,models,recovery,inject=None):
+def row(scene,case,setting,models,recovery,inject=None,*,diagnostics=False,artifact_path=None):
     perception,grounding,detector,clip,language=models
     scene.step(180)
     table=Tabletop.from_config(scene.config)
@@ -150,7 +150,7 @@ def row(scene,case,setting,models,recovery,inject=None):
     if expected=="empty_grasp":
         compatible=any(x in reasons for x in ("empty_grasp","unintended_contact","tracking_error"))
     category=assets()[case.targets[0]].category if case.targets[0] in assets() else "cube"
-    return dict(setting=setting,environment=scene.spec.identifier,seed=scene.seed,command=case.text,
+    record=dict(setting=setting,environment=scene.spec.identifier,seed=scene.seed,command=case.text,
                 geometry=FAMILIES[category],kind=case.kind,cohort=assets()[case.targets[0]].cohort if case.targets[0] in assets() else "benchmark",
                 status=result.status,reason=result.reason,failures=[] if reported and truth else reasons,
                 feasibility="unknown",runtime_success=reported,independent_success=truth,
@@ -176,6 +176,23 @@ def row(scene,case,setting,models,recovery,inject=None):
                 unknown_depth_rejections=sum(e.name=="unknown_depth_rejected" for e in result.events),
                 timing=result.durations_ms|{"recovery":sum(v.elapsed_ms for v in result.recovery),
                                           "monitoring":result.monitoring.get("monitor_ms",0.)})
+    if diagnostics:
+        from dataclasses import asdict
+        record.update(
+            stages=[dict(state=e.state,event=e.name,reason=e.reason,
+                         **({"details": e.data} if e.name in {"preflight_association", "payload_hold_assessed"} else {}))
+                    for e in result.events],
+            conditions=[asdict(condition) for condition in result.verification],
+            final_verification_views=result.monitoring.get("final_verification_views", []),
+            final_observation=result.final,
+            planned_candidate=result.motion.candidate.candidate_id if result.motion and result.motion.candidate else None,
+            trajectory_status=result.motion.status if result.motion else None,
+            evaluation_only={name:after[name] for name in (*case.targets,*case.refs,*case.protection)},
+        )
+    if artifact_path is not None:
+        from execution.artifacts import export
+        export(artifact_path, result, executor.snapshots)
+    return record
 
 
 def summarize(rows):

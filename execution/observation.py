@@ -57,7 +57,8 @@ class ObservationManager:
         elapsed=(perf_counter_ns()-t)/1e6
         self.elapsed_ms+=elapsed
         self.count+=1
-        return Snapshot(masked,raw,measured,objects,"oblique" if alternate else "configured",elapsed)
+        viewpoint = "opposite" if alternate == "opposite" else "oblique" if alternate else "configured"
+        return Snapshot(masked,raw,measured,objects,viewpoint,elapsed)
 
 
 @dataclass(frozen=True)

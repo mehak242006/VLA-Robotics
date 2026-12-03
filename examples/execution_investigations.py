@@ -98,12 +98,15 @@ def comparison():
     return records
 
 
-def unknown_depth():
+def unknown_depth(viewpoints=(False, True), *, lift_height=None):
     results=[]
     with create_environment("warehouse",seed=42) as scene:
         scene.step(180)
         table=Tabletop.from_config(scene.config)
-        for alternate in (False,True):
+        configuration = scene.config
+        if lift_height is not None:
+            configuration = configuration | {"grasp": configuration["grasp"] | {"lift_height": lift_height}}
+        for alternate in viewpoints:
             raw=scene_observation(scene,viewpoint=alternate)
             state=snapshot(scene,raw)
             obs=mask_robot(raw,state.positions_rad,state.jaw_width_m)
@@ -111,10 +114,11 @@ def unknown_depth():
             task=BaselineDecomposer().decompose("Move the blue object behind the red object").task
             g=Grounder().ground(task,objects,state.frame_id)
             _,occ,s=solve(obs,objects,table,g)
-            a=plan_actions(obs,objects,table,g,s,scene.config,occupancy=occ,initial_joints=state.positions_rad)
-            result=motion_from_actions(obs,objects,table,scene.config,occ,a,state,
+            a=plan_actions(obs,objects,table,g,s,configuration,occupancy=occ,initial_joints=state.positions_rad)
+            result=motion_from_actions(obs,objects,table,configuration,occ,a,state,
                                        options=settings()|execution_settings()["planning"])
-            results.append(dict(view="oblique" if alternate else "configured",calibration=obs.calibration_id,
+            view = "opposite" if alternate == "opposite" else "oblique" if alternate else "configured"
+            results.append(dict(view=view,calibration=obs.calibration_id,
                                 motion=result.status,unknown_segments=[s.name for s in result.segments if s.unknown_depth],
                                 upstream=a.status,reasons=result.reasons))
     return results

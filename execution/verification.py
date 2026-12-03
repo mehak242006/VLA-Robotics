@@ -7,6 +7,16 @@ from .observation import associate
 from .schema import Condition
 
 
+def region_containment(region, footprint, uncertainty):
+    """Verify all four signed edges of the observed footprint."""
+    if region is None:
+        return Condition("sorting_region", "unknown", "missing_region_bounds")
+    margin = min(footprint.xmin - region.xmin, region.xmax - footprint.xmax,
+                 footprint.ymin - region.ymin, region.ymax - footprint.ymax)
+    value = "true" if margin - uncertainty >= 0 else "false" if margin + uncertainty < 0 else "unknown"
+    return Condition("sorting_region", value, "observed_footprint_containment", margin, uncertainty)
+
+
 def check_protected(initial,objects,opts):
     conditions=[]
     for obj in initial:
@@ -49,9 +59,7 @@ def placement(goal,target_base,refs,protected,objects,position,table,opts):
             return [*conditions,Condition("reference_identity","unknown",ref.status)],subject
         anchors.append(ref.matched)
     if goal.relation=="region":
-        r=goal.region_bounds_world
-        value="true" if r and r.contains(inflated) else "unknown" if r and r.contains(footprint) else "false"
-        conditions.append(Condition("sorting_region",value,"observed_footprint_containment"))
+        conditions.append(region_containment(goal.region_bounds_world, footprint, subject.uncertainty_m))
     elif goal.relation=="displacement":
         start=target_base.world if goal.frame=="world" else target_base.base
         end=subject.world if goal.frame=="world" else subject.base

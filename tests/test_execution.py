@@ -6,14 +6,100 @@ import pybullet as p
 import pytest
 
 from execution.interventions import Injection
-from execution.observation import associate
+from execution.observation import ObservationManager, associate
 from execution.runtime import Monitor
 from execution.schema import Condition,Result
 from execution.state_machine import StateMachine
 from execution.task_executor import TaskExecutor,settings
-from execution.verification import verified,check_protected
+from execution.verification import verified,check_protected,region_containment
 from simulation.environments import create_environment
 from simulation.robot import PandaRobot
+from spatial.geometry import Rect, Tabletop
+from spatial.geometry import settings as spatial_settings
+from spatial.relationships import measure
+
+
+def test_opposite_camera_is_calibrated_and_synchronized():
+    with create_environment("benchmark", seed=1260) as scene:
+        observer = ObservationManager(scene, Tabletop.from_config(scene.config), "classical", None, None)
+        views = [observer.capture(view) for view in (False, True, "opposite")]
+        assert [view.camera_kind for view in views] == ["configured", "oblique", "opposite"]
+        assert len({view.obs.calibration_id for view in views}) == 3
+        assert len({view.robot.timestamp_s for view in views}) == 1
+        assert all(view.obs.error() is None for view in views)
+
+
+def test_final_reacquisition_after_occluded_between_placement(monkeypatch):
+    with create_environment("benchmark", seed=1260) as scene:
+        scene.step(180)
+
+        def forbidden(*args, **kwargs):
+            pytest.fail("runtime queried hidden fixture poses")
+
+        monkeypatch.setattr(p, "getBasePositionAndOrientation", forbidden)
+        result = TaskExecutor(scene, recovery=False).run(
+            "Position the yellow block between the red and green blocks")
+        assert result.status == "completed"
+        roles = [event.data["role"] for event in result.events if event.name == "preflight_association"]
+        assert roles == ["target", "reference", "reference"]
+        assert result.final["viewpoint"] == "opposite"
+        views = result.monitoring["final_verification_views"]
+        assert len(views) == 3
+        assert any(condition["value"] == "unknown" for condition in views[0]["conditions"])
+        assert all(condition["value"] == "true" for condition in views[-1]["conditions"])
+
+
+@pytest.mark.parametrize(("offset", "expected"), [(0.05, "true"), (-0.05, "false"), (0.0, "unknown")])
+def test_robot_base_direction_preserves_uncertainty(offset, expected):
+    with create_environment("benchmark", seed=42) as scene:
+        observer = ObservationManager(scene, Tabletop.from_config(scene.config), "classical", None, None)
+        first, second, *_ = observer.capture().objects
+        anchor = replace(first, base=(0., 0., 0.), uncertainty_m=.01)
+        direction = spatial_settings()["relations"]
+        subject = replace(second, base=(0., direction["ordering_m"] + offset, 0.), uncertainty_m=.01)
+        assert measure(subject, (anchor,), "left of", "robot_base", direction).status == expected
+
+
+@pytest.mark.parametrize(("edge", "expected"), [(0.03, "true"), (-0.03, "false"), (-0.005, "unknown")])
+def test_sorting_region_does_not_assert_outside_within_uncertainty(edge, expected):
+    assert region_containment(Rect(0., 0., .3, .3), Rect(edge, .05, .1, .1), .01).value == expected
+
+
+def test_baseline_funnel_preserves_all_trial_denominators():
+    from examples.execution_stabilization import BASELINE, PRINCIPAL, analyze
+
+    baseline = analyze(json.loads(BASELINE.read_text(encoding="utf-8")))
+    assert baseline["record_count"] == 464
+    assert baseline["fault_count"] == 22
+    assert sum(baseline["controlled_cohorts"].values()) == 120
+    for name in PRINCIPAL:
+        for stage in baseline["settings"][name]["funnel"].values():
+            assert stage["known_entering"] + stage["not_reached"] + stage["unrecorded"] + stage["not_applicable"] == 120
+
+
+def test_confirmed_external_load_grasp_loss_stops_with_grip_preserved():
+    from examples.execution_stabilization import physical_slip
+
+    without_recovery, with_recovery = physical_slip()
+    for record in (without_recovery, with_recovery):
+        assert record["confirmed_loss"]
+        assert (record["status"], record["reason"], record["recovery_attempts"]) == ("safely_stopped", "grasp_lost", 0)
+        stop = next(i for i, event in enumerate(record["events"]) if event["event"] == "safety_stop")
+        assert not any(event["event"] == "motion_segment_started" for event in record["events"][stop:])
+    hold = next(event for event in with_recovery["events"] if event["event"] == "payload_hold_assessed")
+    assert hold["reason"] == "hold_contact_lost"
+
+
+def test_household_raised_grasp_plans_but_still_requires_camera_preflight():
+    from examples.execution_evaluation import CASES, row
+
+    with create_environment("household", seed=1260) as scene:
+        record = row(scene, CASES["household"][0], "A_controlled",
+                     ("classical", "deterministic", None, None, None), False, diagnostics=True)
+    assert record["planned_candidate"].endswith("-raised")
+    assert record["trajectory_status"] == "trajectory_available"
+    assert record["reason"] == "target_temporarily_lost"
+    assert not record["motor_started"]
 
 
 def test_legal_transitions_and_events():

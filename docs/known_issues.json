@@ -249,7 +249,7 @@
       "references": [
         "benchmarks/phase7a.json"
       ],
-      "verified_cause": "Twelve misses recorded robot-obstacle collision rejections; three additionally recorded unreachable-grasp IK residuals on some candidates.",
+      "verified_cause": "Scratch replay isolated 42 of 45 candidate failures to Panda hand clearance against the blue bottle envelope and three to IK. Raw RGB-D then blocked the controlled seed 1260 raised trajectory at preflight.",
       "suspected_cause": "Specific clearances may depend on proxy inflation and contact-band height; this is not proven as the sole cause.",
       "planned_resolution_phase": "8+",
       "investigation": "Reproduce baseline candidates, verify surviving body-band contact with collision probes, and compare on fresh fixtures.",
@@ -258,10 +258,13 @@
       "attempted_fixes": [
         "Replayed the original hypotheses without modifying the fixture or relaxing limits.",
         "The dedicated replay reproduced all 45 candidate failures at the grasp waypoint. The three included radial jaw orientations did not fix the original endpoint or its sampled local approach.",
-        "Phase 8 retains Household grasp-waypoint restrictions and does not open a path around an invalid grasp endpoint."
+        "Phase 8 retains Household grasp-waypoint restrictions and does not open a path around an invalid grasp endpoint.",
+        "A bounded higher body-band candidate recovered endpoint planning for all 15 controlled historical cases."
       ],
       "verification_evidence": [
         "examples/household_motion_audit.py",
+        "tests/test_execution.py",
+        "benchmarks/phase8_stabilization.json",
         "benchmarks/phase7b.json"
       ]
     },
@@ -481,17 +484,20 @@
       "references": [
         "README.md"
       ],
-      "verified_cause": "An oblique camera recovered the center. At a nominal gap, uncertainty still prevented a definite clearance conclusion.",
+      "verified_cause": "Matched Phase 8 stabilization replays show incomplete yellow target footprints and insufficient blue reference top-surface evidence after retreat. At a nominal directional gap, uncertainty can independently prevent a definite clearance conclusion.",
       "suspected_cause": "Camera placement and coarse geometrical assumptions reduce usable footprint evidence.",
       "planned_resolution_phase": "9 / 10",
       "investigation": "Compare independent multiview verification and test physically witnessed positives.",
       "acceptance_criteria": "Bound false success at zero on a frozen set and reduce physically verified false failures.",
       "status": "partially_resolved",
       "attempted_fixes": [
-        "Added alternate final-view verification, conservative elevation checks and a signed directional verification reserve."
+        "Added alternate final-view verification, conservative elevation checks and a signed directional verification reserve.",
+        "Stabilization adds a calibrated opposite-side final view for unresolved cases and preserves explicit ambiguity and conflicting target estimates."
       ],
       "verification_evidence": [
-        "examples/execution_investigations.py"
+        "examples/execution_investigations.py",
+        "tests/test_execution.py",
+        "benchmarks/phase8_stabilization.json"
       ]
     },
     {
@@ -516,6 +522,23 @@
       "verification_evidence": [
         "examples/execution_investigations.py"
       ]
+    },
+    {
+      "id": "VLA-024",
+      "origin": "8 stabilization",
+      "description": "Classical grounding lacks non-cube category evidence",
+      "severity": "high",
+      "subsystem": "perception and grounding",
+      "original_result": "50/120 Phase 8 end-to-end trials returned unsupported_attribute across ten command families.",
+      "references": ["docs/execution_failure_analysis.md", "benchmarks/phase8_stabilization_baseline.json"],
+      "verified_cause": "The classical source supplies no category and deterministic grounding requires evidence for a requested noun. Upright cubes have a specific geometry inference.",
+      "suspected_cause": "Performance of alternate category sources varies across environments and requires a separately scored evaluation.",
+      "planned_resolution_phase": "10",
+      "investigation": "Compare genuine observed category evidence against the same command families and verify disambiguation.",
+      "acceptance_criteria": "Report frozen-cohort category accuracy and preserve rejection for wrong and ambiguous identities.",
+      "status": "open",
+      "attempted_fixes": ["Grouped the measured failures by command family and retained required category and identity checks."],
+      "verification_evidence": ["grounding/grounder.py", "grounding/scene_objects.py", "benchmarks/phase8_stabilization.json"]
     }
   ]
 }

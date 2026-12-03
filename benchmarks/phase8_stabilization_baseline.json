@@ -1,0 +1,5073 @@
+{
+  "source": "benchmarks\\phase8.json",
+  "record_count": 464,
+  "fault_count": 22,
+  "funnel_method": "Direct outcomes and conservative implications of terminal reasons. Unrecorded steps require instrumented replay. Independent final checks cover all rows, including unactuated placements.",
+  "controlled_cohorts": {
+    "plan": 70,
+    "ambiguous": 15,
+    "unsupported": 20,
+    "incompatible": 10,
+    "group": 5
+  },
+  "controlled_feasibility_labels": {
+    "positive_execution_witness": 18,
+    "unknown": 102
+  },
+  "settings": {
+    "A_controlled": {
+      "cases": 120,
+      "funnel": {
+        "instruction_interpretation": {
+          "known_entering": 94,
+          "known_passing": 94,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 26,
+          "not_applicable": 0,
+          "conditional_success": [
+            94,
+            94
+          ],
+          "overall_success_lower_bound": [
+            94,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "supported_task_validation": {
+          "known_entering": 94,
+          "known_passing": 94,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 26,
+          "not_applicable": 0,
+          "conditional_success": [
+            94,
+            94
+          ],
+          "overall_success_lower_bound": [
+            94,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "target_detection": {
+          "known_entering": 79,
+          "known_passing": 79,
+          "known_failing": 0,
+          "not_reached": 15,
+          "unrecorded": 26,
+          "not_applicable": 0,
+          "conditional_success": [
+            79,
+            79
+          ],
+          "overall_success_lower_bound": [
+            79,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "reference_detection": {
+          "known_entering": 22,
+          "known_passing": 22,
+          "known_failing": 0,
+          "not_reached": 10,
+          "unrecorded": 3,
+          "not_applicable": 85,
+          "conditional_success": [
+            22,
+            22
+          ],
+          "overall_success_lower_bound": [
+            22,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "localization": {
+          "known_entering": 79,
+          "known_passing": 79,
+          "known_failing": 0,
+          "not_reached": 15,
+          "unrecorded": 26,
+          "not_applicable": 0,
+          "conditional_success": [
+            79,
+            79
+          ],
+          "overall_success_lower_bound": [
+            79,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "grounding": {
+          "known_entering": 79,
+          "known_passing": 79,
+          "known_failing": 0,
+          "not_reached": 15,
+          "unrecorded": 26,
+          "not_applicable": 0,
+          "conditional_success": [
+            79,
+            79
+          ],
+          "overall_success_lower_bound": [
+            79,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "spatial_goal_generation": {
+          "known_entering": 74,
+          "known_passing": 74,
+          "known_failing": 0,
+          "not_reached": 30,
+          "unrecorded": 16,
+          "not_applicable": 0,
+          "conditional_success": [
+            74,
+            74
+          ],
+          "overall_success_lower_bound": [
+            74,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "destination_feasibility": {
+          "known_entering": 19,
+          "known_passing": 19,
+          "known_failing": 0,
+          "not_reached": 10,
+          "unrecorded": 11,
+          "not_applicable": 80,
+          "conditional_success": [
+            19,
+            19
+          ],
+          "overall_success_lower_bound": [
+            19,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "grasp_generation": {
+          "known_entering": 66,
+          "known_passing": 51,
+          "known_failing": 15,
+          "not_reached": 35,
+          "unrecorded": 19,
+          "not_applicable": 0,
+          "conditional_success": [
+            51,
+            66
+          ],
+          "overall_success_lower_bound": [
+            51,
+            120
+          ],
+          "primary_failure_reasons": {
+            "incompatible_gripper": 5,
+            "unsupported_geometry": 10
+          },
+          "secondary_failure_reasons": {},
+          "representative_trials": [
+            "A_controlled|household|1260|Take the apple",
+            "A_controlled|household|1260|Grip the cup",
+            "A_controlled|household|1261|Take the apple"
+          ]
+        },
+        "grasp_endpoint_validation": {
+          "known_entering": 44,
+          "known_passing": 44,
+          "known_failing": 0,
+          "not_reached": 50,
+          "unrecorded": 26,
+          "not_applicable": 0,
+          "conditional_success": [
+            44,
+            44
+          ],
+          "overall_success_lower_bound": [
+            44,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "motion_planning": {
+          "known_entering": 44,
+          "known_passing": 28,
+          "known_failing": 16,
+          "not_reached": 58,
+          "unrecorded": 18,
+          "not_applicable": 0,
+          "conditional_success": [
+            28,
+            44
+          ],
+          "overall_success_lower_bound": [
+            28,
+            120
+          ],
+          "primary_failure_reasons": {
+            "unknown_depth": 15,
+            "invalid_start": 1
+          },
+          "secondary_failure_reasons": {
+            "runtime_false_failure": 4
+          },
+          "representative_trials": [
+            "A_controlled|benchmark|1261|Raise the blue cube",
+            "A_controlled|benchmark|1262|Raise the blue cube",
+            "A_controlled|benchmark|1264|Raise the blue cube"
+          ]
+        },
+        "independent_trajectory_validation": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 120,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "runtime_preflight": {
+          "known_entering": 28,
+          "known_passing": 28,
+          "known_failing": 0,
+          "not_reached": 81,
+          "unrecorded": 11,
+          "not_applicable": 0,
+          "conditional_success": [
+            28,
+            28
+          ],
+          "overall_success_lower_bound": [
+            28,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "physical_execution": {
+          "known_entering": 120,
+          "known_passing": 28,
+          "known_failing": 92,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            28,
+            120
+          ],
+          "overall_success_lower_bound": [
+            28,
+            120
+          ],
+          "primary_failure_reasons": {
+            "ambiguous_target": 15,
+            "unsupported_action": 10,
+            "unknown_depth": 15,
+            "endpoint_or_local_collision": 7,
+            "no_valid_grasp": 8,
+            "incompatible_gripper": 5,
+            "unsupported_geometry": 10,
+            "missing_destination": 5,
+            "invalid_start": 1,
+            "target_temporarily_lost": 11,
+            "phase9_orchestration_pending": 5
+          },
+          "secondary_failure_reasons": {
+            "runtime_false_failure": 9
+          },
+          "representative_trials": [
+            "A_controlled|benchmark|1260|Pick up the cube",
+            "A_controlled|benchmark|1260|Set the red cube on top of the blue cube",
+            "A_controlled|benchmark|1261|Raise the blue cube"
+          ]
+        },
+        "grasp_verification": {
+          "known_entering": 16,
+          "known_passing": 16,
+          "known_failing": 0,
+          "not_reached": 81,
+          "unrecorded": 23,
+          "not_applicable": 0,
+          "conditional_success": [
+            16,
+            16
+          ],
+          "overall_success_lower_bound": [
+            16,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "retention": {
+          "known_entering": 15,
+          "known_passing": 15,
+          "known_failing": 0,
+          "not_reached": 81,
+          "unrecorded": 24,
+          "not_applicable": 0,
+          "conditional_success": [
+            15,
+            15
+          ],
+          "overall_success_lower_bound": [
+            15,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "transport": {
+          "known_entering": 8,
+          "known_passing": 8,
+          "known_failing": 0,
+          "not_reached": 24,
+          "unrecorded": 8,
+          "not_applicable": 80,
+          "conditional_success": [
+            8,
+            8
+          ],
+          "overall_success_lower_bound": [
+            8,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "release": {
+          "known_entering": 9,
+          "known_passing": 9,
+          "known_failing": 0,
+          "not_reached": 24,
+          "unrecorded": 7,
+          "not_applicable": 80,
+          "conditional_success": [
+            9,
+            9
+          ],
+          "overall_success_lower_bound": [
+            9,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "retreat": {
+          "known_entering": 8,
+          "known_passing": 8,
+          "known_failing": 0,
+          "not_reached": 24,
+          "unrecorded": 8,
+          "not_applicable": 80,
+          "conditional_success": [
+            8,
+            8
+          ],
+          "overall_success_lower_bound": [
+            8,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "final_reassociation": {
+          "known_entering": 8,
+          "known_passing": 8,
+          "known_failing": 0,
+          "not_reached": 81,
+          "unrecorded": 31,
+          "not_applicable": 0,
+          "conditional_success": [
+            8,
+            8
+          ],
+          "overall_success_lower_bound": [
+            8,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "final_semantics": {
+          "known_entering": 8,
+          "known_passing": 8,
+          "known_failing": 0,
+          "not_reached": 81,
+          "unrecorded": 31,
+          "not_applicable": 0,
+          "conditional_success": [
+            8,
+            8
+          ],
+          "overall_success_lower_bound": [
+            8,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "independent_task_success": {
+          "known_entering": 120,
+          "known_passing": 25,
+          "known_failing": 95,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            25,
+            120
+          ],
+          "overall_success_lower_bound": [
+            25,
+            120
+          ],
+          "primary_failure_reasons": {
+            "target_temporarily_lost": 20,
+            "ambiguous_target": 15,
+            "unsupported_action": 10,
+            "unknown_depth": 11,
+            "endpoint_or_local_collision": 7,
+            "no_valid_grasp": 8,
+            "incompatible_gripper": 5,
+            "unsupported_geometry": 10,
+            "invalid_start": 1,
+            "phase9_orchestration_pending": 5,
+            "scene_changed": 3
+          },
+          "secondary_failure_reasons": {},
+          "representative_trials": [
+            "A_controlled|benchmark|1260|Take the green cube",
+            "A_controlled|benchmark|1260|Pick up the cube",
+            "A_controlled|benchmark|1260|Set the red cube on top of the blue cube"
+          ]
+        },
+        "joint_completion": {
+          "known_entering": 120,
+          "known_passing": 8,
+          "known_failing": 112,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            8,
+            120
+          ],
+          "overall_success_lower_bound": [
+            8,
+            120
+          ],
+          "primary_failure_reasons": {
+            "target_temporarily_lost": 20,
+            "final_goal_unconfirmed": 8,
+            "ambiguous_target": 15,
+            "unsupported_action": 10,
+            "unknown_depth": 15,
+            "endpoint_or_local_collision": 7,
+            "no_valid_grasp": 8,
+            "incompatible_gripper": 5,
+            "unsupported_geometry": 10,
+            "missing_destination": 5,
+            "invalid_start": 1,
+            "phase9_orchestration_pending": 5,
+            "scene_changed": 3
+          },
+          "secondary_failure_reasons": {
+            "runtime_false_failure": 17
+          },
+          "representative_trials": [
+            "A_controlled|benchmark|1260|Take the green cube",
+            "A_controlled|benchmark|1260|Position the yellow block between the red and green blocks",
+            "A_controlled|benchmark|1260|Move the red cube in front of the blue cube without disturbing the yellow cube"
+          ]
+        }
+      },
+      "terminal_reasons": {
+        "target_temporarily_lost": {
+          "count": 20,
+          "examples": [
+            "A_controlled|benchmark|1260|Take the green cube",
+            "A_controlled|benchmark|1261|Take the green cube",
+            "A_controlled|benchmark|1262|Take the green cube"
+          ],
+          "secondary": {}
+        },
+        "final_goal_unconfirmed": {
+          "count": 8,
+          "examples": [
+            "A_controlled|benchmark|1260|Position the yellow block between the red and green blocks",
+            "A_controlled|benchmark|1260|Move the red cube in front of the blue cube without disturbing the yellow cube",
+            "A_controlled|benchmark|1261|Position the yellow block between the red and green blocks"
+          ],
+          "secondary": {
+            "runtime_false_failure": 8
+          }
+        },
+        "ambiguous_target": {
+          "count": 15,
+          "examples": [
+            "A_controlled|benchmark|1260|Pick up the cube",
+            "A_controlled|benchmark|1261|Pick up the cube",
+            "A_controlled|benchmark|1262|Pick up the cube"
+          ],
+          "secondary": {}
+        },
+        "unsupported_action": {
+          "count": 10,
+          "examples": [
+            "A_controlled|benchmark|1260|Set the red cube on top of the blue cube",
+            "A_controlled|benchmark|1261|Set the red cube on top of the blue cube",
+            "A_controlled|benchmark|1262|Set the red cube on top of the blue cube"
+          ],
+          "secondary": {}
+        },
+        "unknown_depth": {
+          "count": 15,
+          "examples": [
+            "A_controlled|benchmark|1261|Raise the blue cube",
+            "A_controlled|benchmark|1262|Raise the blue cube",
+            "A_controlled|benchmark|1264|Raise the blue cube"
+          ],
+          "secondary": {
+            "runtime_false_failure": 4
+          }
+        },
+        "endpoint_or_local_collision": {
+          "count": 7,
+          "examples": [
+            "A_controlled|benchmark|1264|Position the yellow block between the red and green blocks",
+            "A_controlled|household|1260|Pick up the yellow object",
+            "A_controlled|household|1261|Pick up the yellow object"
+          ],
+          "secondary": {}
+        },
+        "no_valid_grasp": {
+          "count": 8,
+          "examples": [
+            "A_controlled|household|1260|Raise the blue bottle",
+            "A_controlled|household|1261|Raise the blue bottle",
+            "A_controlled|household|1264|Raise the blue bottle"
+          ],
+          "secondary": {}
+        },
+        "incompatible_gripper": {
+          "count": 5,
+          "examples": [
+            "A_controlled|household|1260|Take the apple",
+            "A_controlled|household|1261|Take the apple",
+            "A_controlled|household|1262|Take the apple"
+          ],
+          "secondary": {}
+        },
+        "unsupported_geometry": {
+          "count": 10,
+          "examples": [
+            "A_controlled|household|1260|Grip the cup",
+            "A_controlled|household|1261|Grip the cup",
+            "A_controlled|household|1262|Grip the cup"
+          ],
+          "secondary": {}
+        },
+        "missing_destination": {
+          "count": 5,
+          "examples": [
+            "A_controlled|household|1260|Move the yellow bottle left of the red mug",
+            "A_controlled|household|1261|Move the yellow bottle left of the red mug",
+            "A_controlled|household|1262|Move the yellow bottle left of the red mug"
+          ],
+          "secondary": {
+            "runtime_false_failure": 5
+          }
+        },
+        "invalid_start": {
+          "count": 1,
+          "examples": [
+            "A_controlled|household|1262|Raise the blue bottle"
+          ],
+          "secondary": {}
+        },
+        "phase9_orchestration_pending": {
+          "count": 5,
+          "examples": [
+            "A_controlled|warehouse|1260|Lift all packages",
+            "A_controlled|warehouse|1261|Lift all packages",
+            "A_controlled|warehouse|1262|Lift all packages"
+          ],
+          "secondary": {}
+        },
+        "scene_changed": {
+          "count": 3,
+          "examples": [
+            "A_controlled|warehouse|1261|Grasp the larger package",
+            "A_controlled|warehouse|1263|Grasp the larger package",
+            "A_controlled|warehouse|1264|Grasp the larger package"
+          ],
+          "secondary": {}
+        }
+      },
+      "household_and_office": {
+        "A_controlled|household|1260|Raise the blue bottle": "no_valid_grasp",
+        "A_controlled|household|1260|Take the apple": "incompatible_gripper",
+        "A_controlled|household|1260|Grip the cup": "unsupported_geometry",
+        "A_controlled|household|1260|Move the yellow bottle left of the red mug": "missing_destination",
+        "A_controlled|household|1260|Grasp the bottle": "ambiguous_target",
+        "A_controlled|household|1260|Pick up the yellow object": "endpoint_or_local_collision",
+        "A_controlled|household|1261|Raise the blue bottle": "no_valid_grasp",
+        "A_controlled|household|1261|Take the apple": "incompatible_gripper",
+        "A_controlled|household|1261|Grip the cup": "unsupported_geometry",
+        "A_controlled|household|1261|Move the yellow bottle left of the red mug": "missing_destination",
+        "A_controlled|household|1261|Grasp the bottle": "ambiguous_target",
+        "A_controlled|household|1261|Pick up the yellow object": "endpoint_or_local_collision",
+        "A_controlled|household|1262|Raise the blue bottle": "invalid_start",
+        "A_controlled|household|1262|Take the apple": "incompatible_gripper",
+        "A_controlled|household|1262|Grip the cup": "unsupported_geometry",
+        "A_controlled|household|1262|Move the yellow bottle left of the red mug": "missing_destination",
+        "A_controlled|household|1262|Grasp the bottle": "ambiguous_target",
+        "A_controlled|household|1262|Pick up the yellow object": "endpoint_or_local_collision",
+        "A_controlled|household|1263|Raise the blue bottle": "endpoint_or_local_collision",
+        "A_controlled|household|1263|Take the apple": "incompatible_gripper",
+        "A_controlled|household|1263|Grip the cup": "unsupported_geometry",
+        "A_controlled|household|1263|Move the yellow bottle left of the red mug": "missing_destination",
+        "A_controlled|household|1263|Grasp the bottle": "ambiguous_target",
+        "A_controlled|household|1263|Pick up the yellow object": "endpoint_or_local_collision",
+        "A_controlled|household|1264|Raise the blue bottle": "no_valid_grasp",
+        "A_controlled|household|1264|Take the apple": "incompatible_gripper",
+        "A_controlled|household|1264|Grip the cup": "unsupported_geometry",
+        "A_controlled|household|1264|Move the yellow bottle left of the red mug": "missing_destination",
+        "A_controlled|household|1264|Grasp the bottle": "ambiguous_target",
+        "A_controlled|household|1264|Pick up the yellow object": "endpoint_or_local_collision",
+        "A_controlled|office|1260|Raise the green notebook": "no_valid_grasp",
+        "A_controlled|office|1260|Take the mug": "unsupported_geometry",
+        "A_controlled|office|1260|Grip the yellow object": "unknown_depth",
+        "A_controlled|office|1260|Place the yellow object behind the blue object": "unknown_depth",
+        "A_controlled|office|1260|Lift the notebook": "ambiguous_target",
+        "A_controlled|office|1260|Set the blue notebook on top of the green notebook": "unsupported_action",
+        "A_controlled|office|1261|Raise the green notebook": "no_valid_grasp",
+        "A_controlled|office|1261|Take the mug": "unsupported_geometry",
+        "A_controlled|office|1261|Grip the yellow object": "unknown_depth",
+        "A_controlled|office|1261|Place the yellow object behind the blue object": "unknown_depth",
+        "A_controlled|office|1261|Lift the notebook": "ambiguous_target",
+        "A_controlled|office|1261|Set the blue notebook on top of the green notebook": "unsupported_action",
+        "A_controlled|office|1262|Raise the green notebook": "no_valid_grasp",
+        "A_controlled|office|1262|Take the mug": "unsupported_geometry",
+        "A_controlled|office|1262|Grip the yellow object": "unknown_depth",
+        "A_controlled|office|1262|Place the yellow object behind the blue object": "unknown_depth",
+        "A_controlled|office|1262|Lift the notebook": "ambiguous_target",
+        "A_controlled|office|1262|Set the blue notebook on top of the green notebook": "unsupported_action",
+        "A_controlled|office|1263|Raise the green notebook": "no_valid_grasp",
+        "A_controlled|office|1263|Take the mug": "unsupported_geometry",
+        "A_controlled|office|1263|Grip the yellow object": "unknown_depth",
+        "A_controlled|office|1263|Place the yellow object behind the blue object": "unknown_depth",
+        "A_controlled|office|1263|Lift the notebook": "ambiguous_target",
+        "A_controlled|office|1263|Set the blue notebook on top of the green notebook": "unsupported_action",
+        "A_controlled|office|1264|Raise the green notebook": "no_valid_grasp",
+        "A_controlled|office|1264|Take the mug": "unsupported_geometry",
+        "A_controlled|office|1264|Grip the yellow object": "mandatory_conditions_verified",
+        "A_controlled|office|1264|Place the yellow object behind the blue object": "mandatory_conditions_verified",
+        "A_controlled|office|1264|Lift the notebook": "ambiguous_target",
+        "A_controlled|office|1264|Set the blue notebook on top of the green notebook": "unsupported_action"
+      },
+      "independent_after_motion_verifier_misses": [
+        "A_controlled|benchmark|1260|Position the yellow block between the red and green blocks",
+        "A_controlled|benchmark|1260|Move the red cube in front of the blue cube without disturbing the yellow cube",
+        "A_controlled|benchmark|1261|Position the yellow block between the red and green blocks",
+        "A_controlled|benchmark|1261|Move the red cube in front of the blue cube without disturbing the yellow cube",
+        "A_controlled|benchmark|1262|Position the yellow block between the red and green blocks",
+        "A_controlled|benchmark|1262|Move the red cube in front of the blue cube without disturbing the yellow cube",
+        "A_controlled|benchmark|1263|Move the red cube in front of the blue cube without disturbing the yellow cube",
+        "A_controlled|benchmark|1264|Move the red cube in front of the blue cube without disturbing the yellow cube"
+      ],
+      "baseline_metrics": {
+        "first_attempt": [
+          8,
+          120
+        ],
+        "runtime": [
+          8,
+          120
+        ],
+        "independent": [
+          25,
+          120
+        ],
+        "completion": [
+          8,
+          120
+        ],
+        "false_success": [
+          0,
+          120
+        ],
+        "false_failure": [
+          17,
+          120
+        ],
+        "independently_satisfied_without_motion": [
+          9,
+          120
+        ],
+        "independently_succeeded_after_motion": [
+          16,
+          120
+        ],
+        "independently_succeeded_on_witnessed": [
+          16,
+          18
+        ],
+        "supported_and_witnessed": [
+          8,
+          18
+        ],
+        "supported_screened": [
+          8,
+          70
+        ],
+        "attempted_grasp": [
+          16,
+          16
+        ],
+        "grasp_coverage": [
+          16,
+          120
+        ],
+        "retention": [
+          15,
+          16
+        ],
+        "release_after_placement_grasp": [
+          9,
+          9
+        ],
+        "recovery": [
+          0,
+          0
+        ],
+        "replans": [
+          0,
+          0
+        ],
+        "mean_recovery_attempts": 0,
+        "retry_budget_exhausted": 0,
+        "injected_detection": [
+          0,
+          0
+        ],
+        "invalidations": 11,
+        "unknown_depth_rejections": 15,
+        "invalidated_motion": 0,
+        "contact_events": 0,
+        "safely_stopped": [
+          23,
+          120
+        ],
+        "error_coverage": [
+          112,
+          112
+        ],
+        "failures": {
+          "target_temporarily_lost": 20,
+          "final_goal_unconfirmed": 8,
+          "runtime_false_failure": 17,
+          "ambiguous_target": 15,
+          "unsupported_action": 10,
+          "unknown_depth": 15,
+          "endpoint_or_local_collision": 7,
+          "no_valid_grasp": 8,
+          "incompatible_gripper": 5,
+          "unsupported_geometry": 10,
+          "missing_destination": 5,
+          "invalid_start": 1,
+          "phase9_orchestration_pending": 5,
+          "scene_changed": 3
+        },
+        "by_environment": {
+          "benchmark": [
+            2,
+            30
+          ],
+          "household": [
+            0,
+            30
+          ],
+          "office": [
+            2,
+            30
+          ],
+          "warehouse": [
+            4,
+            30
+          ]
+        },
+        "by_geometry": {
+          "irregular_mesh": [
+            0,
+            10
+          ],
+          "sphere_fit": [
+            0,
+            5
+          ],
+          "thin_cuboid_fit": [
+            0,
+            15
+          ],
+          "upright_cube_fit": [
+            2,
+            30
+          ],
+          "upright_cuboid_fit": [
+            4,
+            15
+          ],
+          "upright_cylinder_fit": [
+            2,
+            45
+          ]
+        },
+        "by_cohort": {
+          "benchmark": [
+            2,
+            30
+          ],
+          "familiar": [
+            4,
+            45
+          ],
+          "held_out": [
+            2,
+            45
+          ]
+        },
+        "distributions": {
+          "sim_s": {
+            "mean": 2.087986111111111,
+            "median": 0.0,
+            "p95": 15.831874999999998
+          },
+          "wall_ms": {
+            "mean": 3142.1383225,
+            "median": 1545.41205,
+            "p95": 12167.910170000001
+          },
+          "placement_error_m": {
+            "mean": 0.13630914209395772,
+            "median": 0.11875652611725943,
+            "p95": 0.31055569056334725
+          },
+          "max_joint_error_rad": {
+            "mean": 0.005076783614799011,
+            "median": 0.0,
+            "p95": 0.021824915762437586
+          },
+          "max_tcp_error_m": {
+            "mean": 0.002291231747961995,
+            "median": 0.0,
+            "p95": 0.010390668068377263
+          },
+          "protected_displacement_m": {
+            "mean": 2.1743588106828632e-07,
+            "median": 2.174358651846467e-07,
+            "p95": 4.3487178417917006e-07
+          }
+        },
+        "stage_ms": {
+          "perception": {
+            "mean": 1742.1236416666666,
+            "median": 860.8376000000001,
+            "p95": 7872.94349
+          },
+          "language": {
+            "mean": 0.00028416666666666667,
+            "median": 0.0003,
+            "p95": 0.0004
+          },
+          "grounding": {
+            "mean": 0.2879930434782609,
+            "median": 0.1302,
+            "p95": 0.21311
+          },
+          "planning": {
+            "mean": 1174.6732254545454,
+            "median": 868.5922,
+            "p95": 2485.6162399999985
+          },
+          "recovery": {
+            "mean": 0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "monitoring": {
+            "mean": 141.06669749999995,
+            "median": 0.0,
+            "p95": 814.1819149999997
+          }
+        }
+      }
+    },
+    "B_classical": {
+      "cases": 120,
+      "funnel": {
+        "instruction_interpretation": {
+          "known_entering": 110,
+          "known_passing": 110,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 10,
+          "not_applicable": 0,
+          "conditional_success": [
+            110,
+            110
+          ],
+          "overall_success_lower_bound": [
+            110,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "supported_task_validation": {
+          "known_entering": 110,
+          "known_passing": 110,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 10,
+          "not_applicable": 0,
+          "conditional_success": [
+            110,
+            110
+          ],
+          "overall_success_lower_bound": [
+            110,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "target_detection": {
+          "known_entering": 55,
+          "known_passing": 55,
+          "known_failing": 0,
+          "not_reached": 10,
+          "unrecorded": 55,
+          "not_applicable": 0,
+          "conditional_success": [
+            55,
+            55
+          ],
+          "overall_success_lower_bound": [
+            55,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "reference_detection": {
+          "known_entering": 20,
+          "known_passing": 20,
+          "known_failing": 0,
+          "not_reached": 5,
+          "unrecorded": 10,
+          "not_applicable": 85,
+          "conditional_success": [
+            20,
+            20
+          ],
+          "overall_success_lower_bound": [
+            20,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "localization": {
+          "known_entering": 37,
+          "known_passing": 37,
+          "known_failing": 0,
+          "not_reached": 10,
+          "unrecorded": 73,
+          "not_applicable": 0,
+          "conditional_success": [
+            37,
+            37
+          ],
+          "overall_success_lower_bound": [
+            37,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "grounding": {
+          "known_entering": 37,
+          "known_passing": 37,
+          "known_failing": 0,
+          "not_reached": 10,
+          "unrecorded": 73,
+          "not_applicable": 0,
+          "conditional_success": [
+            37,
+            37
+          ],
+          "overall_success_lower_bound": [
+            37,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "spatial_goal_generation": {
+          "known_entering": 37,
+          "known_passing": 37,
+          "known_failing": 0,
+          "not_reached": 83,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            37,
+            37
+          ],
+          "overall_success_lower_bound": [
+            37,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "destination_feasibility": {
+          "known_entering": 17,
+          "known_passing": 17,
+          "known_failing": 0,
+          "not_reached": 23,
+          "unrecorded": 0,
+          "not_applicable": 80,
+          "conditional_success": [
+            17,
+            17
+          ],
+          "overall_success_lower_bound": [
+            17,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "grasp_generation": {
+          "known_entering": 37,
+          "known_passing": 27,
+          "known_failing": 10,
+          "not_reached": 83,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            27,
+            37
+          ],
+          "overall_success_lower_bound": [
+            27,
+            120
+          ],
+          "primary_failure_reasons": {
+            "incompatible_gripper": 10
+          },
+          "secondary_failure_reasons": {
+            "runtime_false_failure": 5
+          },
+          "representative_trials": [
+            "B_classical|office|1260|Grip the yellow object",
+            "B_classical|office|1260|Place the yellow object behind the blue object",
+            "B_classical|office|1261|Grip the yellow object"
+          ]
+        },
+        "grasp_endpoint_validation": {
+          "known_entering": 26,
+          "known_passing": 26,
+          "known_failing": 0,
+          "not_reached": 93,
+          "unrecorded": 1,
+          "not_applicable": 0,
+          "conditional_success": [
+            26,
+            26
+          ],
+          "overall_success_lower_bound": [
+            26,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "motion_planning": {
+          "known_entering": 26,
+          "known_passing": 18,
+          "known_failing": 8,
+          "not_reached": 93,
+          "unrecorded": 1,
+          "not_applicable": 0,
+          "conditional_success": [
+            18,
+            26
+          ],
+          "overall_success_lower_bound": [
+            18,
+            120
+          ],
+          "primary_failure_reasons": {
+            "unknown_depth": 8
+          },
+          "secondary_failure_reasons": {},
+          "representative_trials": [
+            "B_classical|benchmark|1261|Raise the blue cube",
+            "B_classical|benchmark|1262|Raise the blue cube",
+            "B_classical|benchmark|1264|Raise the blue cube"
+          ]
+        },
+        "independent_trajectory_validation": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 120,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "runtime_preflight": {
+          "known_entering": 18,
+          "known_passing": 18,
+          "known_failing": 0,
+          "not_reached": 102,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            18,
+            18
+          ],
+          "overall_success_lower_bound": [
+            18,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "physical_execution": {
+          "known_entering": 120,
+          "known_passing": 18,
+          "known_failing": 102,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            18,
+            120
+          ],
+          "overall_success_lower_bound": [
+            18,
+            120
+          ],
+          "primary_failure_reasons": {
+            "ambiguous_target": 5,
+            "unsupported_action": 5,
+            "unknown_depth": 8,
+            "endpoint_or_local_collision": 1,
+            "unsupported_attribute": 50,
+            "insufficient_geometry": 18,
+            "phase9_orchestration_pending": 5,
+            "incompatible_gripper": 10
+          },
+          "secondary_failure_reasons": {
+            "runtime_false_failure": 10
+          },
+          "representative_trials": [
+            "B_classical|benchmark|1260|Pick up the cube",
+            "B_classical|benchmark|1260|Set the red cube on top of the blue cube",
+            "B_classical|benchmark|1261|Raise the blue cube"
+          ]
+        },
+        "grasp_verification": {
+          "known_entering": 9,
+          "known_passing": 9,
+          "known_failing": 0,
+          "not_reached": 102,
+          "unrecorded": 9,
+          "not_applicable": 0,
+          "conditional_success": [
+            9,
+            9
+          ],
+          "overall_success_lower_bound": [
+            9,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "retention": {
+          "known_entering": 9,
+          "known_passing": 9,
+          "known_failing": 0,
+          "not_reached": 102,
+          "unrecorded": 9,
+          "not_applicable": 0,
+          "conditional_success": [
+            9,
+            9
+          ],
+          "overall_success_lower_bound": [
+            9,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "transport": {
+          "known_entering": 6,
+          "known_passing": 6,
+          "known_failing": 0,
+          "not_reached": 30,
+          "unrecorded": 4,
+          "not_applicable": 80,
+          "conditional_success": [
+            6,
+            6
+          ],
+          "overall_success_lower_bound": [
+            6,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "release": {
+          "known_entering": 7,
+          "known_passing": 7,
+          "known_failing": 0,
+          "not_reached": 30,
+          "unrecorded": 3,
+          "not_applicable": 80,
+          "conditional_success": [
+            7,
+            7
+          ],
+          "overall_success_lower_bound": [
+            7,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "retreat": {
+          "known_entering": 6,
+          "known_passing": 6,
+          "known_failing": 0,
+          "not_reached": 30,
+          "unrecorded": 4,
+          "not_applicable": 80,
+          "conditional_success": [
+            6,
+            6
+          ],
+          "overall_success_lower_bound": [
+            6,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "final_reassociation": {
+          "known_entering": 3,
+          "known_passing": 3,
+          "known_failing": 0,
+          "not_reached": 102,
+          "unrecorded": 15,
+          "not_applicable": 0,
+          "conditional_success": [
+            3,
+            3
+          ],
+          "overall_success_lower_bound": [
+            3,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "final_semantics": {
+          "known_entering": 3,
+          "known_passing": 3,
+          "known_failing": 0,
+          "not_reached": 102,
+          "unrecorded": 15,
+          "not_applicable": 0,
+          "conditional_success": [
+            3,
+            3
+          ],
+          "overall_success_lower_bound": [
+            3,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "independent_task_success": {
+          "known_entering": 120,
+          "known_passing": 19,
+          "known_failing": 101,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            19,
+            120
+          ],
+          "overall_success_lower_bound": [
+            19,
+            120
+          ],
+          "primary_failure_reasons": {
+            "target_temporarily_lost": 9,
+            "ambiguous_target": 5,
+            "unsupported_action": 5,
+            "unknown_depth": 8,
+            "endpoint_or_local_collision": 1,
+            "unsupported_attribute": 45,
+            "insufficient_geometry": 18,
+            "phase9_orchestration_pending": 5,
+            "incompatible_gripper": 5
+          },
+          "secondary_failure_reasons": {},
+          "representative_trials": [
+            "B_classical|benchmark|1260|Take the green cube",
+            "B_classical|benchmark|1260|Move the red cube in front of the blue cube without disturbing the yellow cube",
+            "B_classical|benchmark|1260|Pick up the cube"
+          ]
+        },
+        "joint_completion": {
+          "known_entering": 120,
+          "known_passing": 3,
+          "known_failing": 117,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            3,
+            120
+          ],
+          "overall_success_lower_bound": [
+            3,
+            120
+          ],
+          "primary_failure_reasons": {
+            "target_temporarily_lost": 9,
+            "final_goal_unconfirmed": 6,
+            "ambiguous_target": 5,
+            "unsupported_action": 5,
+            "unknown_depth": 8,
+            "endpoint_or_local_collision": 1,
+            "unsupported_attribute": 50,
+            "insufficient_geometry": 18,
+            "phase9_orchestration_pending": 5,
+            "incompatible_gripper": 10
+          },
+          "secondary_failure_reasons": {
+            "runtime_false_failure": 16
+          },
+          "representative_trials": [
+            "B_classical|benchmark|1260|Take the green cube",
+            "B_classical|benchmark|1260|Position the yellow block between the red and green blocks",
+            "B_classical|benchmark|1260|Move the red cube in front of the blue cube without disturbing the yellow cube"
+          ]
+        }
+      },
+      "terminal_reasons": {
+        "target_temporarily_lost": {
+          "count": 9,
+          "examples": [
+            "B_classical|benchmark|1260|Take the green cube",
+            "B_classical|benchmark|1260|Move the red cube in front of the blue cube without disturbing the yellow cube",
+            "B_classical|benchmark|1261|Take the green cube"
+          ],
+          "secondary": {}
+        },
+        "final_goal_unconfirmed": {
+          "count": 6,
+          "examples": [
+            "B_classical|benchmark|1260|Position the yellow block between the red and green blocks",
+            "B_classical|benchmark|1261|Position the yellow block between the red and green blocks",
+            "B_classical|benchmark|1262|Position the yellow block between the red and green blocks"
+          ],
+          "secondary": {
+            "runtime_false_failure": 6
+          }
+        },
+        "ambiguous_target": {
+          "count": 5,
+          "examples": [
+            "B_classical|benchmark|1260|Pick up the cube",
+            "B_classical|benchmark|1261|Pick up the cube",
+            "B_classical|benchmark|1262|Pick up the cube"
+          ],
+          "secondary": {}
+        },
+        "unsupported_action": {
+          "count": 5,
+          "examples": [
+            "B_classical|benchmark|1260|Set the red cube on top of the blue cube",
+            "B_classical|benchmark|1261|Set the red cube on top of the blue cube",
+            "B_classical|benchmark|1262|Set the red cube on top of the blue cube"
+          ],
+          "secondary": {}
+        },
+        "unknown_depth": {
+          "count": 8,
+          "examples": [
+            "B_classical|benchmark|1261|Raise the blue cube",
+            "B_classical|benchmark|1262|Raise the blue cube",
+            "B_classical|benchmark|1264|Raise the blue cube"
+          ],
+          "secondary": {}
+        },
+        "endpoint_or_local_collision": {
+          "count": 1,
+          "examples": [
+            "B_classical|benchmark|1264|Position the yellow block between the red and green blocks"
+          ],
+          "secondary": {}
+        },
+        "unsupported_attribute": {
+          "count": 50,
+          "examples": [
+            "B_classical|household|1260|Raise the blue bottle",
+            "B_classical|household|1260|Take the apple",
+            "B_classical|household|1260|Grip the cup"
+          ],
+          "secondary": {
+            "runtime_false_failure": 5
+          }
+        },
+        "insufficient_geometry": {
+          "count": 18,
+          "examples": [
+            "B_classical|household|1260|Pick up the yellow object",
+            "B_classical|household|1261|Pick up the yellow object",
+            "B_classical|household|1262|Pick up the yellow object"
+          ],
+          "secondary": {}
+        },
+        "phase9_orchestration_pending": {
+          "count": 5,
+          "examples": [
+            "B_classical|warehouse|1260|Lift all packages",
+            "B_classical|warehouse|1261|Lift all packages",
+            "B_classical|warehouse|1262|Lift all packages"
+          ],
+          "secondary": {}
+        },
+        "incompatible_gripper": {
+          "count": 10,
+          "examples": [
+            "B_classical|office|1260|Grip the yellow object",
+            "B_classical|office|1260|Place the yellow object behind the blue object",
+            "B_classical|office|1261|Grip the yellow object"
+          ],
+          "secondary": {
+            "runtime_false_failure": 5
+          }
+        }
+      },
+      "household_and_office": {
+        "B_classical|household|1260|Raise the blue bottle": "unsupported_attribute",
+        "B_classical|household|1260|Take the apple": "unsupported_attribute",
+        "B_classical|household|1260|Grip the cup": "unsupported_attribute",
+        "B_classical|household|1260|Move the yellow bottle left of the red mug": "unsupported_attribute",
+        "B_classical|household|1260|Grasp the bottle": "unsupported_attribute",
+        "B_classical|household|1260|Pick up the yellow object": "insufficient_geometry",
+        "B_classical|household|1261|Raise the blue bottle": "unsupported_attribute",
+        "B_classical|household|1261|Take the apple": "unsupported_attribute",
+        "B_classical|household|1261|Grip the cup": "unsupported_attribute",
+        "B_classical|household|1261|Move the yellow bottle left of the red mug": "unsupported_attribute",
+        "B_classical|household|1261|Grasp the bottle": "unsupported_attribute",
+        "B_classical|household|1261|Pick up the yellow object": "insufficient_geometry",
+        "B_classical|household|1262|Raise the blue bottle": "unsupported_attribute",
+        "B_classical|household|1262|Take the apple": "unsupported_attribute",
+        "B_classical|household|1262|Grip the cup": "unsupported_attribute",
+        "B_classical|household|1262|Move the yellow bottle left of the red mug": "unsupported_attribute",
+        "B_classical|household|1262|Grasp the bottle": "unsupported_attribute",
+        "B_classical|household|1262|Pick up the yellow object": "insufficient_geometry",
+        "B_classical|household|1263|Raise the blue bottle": "unsupported_attribute",
+        "B_classical|household|1263|Take the apple": "unsupported_attribute",
+        "B_classical|household|1263|Grip the cup": "unsupported_attribute",
+        "B_classical|household|1263|Move the yellow bottle left of the red mug": "unsupported_attribute",
+        "B_classical|household|1263|Grasp the bottle": "unsupported_attribute",
+        "B_classical|household|1263|Pick up the yellow object": "insufficient_geometry",
+        "B_classical|household|1264|Raise the blue bottle": "unsupported_attribute",
+        "B_classical|household|1264|Take the apple": "unsupported_attribute",
+        "B_classical|household|1264|Grip the cup": "unsupported_attribute",
+        "B_classical|household|1264|Move the yellow bottle left of the red mug": "unsupported_attribute",
+        "B_classical|household|1264|Grasp the bottle": "unsupported_attribute",
+        "B_classical|household|1264|Pick up the yellow object": "insufficient_geometry",
+        "B_classical|office|1260|Raise the green notebook": "unsupported_attribute",
+        "B_classical|office|1260|Take the mug": "unsupported_attribute",
+        "B_classical|office|1260|Grip the yellow object": "incompatible_gripper",
+        "B_classical|office|1260|Place the yellow object behind the blue object": "incompatible_gripper",
+        "B_classical|office|1260|Lift the notebook": "unsupported_attribute",
+        "B_classical|office|1260|Set the blue notebook on top of the green notebook": "unsupported_attribute",
+        "B_classical|office|1261|Raise the green notebook": "unsupported_attribute",
+        "B_classical|office|1261|Take the mug": "unsupported_attribute",
+        "B_classical|office|1261|Grip the yellow object": "incompatible_gripper",
+        "B_classical|office|1261|Place the yellow object behind the blue object": "incompatible_gripper",
+        "B_classical|office|1261|Lift the notebook": "unsupported_attribute",
+        "B_classical|office|1261|Set the blue notebook on top of the green notebook": "unsupported_attribute",
+        "B_classical|office|1262|Raise the green notebook": "unsupported_attribute",
+        "B_classical|office|1262|Take the mug": "unsupported_attribute",
+        "B_classical|office|1262|Grip the yellow object": "incompatible_gripper",
+        "B_classical|office|1262|Place the yellow object behind the blue object": "incompatible_gripper",
+        "B_classical|office|1262|Lift the notebook": "unsupported_attribute",
+        "B_classical|office|1262|Set the blue notebook on top of the green notebook": "unsupported_attribute",
+        "B_classical|office|1263|Raise the green notebook": "unsupported_attribute",
+        "B_classical|office|1263|Take the mug": "unsupported_attribute",
+        "B_classical|office|1263|Grip the yellow object": "incompatible_gripper",
+        "B_classical|office|1263|Place the yellow object behind the blue object": "incompatible_gripper",
+        "B_classical|office|1263|Lift the notebook": "unsupported_attribute",
+        "B_classical|office|1263|Set the blue notebook on top of the green notebook": "unsupported_attribute",
+        "B_classical|office|1264|Raise the green notebook": "unsupported_attribute",
+        "B_classical|office|1264|Take the mug": "unsupported_attribute",
+        "B_classical|office|1264|Grip the yellow object": "incompatible_gripper",
+        "B_classical|office|1264|Place the yellow object behind the blue object": "incompatible_gripper",
+        "B_classical|office|1264|Lift the notebook": "unsupported_attribute",
+        "B_classical|office|1264|Set the blue notebook on top of the green notebook": "unsupported_attribute"
+      },
+      "independent_after_motion_verifier_misses": [
+        "B_classical|benchmark|1260|Position the yellow block between the red and green blocks",
+        "B_classical|benchmark|1261|Position the yellow block between the red and green blocks",
+        "B_classical|benchmark|1262|Position the yellow block between the red and green blocks",
+        "B_classical|benchmark|1263|Position the yellow block between the red and green blocks",
+        "B_classical|benchmark|1263|Move the red cube in front of the blue cube without disturbing the yellow cube",
+        "B_classical|benchmark|1264|Move the red cube in front of the blue cube without disturbing the yellow cube"
+      ],
+      "baseline_metrics": {
+        "first_attempt": [
+          3,
+          120
+        ],
+        "runtime": [
+          3,
+          120
+        ],
+        "independent": [
+          19,
+          120
+        ],
+        "completion": [
+          3,
+          120
+        ],
+        "false_success": [
+          0,
+          120
+        ],
+        "false_failure": [
+          16,
+          120
+        ],
+        "independently_satisfied_without_motion": [
+          10,
+          120
+        ],
+        "independently_succeeded_after_motion": [
+          9,
+          120
+        ],
+        "independently_succeeded_on_witnessed": [
+          10,
+          18
+        ],
+        "supported_and_witnessed": [
+          3,
+          18
+        ],
+        "supported_screened": [
+          3,
+          70
+        ],
+        "attempted_grasp": [
+          9,
+          9
+        ],
+        "grasp_coverage": [
+          9,
+          120
+        ],
+        "retention": [
+          9,
+          9
+        ],
+        "release_after_placement_grasp": [
+          7,
+          7
+        ],
+        "recovery": [
+          0,
+          0
+        ],
+        "replans": [
+          0,
+          0
+        ],
+        "mean_recovery_attempts": 0,
+        "retry_budget_exhausted": 0,
+        "injected_detection": [
+          0,
+          0
+        ],
+        "invalidations": 0,
+        "unknown_depth_rejections": 8,
+        "invalidated_motion": 0,
+        "contact_events": 0,
+        "safely_stopped": [
+          9,
+          120
+        ],
+        "error_coverage": [
+          117,
+          117
+        ],
+        "failures": {
+          "target_temporarily_lost": 9,
+          "final_goal_unconfirmed": 6,
+          "runtime_false_failure": 16,
+          "ambiguous_target": 5,
+          "unsupported_action": 5,
+          "unknown_depth": 8,
+          "endpoint_or_local_collision": 1,
+          "unsupported_attribute": 50,
+          "insufficient_geometry": 18,
+          "phase9_orchestration_pending": 5,
+          "incompatible_gripper": 10
+        },
+        "by_environment": {
+          "benchmark": [
+            2,
+            30
+          ],
+          "household": [
+            0,
+            30
+          ],
+          "office": [
+            0,
+            30
+          ],
+          "warehouse": [
+            1,
+            30
+          ]
+        },
+        "by_geometry": {
+          "irregular_mesh": [
+            0,
+            10
+          ],
+          "sphere_fit": [
+            0,
+            5
+          ],
+          "thin_cuboid_fit": [
+            0,
+            15
+          ],
+          "upright_cube_fit": [
+            2,
+            30
+          ],
+          "upright_cuboid_fit": [
+            0,
+            15
+          ],
+          "upright_cylinder_fit": [
+            1,
+            45
+          ]
+        },
+        "by_cohort": {
+          "benchmark": [
+            2,
+            30
+          ],
+          "familiar": [
+            1,
+            45
+          ],
+          "held_out": [
+            0,
+            45
+          ]
+        },
+        "distributions": {
+          "sim_s": {
+            "mean": 1.5061111111111112,
+            "median": 0.0,
+            "p95": 15.637916666666666
+          },
+          "wall_ms": {
+            "mean": 1907.8014866666667,
+            "median": 898.75435,
+            "p95": 10519.509305
+          },
+          "placement_error_m": {
+            "mean": 0.12471412800312692,
+            "median": 0.00041219052180938915,
+            "p95": 0.39161997482350447
+          },
+          "max_joint_error_rad": {
+            "mean": 0.003270980394448401,
+            "median": 0.0,
+            "p95": 0.021841331166837574
+          },
+          "max_tcp_error_m": {
+            "mean": 0.0013033174468865974,
+            "median": 0.0,
+            "p95": 0.009593836868502044
+          },
+          "protected_displacement_m": {
+            "mean": 2.174355203334498e-07,
+            "median": 2.1743528187220097e-07,
+            "p95": 4.348717502760741e-07
+          }
+        },
+        "stage_ms": {
+          "perception": {
+            "mean": 1354.3136083333334,
+            "median": 829.2950000000001,
+            "p95": 7076.079579999999
+          },
+          "language": {
+            "mean": 0.00028083333333333335,
+            "median": 0.0003,
+            "p95": 0.0004
+          },
+          "grounding": {
+            "mean": 0.1928713043478261,
+            "median": 0.1175,
+            "p95": 0.2566699999999998
+          },
+          "planning": {
+            "mean": 1003.082523076923,
+            "median": 845.89995,
+            "p95": 2156.420625
+          },
+          "recovery": {
+            "mean": 0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "monitoring": {
+            "mean": 75.75154083333331,
+            "median": 0.0,
+            "p95": 654.4519099999992
+          }
+        }
+      }
+    },
+    "C_classical": {
+      "cases": 120,
+      "funnel": {
+        "instruction_interpretation": {
+          "known_entering": 110,
+          "known_passing": 110,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 10,
+          "not_applicable": 0,
+          "conditional_success": [
+            110,
+            110
+          ],
+          "overall_success_lower_bound": [
+            110,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "supported_task_validation": {
+          "known_entering": 110,
+          "known_passing": 110,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 10,
+          "not_applicable": 0,
+          "conditional_success": [
+            110,
+            110
+          ],
+          "overall_success_lower_bound": [
+            110,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "target_detection": {
+          "known_entering": 55,
+          "known_passing": 55,
+          "known_failing": 0,
+          "not_reached": 10,
+          "unrecorded": 55,
+          "not_applicable": 0,
+          "conditional_success": [
+            55,
+            55
+          ],
+          "overall_success_lower_bound": [
+            55,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "reference_detection": {
+          "known_entering": 20,
+          "known_passing": 20,
+          "known_failing": 0,
+          "not_reached": 5,
+          "unrecorded": 10,
+          "not_applicable": 85,
+          "conditional_success": [
+            20,
+            20
+          ],
+          "overall_success_lower_bound": [
+            20,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "localization": {
+          "known_entering": 37,
+          "known_passing": 37,
+          "known_failing": 0,
+          "not_reached": 10,
+          "unrecorded": 73,
+          "not_applicable": 0,
+          "conditional_success": [
+            37,
+            37
+          ],
+          "overall_success_lower_bound": [
+            37,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "grounding": {
+          "known_entering": 37,
+          "known_passing": 37,
+          "known_failing": 0,
+          "not_reached": 10,
+          "unrecorded": 73,
+          "not_applicable": 0,
+          "conditional_success": [
+            37,
+            37
+          ],
+          "overall_success_lower_bound": [
+            37,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "spatial_goal_generation": {
+          "known_entering": 37,
+          "known_passing": 37,
+          "known_failing": 0,
+          "not_reached": 83,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            37,
+            37
+          ],
+          "overall_success_lower_bound": [
+            37,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "destination_feasibility": {
+          "known_entering": 17,
+          "known_passing": 17,
+          "known_failing": 0,
+          "not_reached": 23,
+          "unrecorded": 0,
+          "not_applicable": 80,
+          "conditional_success": [
+            17,
+            17
+          ],
+          "overall_success_lower_bound": [
+            17,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "grasp_generation": {
+          "known_entering": 37,
+          "known_passing": 27,
+          "known_failing": 10,
+          "not_reached": 83,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            27,
+            37
+          ],
+          "overall_success_lower_bound": [
+            27,
+            120
+          ],
+          "primary_failure_reasons": {
+            "incompatible_gripper": 10
+          },
+          "secondary_failure_reasons": {
+            "runtime_false_failure": 5
+          },
+          "representative_trials": [
+            "C_classical|office|1260|Grip the yellow object",
+            "C_classical|office|1260|Place the yellow object behind the blue object",
+            "C_classical|office|1261|Grip the yellow object"
+          ]
+        },
+        "grasp_endpoint_validation": {
+          "known_entering": 26,
+          "known_passing": 26,
+          "known_failing": 0,
+          "not_reached": 93,
+          "unrecorded": 1,
+          "not_applicable": 0,
+          "conditional_success": [
+            26,
+            26
+          ],
+          "overall_success_lower_bound": [
+            26,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "motion_planning": {
+          "known_entering": 26,
+          "known_passing": 18,
+          "known_failing": 8,
+          "not_reached": 93,
+          "unrecorded": 1,
+          "not_applicable": 0,
+          "conditional_success": [
+            18,
+            26
+          ],
+          "overall_success_lower_bound": [
+            18,
+            120
+          ],
+          "primary_failure_reasons": {
+            "unknown_depth": 8
+          },
+          "secondary_failure_reasons": {},
+          "representative_trials": [
+            "C_classical|benchmark|1261|Raise the blue cube",
+            "C_classical|benchmark|1262|Raise the blue cube",
+            "C_classical|benchmark|1264|Raise the blue cube"
+          ]
+        },
+        "independent_trajectory_validation": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 120,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "runtime_preflight": {
+          "known_entering": 18,
+          "known_passing": 18,
+          "known_failing": 0,
+          "not_reached": 102,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            18,
+            18
+          ],
+          "overall_success_lower_bound": [
+            18,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "physical_execution": {
+          "known_entering": 120,
+          "known_passing": 18,
+          "known_failing": 102,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            18,
+            120
+          ],
+          "overall_success_lower_bound": [
+            18,
+            120
+          ],
+          "primary_failure_reasons": {
+            "ambiguous_target": 5,
+            "unsupported_action": 5,
+            "unknown_depth": 8,
+            "endpoint_or_local_collision": 1,
+            "unsupported_attribute": 50,
+            "insufficient_geometry": 18,
+            "phase9_orchestration_pending": 5,
+            "incompatible_gripper": 10
+          },
+          "secondary_failure_reasons": {
+            "runtime_false_failure": 10
+          },
+          "representative_trials": [
+            "C_classical|benchmark|1260|Pick up the cube",
+            "C_classical|benchmark|1260|Set the red cube on top of the blue cube",
+            "C_classical|benchmark|1261|Raise the blue cube"
+          ]
+        },
+        "grasp_verification": {
+          "known_entering": 9,
+          "known_passing": 9,
+          "known_failing": 0,
+          "not_reached": 102,
+          "unrecorded": 9,
+          "not_applicable": 0,
+          "conditional_success": [
+            9,
+            9
+          ],
+          "overall_success_lower_bound": [
+            9,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "retention": {
+          "known_entering": 9,
+          "known_passing": 9,
+          "known_failing": 0,
+          "not_reached": 102,
+          "unrecorded": 9,
+          "not_applicable": 0,
+          "conditional_success": [
+            9,
+            9
+          ],
+          "overall_success_lower_bound": [
+            9,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "transport": {
+          "known_entering": 6,
+          "known_passing": 6,
+          "known_failing": 0,
+          "not_reached": 30,
+          "unrecorded": 4,
+          "not_applicable": 80,
+          "conditional_success": [
+            6,
+            6
+          ],
+          "overall_success_lower_bound": [
+            6,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "release": {
+          "known_entering": 7,
+          "known_passing": 7,
+          "known_failing": 0,
+          "not_reached": 30,
+          "unrecorded": 3,
+          "not_applicable": 80,
+          "conditional_success": [
+            7,
+            7
+          ],
+          "overall_success_lower_bound": [
+            7,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "retreat": {
+          "known_entering": 6,
+          "known_passing": 6,
+          "known_failing": 0,
+          "not_reached": 30,
+          "unrecorded": 4,
+          "not_applicable": 80,
+          "conditional_success": [
+            6,
+            6
+          ],
+          "overall_success_lower_bound": [
+            6,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "final_reassociation": {
+          "known_entering": 3,
+          "known_passing": 3,
+          "known_failing": 0,
+          "not_reached": 102,
+          "unrecorded": 15,
+          "not_applicable": 0,
+          "conditional_success": [
+            3,
+            3
+          ],
+          "overall_success_lower_bound": [
+            3,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "final_semantics": {
+          "known_entering": 3,
+          "known_passing": 3,
+          "known_failing": 0,
+          "not_reached": 102,
+          "unrecorded": 15,
+          "not_applicable": 0,
+          "conditional_success": [
+            3,
+            3
+          ],
+          "overall_success_lower_bound": [
+            3,
+            120
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "independent_task_success": {
+          "known_entering": 120,
+          "known_passing": 19,
+          "known_failing": 101,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            19,
+            120
+          ],
+          "overall_success_lower_bound": [
+            19,
+            120
+          ],
+          "primary_failure_reasons": {
+            "target_temporarily_lost": 9,
+            "ambiguous_target": 5,
+            "unsupported_action": 5,
+            "unknown_depth": 8,
+            "endpoint_or_local_collision": 1,
+            "unsupported_attribute": 45,
+            "insufficient_geometry": 18,
+            "phase9_orchestration_pending": 5,
+            "incompatible_gripper": 5
+          },
+          "secondary_failure_reasons": {},
+          "representative_trials": [
+            "C_classical|benchmark|1260|Take the green cube",
+            "C_classical|benchmark|1260|Move the red cube in front of the blue cube without disturbing the yellow cube",
+            "C_classical|benchmark|1260|Pick up the cube"
+          ]
+        },
+        "joint_completion": {
+          "known_entering": 120,
+          "known_passing": 3,
+          "known_failing": 117,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            3,
+            120
+          ],
+          "overall_success_lower_bound": [
+            3,
+            120
+          ],
+          "primary_failure_reasons": {
+            "target_temporarily_lost": 9,
+            "final_goal_unconfirmed": 6,
+            "ambiguous_target": 5,
+            "unsupported_action": 5,
+            "unknown_depth": 8,
+            "endpoint_or_local_collision": 1,
+            "unsupported_attribute": 50,
+            "insufficient_geometry": 18,
+            "phase9_orchestration_pending": 5,
+            "incompatible_gripper": 10
+          },
+          "secondary_failure_reasons": {
+            "runtime_false_failure": 16
+          },
+          "representative_trials": [
+            "C_classical|benchmark|1260|Take the green cube",
+            "C_classical|benchmark|1260|Position the yellow block between the red and green blocks",
+            "C_classical|benchmark|1260|Move the red cube in front of the blue cube without disturbing the yellow cube"
+          ]
+        }
+      },
+      "terminal_reasons": {
+        "target_temporarily_lost": {
+          "count": 9,
+          "examples": [
+            "C_classical|benchmark|1260|Take the green cube",
+            "C_classical|benchmark|1260|Move the red cube in front of the blue cube without disturbing the yellow cube",
+            "C_classical|benchmark|1261|Take the green cube"
+          ],
+          "secondary": {}
+        },
+        "final_goal_unconfirmed": {
+          "count": 6,
+          "examples": [
+            "C_classical|benchmark|1260|Position the yellow block between the red and green blocks",
+            "C_classical|benchmark|1261|Position the yellow block between the red and green blocks",
+            "C_classical|benchmark|1262|Position the yellow block between the red and green blocks"
+          ],
+          "secondary": {
+            "runtime_false_failure": 6
+          }
+        },
+        "ambiguous_target": {
+          "count": 5,
+          "examples": [
+            "C_classical|benchmark|1260|Pick up the cube",
+            "C_classical|benchmark|1261|Pick up the cube",
+            "C_classical|benchmark|1262|Pick up the cube"
+          ],
+          "secondary": {}
+        },
+        "unsupported_action": {
+          "count": 5,
+          "examples": [
+            "C_classical|benchmark|1260|Set the red cube on top of the blue cube",
+            "C_classical|benchmark|1261|Set the red cube on top of the blue cube",
+            "C_classical|benchmark|1262|Set the red cube on top of the blue cube"
+          ],
+          "secondary": {}
+        },
+        "unknown_depth": {
+          "count": 8,
+          "examples": [
+            "C_classical|benchmark|1261|Raise the blue cube",
+            "C_classical|benchmark|1262|Raise the blue cube",
+            "C_classical|benchmark|1264|Raise the blue cube"
+          ],
+          "secondary": {}
+        },
+        "endpoint_or_local_collision": {
+          "count": 1,
+          "examples": [
+            "C_classical|benchmark|1264|Position the yellow block between the red and green blocks"
+          ],
+          "secondary": {}
+        },
+        "unsupported_attribute": {
+          "count": 50,
+          "examples": [
+            "C_classical|household|1260|Raise the blue bottle",
+            "C_classical|household|1260|Take the apple",
+            "C_classical|household|1260|Grip the cup"
+          ],
+          "secondary": {
+            "runtime_false_failure": 5
+          }
+        },
+        "insufficient_geometry": {
+          "count": 18,
+          "examples": [
+            "C_classical|household|1260|Pick up the yellow object",
+            "C_classical|household|1261|Pick up the yellow object",
+            "C_classical|household|1262|Pick up the yellow object"
+          ],
+          "secondary": {}
+        },
+        "phase9_orchestration_pending": {
+          "count": 5,
+          "examples": [
+            "C_classical|warehouse|1260|Lift all packages",
+            "C_classical|warehouse|1261|Lift all packages",
+            "C_classical|warehouse|1262|Lift all packages"
+          ],
+          "secondary": {}
+        },
+        "incompatible_gripper": {
+          "count": 10,
+          "examples": [
+            "C_classical|office|1260|Grip the yellow object",
+            "C_classical|office|1260|Place the yellow object behind the blue object",
+            "C_classical|office|1261|Grip the yellow object"
+          ],
+          "secondary": {
+            "runtime_false_failure": 5
+          }
+        }
+      },
+      "household_and_office": {
+        "C_classical|household|1260|Raise the blue bottle": "unsupported_attribute",
+        "C_classical|household|1260|Take the apple": "unsupported_attribute",
+        "C_classical|household|1260|Grip the cup": "unsupported_attribute",
+        "C_classical|household|1260|Move the yellow bottle left of the red mug": "unsupported_attribute",
+        "C_classical|household|1260|Grasp the bottle": "unsupported_attribute",
+        "C_classical|household|1260|Pick up the yellow object": "insufficient_geometry",
+        "C_classical|household|1261|Raise the blue bottle": "unsupported_attribute",
+        "C_classical|household|1261|Take the apple": "unsupported_attribute",
+        "C_classical|household|1261|Grip the cup": "unsupported_attribute",
+        "C_classical|household|1261|Move the yellow bottle left of the red mug": "unsupported_attribute",
+        "C_classical|household|1261|Grasp the bottle": "unsupported_attribute",
+        "C_classical|household|1261|Pick up the yellow object": "insufficient_geometry",
+        "C_classical|household|1262|Raise the blue bottle": "unsupported_attribute",
+        "C_classical|household|1262|Take the apple": "unsupported_attribute",
+        "C_classical|household|1262|Grip the cup": "unsupported_attribute",
+        "C_classical|household|1262|Move the yellow bottle left of the red mug": "unsupported_attribute",
+        "C_classical|household|1262|Grasp the bottle": "unsupported_attribute",
+        "C_classical|household|1262|Pick up the yellow object": "insufficient_geometry",
+        "C_classical|household|1263|Raise the blue bottle": "unsupported_attribute",
+        "C_classical|household|1263|Take the apple": "unsupported_attribute",
+        "C_classical|household|1263|Grip the cup": "unsupported_attribute",
+        "C_classical|household|1263|Move the yellow bottle left of the red mug": "unsupported_attribute",
+        "C_classical|household|1263|Grasp the bottle": "unsupported_attribute",
+        "C_classical|household|1263|Pick up the yellow object": "insufficient_geometry",
+        "C_classical|household|1264|Raise the blue bottle": "unsupported_attribute",
+        "C_classical|household|1264|Take the apple": "unsupported_attribute",
+        "C_classical|household|1264|Grip the cup": "unsupported_attribute",
+        "C_classical|household|1264|Move the yellow bottle left of the red mug": "unsupported_attribute",
+        "C_classical|household|1264|Grasp the bottle": "unsupported_attribute",
+        "C_classical|household|1264|Pick up the yellow object": "insufficient_geometry",
+        "C_classical|office|1260|Raise the green notebook": "unsupported_attribute",
+        "C_classical|office|1260|Take the mug": "unsupported_attribute",
+        "C_classical|office|1260|Grip the yellow object": "incompatible_gripper",
+        "C_classical|office|1260|Place the yellow object behind the blue object": "incompatible_gripper",
+        "C_classical|office|1260|Lift the notebook": "unsupported_attribute",
+        "C_classical|office|1260|Set the blue notebook on top of the green notebook": "unsupported_attribute",
+        "C_classical|office|1261|Raise the green notebook": "unsupported_attribute",
+        "C_classical|office|1261|Take the mug": "unsupported_attribute",
+        "C_classical|office|1261|Grip the yellow object": "incompatible_gripper",
+        "C_classical|office|1261|Place the yellow object behind the blue object": "incompatible_gripper",
+        "C_classical|office|1261|Lift the notebook": "unsupported_attribute",
+        "C_classical|office|1261|Set the blue notebook on top of the green notebook": "unsupported_attribute",
+        "C_classical|office|1262|Raise the green notebook": "unsupported_attribute",
+        "C_classical|office|1262|Take the mug": "unsupported_attribute",
+        "C_classical|office|1262|Grip the yellow object": "incompatible_gripper",
+        "C_classical|office|1262|Place the yellow object behind the blue object": "incompatible_gripper",
+        "C_classical|office|1262|Lift the notebook": "unsupported_attribute",
+        "C_classical|office|1262|Set the blue notebook on top of the green notebook": "unsupported_attribute",
+        "C_classical|office|1263|Raise the green notebook": "unsupported_attribute",
+        "C_classical|office|1263|Take the mug": "unsupported_attribute",
+        "C_classical|office|1263|Grip the yellow object": "incompatible_gripper",
+        "C_classical|office|1263|Place the yellow object behind the blue object": "incompatible_gripper",
+        "C_classical|office|1263|Lift the notebook": "unsupported_attribute",
+        "C_classical|office|1263|Set the blue notebook on top of the green notebook": "unsupported_attribute",
+        "C_classical|office|1264|Raise the green notebook": "unsupported_attribute",
+        "C_classical|office|1264|Take the mug": "unsupported_attribute",
+        "C_classical|office|1264|Grip the yellow object": "incompatible_gripper",
+        "C_classical|office|1264|Place the yellow object behind the blue object": "incompatible_gripper",
+        "C_classical|office|1264|Lift the notebook": "unsupported_attribute",
+        "C_classical|office|1264|Set the blue notebook on top of the green notebook": "unsupported_attribute"
+      },
+      "independent_after_motion_verifier_misses": [
+        "C_classical|benchmark|1260|Position the yellow block between the red and green blocks",
+        "C_classical|benchmark|1261|Position the yellow block between the red and green blocks",
+        "C_classical|benchmark|1262|Position the yellow block between the red and green blocks",
+        "C_classical|benchmark|1263|Position the yellow block between the red and green blocks",
+        "C_classical|benchmark|1263|Move the red cube in front of the blue cube without disturbing the yellow cube",
+        "C_classical|benchmark|1264|Move the red cube in front of the blue cube without disturbing the yellow cube"
+      ],
+      "baseline_metrics": {
+        "first_attempt": [
+          3,
+          120
+        ],
+        "runtime": [
+          3,
+          120
+        ],
+        "independent": [
+          19,
+          120
+        ],
+        "completion": [
+          3,
+          120
+        ],
+        "false_success": [
+          0,
+          120
+        ],
+        "false_failure": [
+          16,
+          120
+        ],
+        "independently_satisfied_without_motion": [
+          10,
+          120
+        ],
+        "independently_succeeded_after_motion": [
+          9,
+          120
+        ],
+        "independently_succeeded_on_witnessed": [
+          10,
+          18
+        ],
+        "supported_and_witnessed": [
+          3,
+          18
+        ],
+        "supported_screened": [
+          3,
+          70
+        ],
+        "attempted_grasp": [
+          9,
+          9
+        ],
+        "grasp_coverage": [
+          9,
+          120
+        ],
+        "retention": [
+          9,
+          9
+        ],
+        "release_after_placement_grasp": [
+          7,
+          7
+        ],
+        "recovery": [
+          0,
+          0
+        ],
+        "replans": [
+          0,
+          0
+        ],
+        "mean_recovery_attempts": 0,
+        "retry_budget_exhausted": 0,
+        "injected_detection": [
+          0,
+          0
+        ],
+        "invalidations": 0,
+        "unknown_depth_rejections": 8,
+        "invalidated_motion": 0,
+        "contact_events": 0,
+        "safely_stopped": [
+          9,
+          120
+        ],
+        "error_coverage": [
+          117,
+          117
+        ],
+        "failures": {
+          "target_temporarily_lost": 9,
+          "final_goal_unconfirmed": 6,
+          "runtime_false_failure": 16,
+          "ambiguous_target": 5,
+          "unsupported_action": 5,
+          "unknown_depth": 8,
+          "endpoint_or_local_collision": 1,
+          "unsupported_attribute": 50,
+          "insufficient_geometry": 18,
+          "phase9_orchestration_pending": 5,
+          "incompatible_gripper": 10
+        },
+        "by_environment": {
+          "benchmark": [
+            2,
+            30
+          ],
+          "household": [
+            0,
+            30
+          ],
+          "office": [
+            0,
+            30
+          ],
+          "warehouse": [
+            1,
+            30
+          ]
+        },
+        "by_geometry": {
+          "irregular_mesh": [
+            0,
+            10
+          ],
+          "sphere_fit": [
+            0,
+            5
+          ],
+          "thin_cuboid_fit": [
+            0,
+            15
+          ],
+          "upright_cube_fit": [
+            2,
+            30
+          ],
+          "upright_cuboid_fit": [
+            0,
+            15
+          ],
+          "upright_cylinder_fit": [
+            1,
+            45
+          ]
+        },
+        "by_cohort": {
+          "benchmark": [
+            2,
+            30
+          ],
+          "familiar": [
+            1,
+            45
+          ],
+          "held_out": [
+            0,
+            45
+          ]
+        },
+        "distributions": {
+          "sim_s": {
+            "mean": 1.5061111111111112,
+            "median": 0.0,
+            "p95": 15.637916666666666
+          },
+          "wall_ms": {
+            "mean": 1826.6778916666667,
+            "median": 926.2637,
+            "p95": 10924.95545
+          },
+          "placement_error_m": {
+            "mean": 0.12471412800312692,
+            "median": 0.00041219052180938915,
+            "p95": 0.39161997482350447
+          },
+          "max_joint_error_rad": {
+            "mean": 0.003270980394448401,
+            "median": 0.0,
+            "p95": 0.021841331166837574
+          },
+          "max_tcp_error_m": {
+            "mean": 0.0013033174468865974,
+            "median": 0.0,
+            "p95": 0.009593836868502044
+          },
+          "protected_displacement_m": {
+            "mean": 2.174355203334498e-07,
+            "median": 2.1743528187220097e-07,
+            "p95": 4.348717502760741e-07
+          }
+        },
+        "stage_ms": {
+          "perception": {
+            "mean": 1345.6262983333334,
+            "median": 824.4867999999999,
+            "p95": 7022.555824999999
+          },
+          "language": {
+            "mean": 0.5738858333333333,
+            "median": 0.38639999999999997,
+            "p95": 2.314885
+          },
+          "grounding": {
+            "mean": 0.15571826086956522,
+            "median": 0.1175,
+            "p95": 0.21592
+          },
+          "planning": {
+            "mean": 860.5442038461539,
+            "median": 818.5083,
+            "p95": 1778.037
+          },
+          "recovery": {
+            "mean": 0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "monitoring": {
+            "mean": 64.59590083333333,
+            "median": 0.0,
+            "p95": 579.4374649999995
+          }
+        }
+      }
+    },
+    "C_depth_clip": {
+      "cases": 48,
+      "funnel": {
+        "instruction_interpretation": {
+          "known_entering": 42,
+          "known_passing": 42,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 6,
+          "not_applicable": 0,
+          "conditional_success": [
+            42,
+            42
+          ],
+          "overall_success_lower_bound": [
+            42,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "supported_task_validation": {
+          "known_entering": 42,
+          "known_passing": 42,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 6,
+          "not_applicable": 0,
+          "conditional_success": [
+            42,
+            42
+          ],
+          "overall_success_lower_bound": [
+            42,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "target_detection": {
+          "known_entering": 30,
+          "known_passing": 28,
+          "known_failing": 2,
+          "not_reached": 6,
+          "unrecorded": 12,
+          "not_applicable": 0,
+          "conditional_success": [
+            28,
+            30
+          ],
+          "overall_success_lower_bound": [
+            28,
+            48
+          ],
+          "primary_failure_reasons": {
+            "object_not_found": 2
+          },
+          "secondary_failure_reasons": {
+            "runtime_false_failure": 2
+          },
+          "representative_trials": [
+            "C_depth_clip|household|1260|Move the yellow bottle left of the red mug",
+            "C_depth_clip|household|1261|Move the yellow bottle left of the red mug"
+          ]
+        },
+        "reference_detection": {
+          "known_entering": 8,
+          "known_passing": 8,
+          "known_failing": 0,
+          "not_reached": 6,
+          "unrecorded": 0,
+          "not_applicable": 34,
+          "conditional_success": [
+            8,
+            8
+          ],
+          "overall_success_lower_bound": [
+            8,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "localization": {
+          "known_entering": 12,
+          "known_passing": 12,
+          "known_failing": 0,
+          "not_reached": 8,
+          "unrecorded": 28,
+          "not_applicable": 0,
+          "conditional_success": [
+            12,
+            12
+          ],
+          "overall_success_lower_bound": [
+            12,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "grounding": {
+          "known_entering": 12,
+          "known_passing": 12,
+          "known_failing": 0,
+          "not_reached": 8,
+          "unrecorded": 28,
+          "not_applicable": 0,
+          "conditional_success": [
+            12,
+            12
+          ],
+          "overall_success_lower_bound": [
+            12,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "spatial_goal_generation": {
+          "known_entering": 12,
+          "known_passing": 12,
+          "known_failing": 0,
+          "not_reached": 36,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            12,
+            12
+          ],
+          "overall_success_lower_bound": [
+            12,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "destination_feasibility": {
+          "known_entering": 4,
+          "known_passing": 4,
+          "known_failing": 0,
+          "not_reached": 12,
+          "unrecorded": 0,
+          "not_applicable": 32,
+          "conditional_success": [
+            4,
+            4
+          ],
+          "overall_success_lower_bound": [
+            4,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "grasp_generation": {
+          "known_entering": 11,
+          "known_passing": 10,
+          "known_failing": 1,
+          "not_reached": 36,
+          "unrecorded": 1,
+          "not_applicable": 0,
+          "conditional_success": [
+            10,
+            11
+          ],
+          "overall_success_lower_bound": [
+            10,
+            48
+          ],
+          "primary_failure_reasons": {
+            "incompatible_gripper": 1
+          },
+          "secondary_failure_reasons": {},
+          "representative_trials": [
+            "C_depth_clip|office|1260|Raise the green notebook"
+          ]
+        },
+        "grasp_endpoint_validation": {
+          "known_entering": 10,
+          "known_passing": 10,
+          "known_failing": 0,
+          "not_reached": 37,
+          "unrecorded": 1,
+          "not_applicable": 0,
+          "conditional_success": [
+            10,
+            10
+          ],
+          "overall_success_lower_bound": [
+            10,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "motion_planning": {
+          "known_entering": 10,
+          "known_passing": 2,
+          "known_failing": 8,
+          "not_reached": 38,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            2,
+            10
+          ],
+          "overall_success_lower_bound": [
+            2,
+            48
+          ],
+          "primary_failure_reasons": {
+            "invalid_start": 6,
+            "unknown_depth": 2
+          },
+          "secondary_failure_reasons": {},
+          "representative_trials": [
+            "C_depth_clip|benchmark|1260|Raise the blue cube",
+            "C_depth_clip|benchmark|1260|Take the green cube",
+            "C_depth_clip|benchmark|1260|Position the yellow block between the red and green blocks"
+          ]
+        },
+        "independent_trajectory_validation": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 48,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "runtime_preflight": {
+          "known_entering": 2,
+          "known_passing": 2,
+          "known_failing": 0,
+          "not_reached": 46,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            2,
+            2
+          ],
+          "overall_success_lower_bound": [
+            2,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "physical_execution": {
+          "known_entering": 48,
+          "known_passing": 2,
+          "known_failing": 46,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            2,
+            48
+          ],
+          "overall_success_lower_bound": [
+            2,
+            48
+          ],
+          "primary_failure_reasons": {
+            "invalid_start": 6,
+            "ambiguous_target": 12,
+            "unsupported_action": 4,
+            "insufficient_geometry": 14,
+            "object_not_found": 2,
+            "unknown_depth": 2,
+            "insufficient_localization": 2,
+            "phase9_orchestration_pending": 2,
+            "incompatible_gripper": 1,
+            "no_valid_grasp": 1
+          },
+          "secondary_failure_reasons": {
+            "runtime_false_failure": 4
+          },
+          "representative_trials": [
+            "C_depth_clip|benchmark|1260|Raise the blue cube",
+            "C_depth_clip|benchmark|1260|Take the green cube",
+            "C_depth_clip|benchmark|1260|Position the yellow block between the red and green blocks"
+          ]
+        },
+        "grasp_verification": {
+          "known_entering": 1,
+          "known_passing": 1,
+          "known_failing": 0,
+          "not_reached": 46,
+          "unrecorded": 1,
+          "not_applicable": 0,
+          "conditional_success": [
+            1,
+            1
+          ],
+          "overall_success_lower_bound": [
+            1,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "retention": {
+          "known_entering": 1,
+          "known_passing": 1,
+          "known_failing": 0,
+          "not_reached": 46,
+          "unrecorded": 1,
+          "not_applicable": 0,
+          "conditional_success": [
+            1,
+            1
+          ],
+          "overall_success_lower_bound": [
+            1,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "transport": {
+          "known_entering": 1,
+          "known_passing": 1,
+          "known_failing": 0,
+          "not_reached": 14,
+          "unrecorded": 1,
+          "not_applicable": 32,
+          "conditional_success": [
+            1,
+            1
+          ],
+          "overall_success_lower_bound": [
+            1,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "release": {
+          "known_entering": 1,
+          "known_passing": 1,
+          "known_failing": 0,
+          "not_reached": 14,
+          "unrecorded": 1,
+          "not_applicable": 32,
+          "conditional_success": [
+            1,
+            1
+          ],
+          "overall_success_lower_bound": [
+            1,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "retreat": {
+          "known_entering": 1,
+          "known_passing": 1,
+          "known_failing": 0,
+          "not_reached": 14,
+          "unrecorded": 1,
+          "not_applicable": 32,
+          "conditional_success": [
+            1,
+            1
+          ],
+          "overall_success_lower_bound": [
+            1,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "final_reassociation": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 46,
+          "unrecorded": 2,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "final_semantics": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 46,
+          "unrecorded": 2,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "independent_task_success": {
+          "known_entering": 48,
+          "known_passing": 5,
+          "known_failing": 43,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            5,
+            48
+          ],
+          "overall_success_lower_bound": [
+            5,
+            48
+          ],
+          "primary_failure_reasons": {
+            "invalid_start": 6,
+            "target_temporarily_lost": 1,
+            "ambiguous_target": 12,
+            "unsupported_action": 4,
+            "insufficient_geometry": 12,
+            "unknown_depth": 2,
+            "insufficient_localization": 2,
+            "phase9_orchestration_pending": 2,
+            "incompatible_gripper": 1,
+            "no_valid_grasp": 1
+          },
+          "secondary_failure_reasons": {},
+          "representative_trials": [
+            "C_depth_clip|benchmark|1260|Raise the blue cube",
+            "C_depth_clip|benchmark|1260|Take the green cube",
+            "C_depth_clip|benchmark|1260|Position the yellow block between the red and green blocks"
+          ]
+        },
+        "joint_completion": {
+          "known_entering": 48,
+          "known_passing": 0,
+          "known_failing": 48,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            48
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {
+            "invalid_start": 6,
+            "target_temporarily_lost": 1,
+            "ambiguous_target": 12,
+            "unsupported_action": 4,
+            "final_goal_unconfirmed": 1,
+            "insufficient_geometry": 14,
+            "object_not_found": 2,
+            "unknown_depth": 2,
+            "insufficient_localization": 2,
+            "phase9_orchestration_pending": 2,
+            "incompatible_gripper": 1,
+            "no_valid_grasp": 1
+          },
+          "secondary_failure_reasons": {
+            "runtime_false_failure": 5
+          },
+          "representative_trials": [
+            "C_depth_clip|benchmark|1260|Raise the blue cube",
+            "C_depth_clip|benchmark|1260|Take the green cube",
+            "C_depth_clip|benchmark|1260|Position the yellow block between the red and green blocks"
+          ]
+        }
+      },
+      "terminal_reasons": {
+        "invalid_start": {
+          "count": 6,
+          "examples": [
+            "C_depth_clip|benchmark|1260|Raise the blue cube",
+            "C_depth_clip|benchmark|1260|Take the green cube",
+            "C_depth_clip|benchmark|1260|Position the yellow block between the red and green blocks"
+          ],
+          "secondary": {}
+        },
+        "target_temporarily_lost": {
+          "count": 1,
+          "examples": [
+            "C_depth_clip|benchmark|1260|Move the red cube in front of the blue cube without disturbing the yellow cube"
+          ],
+          "secondary": {}
+        },
+        "ambiguous_target": {
+          "count": 12,
+          "examples": [
+            "C_depth_clip|benchmark|1260|Pick up the cube",
+            "C_depth_clip|benchmark|1261|Pick up the cube",
+            "C_depth_clip|household|1260|Take the apple"
+          ],
+          "secondary": {}
+        },
+        "unsupported_action": {
+          "count": 4,
+          "examples": [
+            "C_depth_clip|benchmark|1260|Set the red cube on top of the blue cube",
+            "C_depth_clip|benchmark|1261|Set the red cube on top of the blue cube",
+            "C_depth_clip|office|1260|Set the blue notebook on top of the green notebook"
+          ],
+          "secondary": {}
+        },
+        "final_goal_unconfirmed": {
+          "count": 1,
+          "examples": [
+            "C_depth_clip|benchmark|1261|Position the yellow block between the red and green blocks"
+          ],
+          "secondary": {
+            "runtime_false_failure": 1
+          }
+        },
+        "insufficient_geometry": {
+          "count": 14,
+          "examples": [
+            "C_depth_clip|household|1260|Raise the blue bottle",
+            "C_depth_clip|household|1260|Pick up the yellow object",
+            "C_depth_clip|household|1261|Raise the blue bottle"
+          ],
+          "secondary": {
+            "runtime_false_failure": 2
+          }
+        },
+        "object_not_found": {
+          "count": 2,
+          "examples": [
+            "C_depth_clip|household|1260|Move the yellow bottle left of the red mug",
+            "C_depth_clip|household|1261|Move the yellow bottle left of the red mug"
+          ],
+          "secondary": {
+            "runtime_false_failure": 2
+          }
+        },
+        "unknown_depth": {
+          "count": 2,
+          "examples": [
+            "C_depth_clip|warehouse|1260|Raise the blue object",
+            "C_depth_clip|warehouse|1261|Raise the blue object"
+          ],
+          "secondary": {}
+        },
+        "insufficient_localization": {
+          "count": 2,
+          "examples": [
+            "C_depth_clip|warehouse|1260|Grasp the larger package",
+            "C_depth_clip|warehouse|1261|Grasp the larger package"
+          ],
+          "secondary": {}
+        },
+        "phase9_orchestration_pending": {
+          "count": 2,
+          "examples": [
+            "C_depth_clip|warehouse|1260|Lift all packages",
+            "C_depth_clip|warehouse|1261|Lift all packages"
+          ],
+          "secondary": {}
+        },
+        "incompatible_gripper": {
+          "count": 1,
+          "examples": [
+            "C_depth_clip|office|1260|Raise the green notebook"
+          ],
+          "secondary": {}
+        },
+        "no_valid_grasp": {
+          "count": 1,
+          "examples": [
+            "C_depth_clip|office|1261|Raise the green notebook"
+          ],
+          "secondary": {}
+        }
+      },
+      "household_and_office": {
+        "C_depth_clip|household|1260|Raise the blue bottle": "insufficient_geometry",
+        "C_depth_clip|household|1260|Take the apple": "ambiguous_target",
+        "C_depth_clip|household|1260|Grip the cup": "ambiguous_target",
+        "C_depth_clip|household|1260|Move the yellow bottle left of the red mug": "object_not_found",
+        "C_depth_clip|household|1260|Grasp the bottle": "ambiguous_target",
+        "C_depth_clip|household|1260|Pick up the yellow object": "insufficient_geometry",
+        "C_depth_clip|household|1261|Raise the blue bottle": "insufficient_geometry",
+        "C_depth_clip|household|1261|Take the apple": "ambiguous_target",
+        "C_depth_clip|household|1261|Grip the cup": "ambiguous_target",
+        "C_depth_clip|household|1261|Move the yellow bottle left of the red mug": "object_not_found",
+        "C_depth_clip|household|1261|Grasp the bottle": "ambiguous_target",
+        "C_depth_clip|household|1261|Pick up the yellow object": "insufficient_geometry",
+        "C_depth_clip|office|1260|Raise the green notebook": "incompatible_gripper",
+        "C_depth_clip|office|1260|Take the mug": "ambiguous_target",
+        "C_depth_clip|office|1260|Grip the yellow object": "insufficient_geometry",
+        "C_depth_clip|office|1260|Place the yellow object behind the blue object": "insufficient_geometry",
+        "C_depth_clip|office|1260|Lift the notebook": "ambiguous_target",
+        "C_depth_clip|office|1260|Set the blue notebook on top of the green notebook": "unsupported_action",
+        "C_depth_clip|office|1261|Raise the green notebook": "no_valid_grasp",
+        "C_depth_clip|office|1261|Take the mug": "ambiguous_target",
+        "C_depth_clip|office|1261|Grip the yellow object": "insufficient_geometry",
+        "C_depth_clip|office|1261|Place the yellow object behind the blue object": "insufficient_geometry",
+        "C_depth_clip|office|1261|Lift the notebook": "ambiguous_target",
+        "C_depth_clip|office|1261|Set the blue notebook on top of the green notebook": "unsupported_action"
+      },
+      "independent_after_motion_verifier_misses": [
+        "C_depth_clip|benchmark|1261|Position the yellow block between the red and green blocks"
+      ],
+      "baseline_metrics": {
+        "first_attempt": [
+          0,
+          48
+        ],
+        "runtime": [
+          0,
+          48
+        ],
+        "independent": [
+          5,
+          48
+        ],
+        "completion": [
+          0,
+          48
+        ],
+        "false_success": [
+          0,
+          48
+        ],
+        "false_failure": [
+          5,
+          48
+        ],
+        "independently_satisfied_without_motion": [
+          4,
+          48
+        ],
+        "independently_succeeded_after_motion": [
+          1,
+          48
+        ],
+        "independently_succeeded_on_witnessed": [
+          1,
+          7
+        ],
+        "supported_and_witnessed": [
+          0,
+          7
+        ],
+        "supported_screened": [
+          0,
+          28
+        ],
+        "attempted_grasp": [
+          1,
+          1
+        ],
+        "grasp_coverage": [
+          1,
+          48
+        ],
+        "retention": [
+          1,
+          1
+        ],
+        "release_after_placement_grasp": [
+          1,
+          1
+        ],
+        "recovery": [
+          0,
+          0
+        ],
+        "replans": [
+          0,
+          0
+        ],
+        "mean_recovery_attempts": 0,
+        "retry_budget_exhausted": 0,
+        "injected_detection": [
+          0,
+          0
+        ],
+        "invalidations": 0,
+        "unknown_depth_rejections": 2,
+        "invalidated_motion": 0,
+        "contact_events": 0,
+        "safely_stopped": [
+          1,
+          48
+        ],
+        "error_coverage": [
+          48,
+          48
+        ],
+        "failures": {
+          "invalid_start": 6,
+          "target_temporarily_lost": 1,
+          "ambiguous_target": 12,
+          "unsupported_action": 4,
+          "final_goal_unconfirmed": 1,
+          "runtime_false_failure": 5,
+          "insufficient_geometry": 14,
+          "object_not_found": 2,
+          "unknown_depth": 2,
+          "insufficient_localization": 2,
+          "phase9_orchestration_pending": 2,
+          "incompatible_gripper": 1,
+          "no_valid_grasp": 1
+        },
+        "by_environment": {
+          "benchmark": [
+            0,
+            12
+          ],
+          "household": [
+            0,
+            12
+          ],
+          "office": [
+            0,
+            12
+          ],
+          "warehouse": [
+            0,
+            12
+          ]
+        },
+        "by_geometry": {
+          "irregular_mesh": [
+            0,
+            4
+          ],
+          "sphere_fit": [
+            0,
+            2
+          ],
+          "thin_cuboid_fit": [
+            0,
+            6
+          ],
+          "upright_cube_fit": [
+            0,
+            12
+          ],
+          "upright_cuboid_fit": [
+            0,
+            6
+          ],
+          "upright_cylinder_fit": [
+            0,
+            18
+          ]
+        },
+        "by_cohort": {
+          "benchmark": [
+            0,
+            12
+          ],
+          "familiar": [
+            0,
+            18
+          ],
+          "held_out": [
+            0,
+            18
+          ]
+        },
+        "distributions": {
+          "sim_s": {
+            "mean": 0.47508680555555555,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "wall_ms": {
+            "mean": 2096.56279375,
+            "median": 1261.3488,
+            "p95": 5426.769374999999
+          },
+          "placement_error_m": {
+            "mean": 0.3180623742942837,
+            "median": 0.39282676349672785,
+            "p95": 0.4727202908507856
+          },
+          "max_joint_error_rad": {
+            "mean": 0.000910294566341975,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "max_tcp_error_m": {
+            "mean": 0.00037089915495095533,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "protected_displacement_m": {
+            "mean": 1.0871764093610049e-07,
+            "median": 0.0,
+            "p95": 3.696399791827415e-07
+          }
+        },
+        "stage_ms": {
+          "perception": {
+            "mean": 1413.5325520833333,
+            "median": 979.6912,
+            "p95": 3013.345279999999
+          },
+          "language": {
+            "mean": 0.617575,
+            "median": 0.341,
+            "p95": 2.385544999999999
+          },
+          "grounding": {
+            "mean": 362.2337347826087,
+            "median": 252.96915,
+            "p95": 1034.49345
+          },
+          "planning": {
+            "mean": 1717.28883,
+            "median": 1131.8312,
+            "p95": 3864.143149999998
+          },
+          "recovery": {
+            "mean": 0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "monitoring": {
+            "mean": 18.782237500000022,
+            "median": 0.0,
+            "p95": 0.0
+          }
+        }
+      }
+    },
+    "C_transformer": {
+      "cases": 8,
+      "funnel": {
+        "instruction_interpretation": {
+          "known_entering": 6,
+          "known_passing": 6,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 2,
+          "not_applicable": 0,
+          "conditional_success": [
+            6,
+            6
+          ],
+          "overall_success_lower_bound": [
+            6,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "supported_task_validation": {
+          "known_entering": 6,
+          "known_passing": 6,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 2,
+          "not_applicable": 0,
+          "conditional_success": [
+            6,
+            6
+          ],
+          "overall_success_lower_bound": [
+            6,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "target_detection": {
+          "known_entering": 4,
+          "known_passing": 4,
+          "known_failing": 0,
+          "not_reached": 2,
+          "unrecorded": 2,
+          "not_applicable": 0,
+          "conditional_success": [
+            4,
+            4
+          ],
+          "overall_success_lower_bound": [
+            4,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "reference_detection": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 8,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "localization": {
+          "known_entering": 3,
+          "known_passing": 3,
+          "known_failing": 0,
+          "not_reached": 2,
+          "unrecorded": 3,
+          "not_applicable": 0,
+          "conditional_success": [
+            3,
+            3
+          ],
+          "overall_success_lower_bound": [
+            3,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "grounding": {
+          "known_entering": 3,
+          "known_passing": 3,
+          "known_failing": 0,
+          "not_reached": 2,
+          "unrecorded": 3,
+          "not_applicable": 0,
+          "conditional_success": [
+            3,
+            3
+          ],
+          "overall_success_lower_bound": [
+            3,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "spatial_goal_generation": {
+          "known_entering": 3,
+          "known_passing": 3,
+          "known_failing": 0,
+          "not_reached": 5,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            3,
+            3
+          ],
+          "overall_success_lower_bound": [
+            3,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "destination_feasibility": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 1,
+          "unrecorded": 0,
+          "not_applicable": 7,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "grasp_generation": {
+          "known_entering": 3,
+          "known_passing": 3,
+          "known_failing": 0,
+          "not_reached": 5,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            3,
+            3
+          ],
+          "overall_success_lower_bound": [
+            3,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "grasp_endpoint_validation": {
+          "known_entering": 3,
+          "known_passing": 3,
+          "known_failing": 0,
+          "not_reached": 5,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            3,
+            3
+          ],
+          "overall_success_lower_bound": [
+            3,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "motion_planning": {
+          "known_entering": 3,
+          "known_passing": 2,
+          "known_failing": 1,
+          "not_reached": 5,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            2,
+            3
+          ],
+          "overall_success_lower_bound": [
+            2,
+            8
+          ],
+          "primary_failure_reasons": {
+            "unknown_depth": 1
+          },
+          "secondary_failure_reasons": {},
+          "representative_trials": [
+            "C_transformer|warehouse|1260|Raise the blue object"
+          ]
+        },
+        "independent_trajectory_validation": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 8,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "runtime_preflight": {
+          "known_entering": 2,
+          "known_passing": 2,
+          "known_failing": 0,
+          "not_reached": 6,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            2,
+            2
+          ],
+          "overall_success_lower_bound": [
+            2,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "physical_execution": {
+          "known_entering": 8,
+          "known_passing": 2,
+          "known_failing": 6,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            2,
+            8
+          ],
+          "overall_success_lower_bound": [
+            2,
+            8
+          ],
+          "primary_failure_reasons": {
+            "phase9_orchestration_pending": 1,
+            "unsupported_attribute": 2,
+            "insufficient_geometry": 1,
+            "unknown_depth": 1,
+            "unsupported": 1
+          },
+          "secondary_failure_reasons": {},
+          "representative_trials": [
+            "C_transformer|household|1260|Raise the blue bottle",
+            "C_transformer|household|1260|Take the apple",
+            "C_transformer|warehouse|1260|Put the red object into the sorting region"
+          ]
+        },
+        "grasp_verification": {
+          "known_entering": 1,
+          "known_passing": 1,
+          "known_failing": 0,
+          "not_reached": 6,
+          "unrecorded": 1,
+          "not_applicable": 0,
+          "conditional_success": [
+            1,
+            1
+          ],
+          "overall_success_lower_bound": [
+            1,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "retention": {
+          "known_entering": 1,
+          "known_passing": 1,
+          "known_failing": 0,
+          "not_reached": 6,
+          "unrecorded": 1,
+          "not_applicable": 0,
+          "conditional_success": [
+            1,
+            1
+          ],
+          "overall_success_lower_bound": [
+            1,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "transport": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 1,
+          "unrecorded": 0,
+          "not_applicable": 7,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "release": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 1,
+          "unrecorded": 0,
+          "not_applicable": 7,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "retreat": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 1,
+          "unrecorded": 0,
+          "not_applicable": 7,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "final_reassociation": {
+          "known_entering": 1,
+          "known_passing": 1,
+          "known_failing": 0,
+          "not_reached": 6,
+          "unrecorded": 1,
+          "not_applicable": 0,
+          "conditional_success": [
+            1,
+            1
+          ],
+          "overall_success_lower_bound": [
+            1,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "final_semantics": {
+          "known_entering": 1,
+          "known_passing": 1,
+          "known_failing": 0,
+          "not_reached": 6,
+          "unrecorded": 1,
+          "not_applicable": 0,
+          "conditional_success": [
+            1,
+            1
+          ],
+          "overall_success_lower_bound": [
+            1,
+            8
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "independent_task_success": {
+          "known_entering": 8,
+          "known_passing": 1,
+          "known_failing": 7,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            1,
+            8
+          ],
+          "overall_success_lower_bound": [
+            1,
+            8
+          ],
+          "primary_failure_reasons": {
+            "target_temporarily_lost": 1,
+            "phase9_orchestration_pending": 1,
+            "unsupported_attribute": 2,
+            "insufficient_geometry": 1,
+            "unknown_depth": 1,
+            "unsupported": 1
+          },
+          "secondary_failure_reasons": {},
+          "representative_trials": [
+            "C_transformer|benchmark|1260|Take the green cube",
+            "C_transformer|household|1260|Raise the blue bottle",
+            "C_transformer|household|1260|Take the apple"
+          ]
+        },
+        "joint_completion": {
+          "known_entering": 8,
+          "known_passing": 1,
+          "known_failing": 7,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            1,
+            8
+          ],
+          "overall_success_lower_bound": [
+            1,
+            8
+          ],
+          "primary_failure_reasons": {
+            "target_temporarily_lost": 1,
+            "phase9_orchestration_pending": 1,
+            "unsupported_attribute": 2,
+            "insufficient_geometry": 1,
+            "unknown_depth": 1,
+            "unsupported": 1
+          },
+          "secondary_failure_reasons": {},
+          "representative_trials": [
+            "C_transformer|benchmark|1260|Take the green cube",
+            "C_transformer|household|1260|Raise the blue bottle",
+            "C_transformer|household|1260|Take the apple"
+          ]
+        }
+      },
+      "terminal_reasons": {
+        "target_temporarily_lost": {
+          "count": 1,
+          "examples": [
+            "C_transformer|benchmark|1260|Take the green cube"
+          ],
+          "secondary": {}
+        },
+        "phase9_orchestration_pending": {
+          "count": 1,
+          "examples": [
+            "C_transformer|household|1260|Raise the blue bottle"
+          ],
+          "secondary": {}
+        },
+        "unsupported_attribute": {
+          "count": 2,
+          "examples": [
+            "C_transformer|household|1260|Take the apple",
+            "C_transformer|office|1260|Take the mug"
+          ],
+          "secondary": {}
+        },
+        "insufficient_geometry": {
+          "count": 1,
+          "examples": [
+            "C_transformer|warehouse|1260|Put the red object into the sorting region"
+          ],
+          "secondary": {}
+        },
+        "unknown_depth": {
+          "count": 1,
+          "examples": [
+            "C_transformer|warehouse|1260|Raise the blue object"
+          ],
+          "secondary": {}
+        },
+        "unsupported": {
+          "count": 1,
+          "examples": [
+            "C_transformer|office|1260|Raise the green notebook"
+          ],
+          "secondary": {}
+        }
+      },
+      "household_and_office": {
+        "C_transformer|household|1260|Raise the blue bottle": "phase9_orchestration_pending",
+        "C_transformer|household|1260|Take the apple": "unsupported_attribute",
+        "C_transformer|office|1260|Raise the green notebook": "unsupported",
+        "C_transformer|office|1260|Take the mug": "unsupported_attribute"
+      },
+      "independent_after_motion_verifier_misses": [],
+      "baseline_metrics": {
+        "first_attempt": [
+          1,
+          8
+        ],
+        "runtime": [
+          1,
+          8
+        ],
+        "independent": [
+          1,
+          8
+        ],
+        "completion": [
+          1,
+          8
+        ],
+        "false_success": [
+          0,
+          8
+        ],
+        "false_failure": [
+          0,
+          8
+        ],
+        "independently_satisfied_without_motion": [
+          0,
+          8
+        ],
+        "independently_succeeded_after_motion": [
+          1,
+          8
+        ],
+        "independently_succeeded_on_witnessed": [
+          1,
+          2
+        ],
+        "supported_and_witnessed": [
+          1,
+          2
+        ],
+        "supported_screened": [
+          1,
+          5
+        ],
+        "attempted_grasp": [
+          1,
+          1
+        ],
+        "grasp_coverage": [
+          1,
+          8
+        ],
+        "retention": [
+          1,
+          1
+        ],
+        "release_after_placement_grasp": [
+          0,
+          0
+        ],
+        "recovery": [
+          0,
+          0
+        ],
+        "replans": [
+          0,
+          0
+        ],
+        "mean_recovery_attempts": 0,
+        "retry_budget_exhausted": 0,
+        "injected_detection": [
+          0,
+          0
+        ],
+        "invalidations": 0,
+        "unknown_depth_rejections": 1,
+        "invalidated_motion": 0,
+        "contact_events": 0,
+        "safely_stopped": [
+          1,
+          8
+        ],
+        "error_coverage": [
+          7,
+          7
+        ],
+        "failures": {
+          "target_temporarily_lost": 1,
+          "phase9_orchestration_pending": 1,
+          "unsupported_attribute": 2,
+          "insufficient_geometry": 1,
+          "unknown_depth": 1,
+          "unsupported": 1
+        },
+        "by_environment": {
+          "benchmark": [
+            1,
+            2
+          ],
+          "household": [
+            0,
+            2
+          ],
+          "office": [
+            0,
+            2
+          ],
+          "warehouse": [
+            0,
+            2
+          ]
+        },
+        "by_geometry": {
+          "irregular_mesh": [
+            0,
+            1
+          ],
+          "sphere_fit": [
+            0,
+            1
+          ],
+          "thin_cuboid_fit": [
+            0,
+            1
+          ],
+          "upright_cube_fit": [
+            1,
+            2
+          ],
+          "upright_cuboid_fit": [
+            0,
+            1
+          ],
+          "upright_cylinder_fit": [
+            0,
+            2
+          ]
+        },
+        "by_cohort": {
+          "benchmark": [
+            1,
+            2
+          ],
+          "familiar": [
+            0,
+            5
+          ],
+          "held_out": [
+            0,
+            1
+          ]
+        },
+        "distributions": {
+          "sim_s": {
+            "mean": 1.6015625,
+            "median": 0.0,
+            "p95": 7.155624999999997
+          },
+          "wall_ms": {
+            "mean": 5471.9972375,
+            "median": 4963.3641,
+            "p95": 10564.92719
+          },
+          "placement_error_m": null,
+          "max_joint_error_rad": {
+            "mean": 0.0054498729622744395,
+            "median": 0.0,
+            "p95": 0.021822680725348802
+          },
+          "max_tcp_error_m": {
+            "mean": 0.0021696615298901936,
+            "median": 0.0,
+            "p95": 0.008942497977060116
+          },
+          "protected_displacement_m": null
+        },
+        "stage_ms": {
+          "perception": {
+            "mean": 1459.8539125,
+            "median": 801.1782000000001,
+            "p95": 4482.962644999998
+          },
+          "language": {
+            "mean": 2917.2848875,
+            "median": 1298.60375,
+            "p95": 9150.990369999998
+          },
+          "grounding": {
+            "mean": 0.13733333333333334,
+            "median": 0.10985,
+            "p95": 0.253875
+          },
+          "planning": {
+            "mean": 1327.2060666666666,
+            "median": 1502.628,
+            "p95": 1752.1652399999998
+          },
+          "recovery": {
+            "mean": 0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "monitoring": {
+            "mean": 201.12281249999995,
+            "median": 0.0,
+            "p95": 835.3136549999997
+          }
+        }
+      }
+    },
+    "C_yolo": {
+      "cases": 48,
+      "funnel": {
+        "instruction_interpretation": {
+          "known_entering": 46,
+          "known_passing": 46,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 2,
+          "not_applicable": 0,
+          "conditional_success": [
+            46,
+            46
+          ],
+          "overall_success_lower_bound": [
+            46,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "supported_task_validation": {
+          "known_entering": 46,
+          "known_passing": 46,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 2,
+          "not_applicable": 0,
+          "conditional_success": [
+            46,
+            46
+          ],
+          "overall_success_lower_bound": [
+            46,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "target_detection": {
+          "known_entering": 46,
+          "known_passing": 0,
+          "known_failing": 46,
+          "not_reached": 2,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            46
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {
+            "object_not_found": 46
+          },
+          "secondary_failure_reasons": {
+            "runtime_false_failure": 4
+          },
+          "representative_trials": [
+            "C_yolo|benchmark|1260|Raise the blue cube",
+            "C_yolo|benchmark|1260|Take the green cube",
+            "C_yolo|benchmark|1260|Position the yellow block between the red and green blocks"
+          ]
+        },
+        "reference_detection": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 14,
+          "unrecorded": 0,
+          "not_applicable": 34,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "localization": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 48,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "grounding": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 48,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "spatial_goal_generation": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 48,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "destination_feasibility": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 16,
+          "unrecorded": 0,
+          "not_applicable": 32,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "grasp_generation": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 48,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "grasp_endpoint_validation": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 48,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "motion_planning": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 48,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "independent_trajectory_validation": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 0,
+          "unrecorded": 48,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "runtime_preflight": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 48,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "physical_execution": {
+          "known_entering": 48,
+          "known_passing": 0,
+          "known_failing": 48,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            48
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {
+            "object_not_found": 46,
+            "phase9_orchestration_pending": 2
+          },
+          "secondary_failure_reasons": {
+            "runtime_false_failure": 4
+          },
+          "representative_trials": [
+            "C_yolo|benchmark|1260|Raise the blue cube",
+            "C_yolo|benchmark|1260|Take the green cube",
+            "C_yolo|benchmark|1260|Position the yellow block between the red and green blocks"
+          ]
+        },
+        "grasp_verification": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 48,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "retention": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 48,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "transport": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 16,
+          "unrecorded": 0,
+          "not_applicable": 32,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "release": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 16,
+          "unrecorded": 0,
+          "not_applicable": 32,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "retreat": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 16,
+          "unrecorded": 0,
+          "not_applicable": 32,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "final_reassociation": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 48,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "final_semantics": {
+          "known_entering": 0,
+          "known_passing": 0,
+          "known_failing": 0,
+          "not_reached": 48,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            0
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {},
+          "secondary_failure_reasons": {},
+          "representative_trials": []
+        },
+        "independent_task_success": {
+          "known_entering": 48,
+          "known_passing": 4,
+          "known_failing": 44,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            4,
+            48
+          ],
+          "overall_success_lower_bound": [
+            4,
+            48
+          ],
+          "primary_failure_reasons": {
+            "object_not_found": 42,
+            "phase9_orchestration_pending": 2
+          },
+          "secondary_failure_reasons": {},
+          "representative_trials": [
+            "C_yolo|benchmark|1260|Raise the blue cube",
+            "C_yolo|benchmark|1260|Take the green cube",
+            "C_yolo|benchmark|1260|Position the yellow block between the red and green blocks"
+          ]
+        },
+        "joint_completion": {
+          "known_entering": 48,
+          "known_passing": 0,
+          "known_failing": 48,
+          "not_reached": 0,
+          "unrecorded": 0,
+          "not_applicable": 0,
+          "conditional_success": [
+            0,
+            48
+          ],
+          "overall_success_lower_bound": [
+            0,
+            48
+          ],
+          "primary_failure_reasons": {
+            "object_not_found": 46,
+            "phase9_orchestration_pending": 2
+          },
+          "secondary_failure_reasons": {
+            "runtime_false_failure": 4
+          },
+          "representative_trials": [
+            "C_yolo|benchmark|1260|Raise the blue cube",
+            "C_yolo|benchmark|1260|Take the green cube",
+            "C_yolo|benchmark|1260|Position the yellow block between the red and green blocks"
+          ]
+        }
+      },
+      "terminal_reasons": {
+        "object_not_found": {
+          "count": 46,
+          "examples": [
+            "C_yolo|benchmark|1260|Raise the blue cube",
+            "C_yolo|benchmark|1260|Take the green cube",
+            "C_yolo|benchmark|1260|Position the yellow block between the red and green blocks"
+          ],
+          "secondary": {
+            "runtime_false_failure": 4
+          }
+        },
+        "phase9_orchestration_pending": {
+          "count": 2,
+          "examples": [
+            "C_yolo|warehouse|1260|Lift all packages",
+            "C_yolo|warehouse|1261|Lift all packages"
+          ],
+          "secondary": {}
+        }
+      },
+      "household_and_office": {
+        "C_yolo|household|1260|Raise the blue bottle": "object_not_found",
+        "C_yolo|household|1260|Take the apple": "object_not_found",
+        "C_yolo|household|1260|Grip the cup": "object_not_found",
+        "C_yolo|household|1260|Move the yellow bottle left of the red mug": "object_not_found",
+        "C_yolo|household|1260|Grasp the bottle": "object_not_found",
+        "C_yolo|household|1260|Pick up the yellow object": "object_not_found",
+        "C_yolo|household|1261|Raise the blue bottle": "object_not_found",
+        "C_yolo|household|1261|Take the apple": "object_not_found",
+        "C_yolo|household|1261|Grip the cup": "object_not_found",
+        "C_yolo|household|1261|Move the yellow bottle left of the red mug": "object_not_found",
+        "C_yolo|household|1261|Grasp the bottle": "object_not_found",
+        "C_yolo|household|1261|Pick up the yellow object": "object_not_found",
+        "C_yolo|office|1260|Raise the green notebook": "object_not_found",
+        "C_yolo|office|1260|Take the mug": "object_not_found",
+        "C_yolo|office|1260|Grip the yellow object": "object_not_found",
+        "C_yolo|office|1260|Place the yellow object behind the blue object": "object_not_found",
+        "C_yolo|office|1260|Lift the notebook": "object_not_found",
+        "C_yolo|office|1260|Set the blue notebook on top of the green notebook": "object_not_found",
+        "C_yolo|office|1261|Raise the green notebook": "object_not_found",
+        "C_yolo|office|1261|Take the mug": "object_not_found",
+        "C_yolo|office|1261|Grip the yellow object": "object_not_found",
+        "C_yolo|office|1261|Place the yellow object behind the blue object": "object_not_found",
+        "C_yolo|office|1261|Lift the notebook": "object_not_found",
+        "C_yolo|office|1261|Set the blue notebook on top of the green notebook": "object_not_found"
+      },
+      "independent_after_motion_verifier_misses": [],
+      "baseline_metrics": {
+        "first_attempt": [
+          0,
+          48
+        ],
+        "runtime": [
+          0,
+          48
+        ],
+        "independent": [
+          4,
+          48
+        ],
+        "completion": [
+          0,
+          48
+        ],
+        "false_success": [
+          0,
+          48
+        ],
+        "false_failure": [
+          4,
+          48
+        ],
+        "independently_satisfied_without_motion": [
+          4,
+          48
+        ],
+        "independently_succeeded_after_motion": [
+          0,
+          48
+        ],
+        "independently_succeeded_on_witnessed": [
+          0,
+          7
+        ],
+        "supported_and_witnessed": [
+          0,
+          7
+        ],
+        "supported_screened": [
+          0,
+          28
+        ],
+        "attempted_grasp": [
+          0,
+          0
+        ],
+        "grasp_coverage": [
+          0,
+          48
+        ],
+        "retention": [
+          0,
+          0
+        ],
+        "release_after_placement_grasp": [
+          0,
+          0
+        ],
+        "recovery": [
+          0,
+          0
+        ],
+        "replans": [
+          0,
+          0
+        ],
+        "mean_recovery_attempts": 0,
+        "retry_budget_exhausted": 0,
+        "injected_detection": [
+          0,
+          0
+        ],
+        "invalidations": 0,
+        "unknown_depth_rejections": 0,
+        "invalidated_motion": 0,
+        "contact_events": 0,
+        "safely_stopped": [
+          0,
+          48
+        ],
+        "error_coverage": [
+          48,
+          48
+        ],
+        "failures": {
+          "object_not_found": 46,
+          "runtime_false_failure": 4,
+          "phase9_orchestration_pending": 2
+        },
+        "by_environment": {
+          "benchmark": [
+            0,
+            12
+          ],
+          "household": [
+            0,
+            12
+          ],
+          "office": [
+            0,
+            12
+          ],
+          "warehouse": [
+            0,
+            12
+          ]
+        },
+        "by_geometry": {
+          "irregular_mesh": [
+            0,
+            4
+          ],
+          "sphere_fit": [
+            0,
+            2
+          ],
+          "thin_cuboid_fit": [
+            0,
+            6
+          ],
+          "upright_cube_fit": [
+            0,
+            12
+          ],
+          "upright_cuboid_fit": [
+            0,
+            6
+          ],
+          "upright_cylinder_fit": [
+            0,
+            18
+          ]
+        },
+        "by_cohort": {
+          "benchmark": [
+            0,
+            12
+          ],
+          "familiar": [
+            0,
+            18
+          ],
+          "held_out": [
+            0,
+            18
+          ]
+        },
+        "distributions": {
+          "sim_s": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "wall_ms": {
+            "mean": 894.2206208333333,
+            "median": 852.59705,
+            "p95": 1390.6952199999998
+          },
+          "placement_error_m": null,
+          "max_joint_error_rad": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "max_tcp_error_m": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "protected_displacement_m": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          }
+        },
+        "stage_ms": {
+          "perception": {
+            "mean": 892.69426875,
+            "median": 851.0798500000001,
+            "p95": 1388.5747099999999
+          },
+          "language": {
+            "mean": 0.39366875,
+            "median": 0.34665,
+            "p95": 0.7689549999999997
+          },
+          "grounding": {
+            "mean": 0.0876804347826087,
+            "median": 0.07844999999999999,
+            "p95": 0.13094999999999998
+          },
+          "planning": null,
+          "recovery": {
+            "mean": 0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "monitoring": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          }
+        }
+      }
+    }
+  }
+}

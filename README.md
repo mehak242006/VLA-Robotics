@@ -849,3 +849,18 @@ The five Phase 7B classical discrepancies reproduced as target-finger contacts a
 The Phase 7B 65/70 versus 69/70 result uses the same initial tree, search seed and extension budget. All four changes are the narrow fixture at scene seed 1103 and search seed 1106, repeated across four environments. The ten-waypoint raw path failed finer timed replay at a finger-obstacle collision. The four-waypoint shortcut passed both finer audits. Smoothing replaced a failing edge in an already found path. The prior benchmark remains preserved.
 
 The original package transport remains conditional from both calibrated views, including during pickup and lift. Candidate and viewpoint changes did not establish coverage. Phase 8 withholds that execution. Household grasp-waypoint failures, mug and notebook limitations, and the original scanned-apple aperture constraint remain tracked. [Centralized issue tracker](docs/known_issues.md)
+
+### Phase 8 stabilization
+
+Matched replays identified final-view occlusion of the released target or a reference as a cause of physical successes ending in an unknown state. The executive now makes a bounded third calibrated observation from the opposite side when verification remains unknown, records conditions per final view, and withholds conflicting or ambiguous outcomes. A controlled external-load experiment independently produced grasp loss and verified a safe stop.
+
+On the unchanged 120-case cohorts, jointly verified completion improved from 8 to 16 controlled cases and from 3 to 9 in both classical settings. Independent physical success stayed at 16/120 controlled and 9/120 in end-to-end classical. All 14 historical verification misses in the controlled and end-to-end settings completed on matched replay. A fresh 120-case classical holdout completed 14 tasks. The 25% end-to-end target remains unmet.
+
+The Household audit traced 42 grasp-waypoint rejections to hand clearance against the blue bottle and three to IK. A raised central-band fallback recovered endpoint plans in all 15 controlled historical cases. Fresh camera localization remains mandatory before motion. Sorting-region decisions now keep either side of an uncertain boundary unknown, and a carrying stop records contact and observational evidence without authorizing any recovery motion.
+
+~~~powershell
+python -m examples.execution_demo --direct --environment benchmark --seed 1260 --command "Position the yellow block between the red and green blocks" --no-recovery --output-dir outputs/execution/stabilization-demo-between
+python -m examples.execution_stabilization slip --output outputs/execution/stabilization-slip.json
+~~~
+
+The main remaining blockers are missing category observations, Household grasp coverage, package depth coverage and validated payload-held recovery. Multi-object orchestration should consume explicit unknown and hold states. [Failure analysis and reproduction](docs/execution_failure_analysis.md) · [Stabilization benchmark](benchmarks/phase8_stabilization.json) · [Known issues](docs/known_issues.md)

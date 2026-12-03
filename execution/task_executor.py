@@ -1,5 +1,5 @@
 """Closed-loop, single-object simulation execution."""
-from dataclasses import replace
+from dataclasses import asdict,replace
 from hashlib import sha256
 from pathlib import Path
 from time import perf_counter_ns
@@ -137,6 +137,11 @@ class TaskExecutor:
             if result.motors_started:
                 self._hold()
                 self.sm.emit("safety_stop",reason,"warning",holding=self.holding)
+                if self.holding and self.recovery_enabled and not self.monitor.budget():
+                    try:
+                        self._diagnose_payload_hold()
+                    except Exception as exc:
+                        self.sm.emit("payload_hold_observation_failed", type(exc).__name__, "warning")
             else:
                 self.sm.emit("task_rejected",reason,"warning")
         result.status,result.reason=status,reason
@@ -158,6 +163,27 @@ class TaskExecutor:
             q=self.scene.robot.get_joint_positions()
             if all(math.isfinite(x) for x in q):
                 self.scene.robot.command_arm_positions(q)
+
+    def _diagnose_payload_hold(self):
+        """Check the stopped payload before considering any future recovery motion."""
+        candidate = self.result.motion.candidate
+        tool_pose = self.scene.cartesian.get_pose()
+        predicted = Transform(tool_pose.position, tool_pose.orientation).compose(candidate.object_to_tcp.inverse())
+        forces, centroid, illegal = self.monitor.contact(predicted.position_m, True)
+        verification = "unknown"
+        reason = "retention_unconfirmed"
+        if illegal:
+            reason = "hold_unintended_contact"
+        elif min(forces) < self.config["monitor"]["min_retention_force_n"]:
+            reason = "hold_contact_lost"
+        elif centroid is not None:
+            shot = self._capture()
+            if not shot.obs.error() and not self.monitor.budget():
+                minimum = self.table.height_m + self.config["verification"]["minimum_lift_m"]
+                observed, _ = held_observation(shot, self.current_target, predicted.position_m, minimum)
+                verification, reason = observed.value, observed.reason
+        self.sm.emit("payload_hold_assessed", reason, "info", verification=verification,
+                     pad_force_n=forces, motion_authorized=False)
 
     def _capture(self,alternate=False,*,controlled=False):
         self._invoke("before_observation")
@@ -232,7 +258,6 @@ class TaskExecutor:
         graph,occupancy,spatial=solve(shot.obs,shot.objects,self.table,grounded,cfg=spatial_options)
         result.initial.setdefault("scene_graph",None)
         if graph is not None and result.initial["scene_graph"] is None:
-            from dataclasses import asdict
             result.initial["scene_graph"]=asdict(graph)
         goal=spatial.steps[0].goal if spatial.steps else None
         result.goal=goal
@@ -264,7 +289,8 @@ class TaskExecutor:
             return ("cancelled" if reason=="cancelled" else "failed",reason)
         self.sm.transition("planning_grasp")
         grasp=plan_actions(shot.obs,shot.objects,self.table,grounded,spatial,self.scene.config,
-                           environment=self.scene.spec.identifier,occupancy=occupancy,initial_joints=shot.robot.positions_rad)
+                           environment=self.scene.spec.identifier,occupancy=occupancy,initial_joints=shot.robot.positions_rad,
+                           raised_cylinder_fallback=True)
         if not grasp.steps or not grasp.steps[0].selected_id:
             return "failed",grasp.status
         if self.rejected_orientation is not None:
@@ -319,14 +345,19 @@ class TaskExecutor:
                 or validate_sequence(motion.segments)):
             return "invalidated_trajectory"
         ver=self.config["verification"]
-        for base in (target,*references,*protected):
+        bindings = [("target", target), *(("reference", obj) for obj in references),
+                    *(("protected", obj) for obj in protected)]
+        for role, base in bindings:
             found=associate(base,after.objects,ver,gate=.12)
+            self.sm.emit("preflight_association", found.status, role=role,
+                         previous_id=base.observation_id, candidate_ids=found.candidate_ids,
+                         displacement_m=found.distance_m)
             if found.status=="ambiguous":
                 return "ambiguous_identity"
             if found.matched is None:
-                return "protected_object_unconfirmed" if any(base is x for x in protected) else "target_temporarily_lost"
+                return "protected_object_unconfirmed" if role=="protected" else "target_temporarily_lost"
             if found.distance_m>max(.013,(base.uncertainty_m or .005)+(found.matched.uncertainty_m or .005)):
-                return "protected_object_changed" if any(base is x for x in protected) else "scene_changed"
+                return "protected_object_changed" if role=="protected" else "scene_changed"
         mc=self.config["monitor"]
         if depth_change(before,after,mc["intrusion_depth_m"])>mc["intrusion_pixels"]:
             return "scene_changed"
@@ -468,16 +499,27 @@ class TaskExecutor:
                 self.scene.step()
             final=self._capture(alternate)
             conditions,matched=placement(goal,target,references,protected,final.objects,final_goal,self.table,ver)
-            if any(c.value=="unknown" for c in conditions):
-                other=self._capture(not alternate)
+            views = [dict(observation=final.robot.scene_id, conditions=[asdict(c) for c in conditions])]
+            consistent = True
+            observed_targets = [matched] if matched else []
+            for viewpoint in (not alternate, "opposite"):
+                if (verified(conditions) or any(c.value=="false" or c.reason=="ambiguous" for c in conditions)
+                        or self.monitor.budget()):
+                    break
+                other=self._capture(viewpoint)
                 additional,observed=placement(goal,target,references,protected,other.objects,final_goal,self.table,ver)
-                if not any(c.value=="false" for c in conditions) and (
-                        any(c.value=="false" for c in additional)
+                views.append(dict(observation=other.robot.scene_id, conditions=[asdict(c) for c in additional]))
+                if observed is not None:
+                    consistent = all(math.dist(previous.world, observed.world) <= .025 for previous in observed_targets)
+                    if not consistent:
+                        break
+                    observed_targets.append(observed)
+                if (verified(additional) or any(c.value=="false" or c.reason=="ambiguous" for c in additional)
                         or sum(c.value=="true" for c in additional)>sum(c.value=="true" for c in conditions)):
-                    if matched and observed and math.dist(matched.world,observed.world)>.025:
-                        conditions.append(Condition("cross_view_consistency","unknown","observed_identity_disagreement"))
-                    else:
-                        final,conditions,matched=other,additional,observed
+                    final,conditions,matched=other,additional,observed
+            if not consistent:
+                conditions.append(Condition("cross_view_consistency","unknown","observed_identity_disagreement"))
+            result.monitoring["final_verification_views"] = views
             if matched:
                 result.monitoring["placement_error_m"]=math.dist(matched.world,final_goal)
             result.final=final.summary()

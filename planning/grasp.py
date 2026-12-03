@@ -31,7 +31,7 @@ def geometry_status(obj, cfg) -> str | None:
     return None
 
 
-def generate(obj,binding,desired,table,tool,configuration,cfg,frame_id,timestamp,target_index=0):
+def generate(obj,binding,desired,table,tool,configuration,cfg,frame_id,timestamp,target_index=0,*,raised_cylinder=False):
     """Enumerate grasp candidates. Opposing contacts are model-based estimates."""
     family=obj.geometry
     dx,dy,dz=obj.dimensions
@@ -54,6 +54,10 @@ def generate(obj,binding,desired,table,tool,configuration,cfg,frame_id,timestamp
         offset=grasp["grasp_center_offset"] if family=="upright_cube_fit" else .003
         if family=="upright_cylinder_fit":
             offset=min(.012,dz*.14)
+            if raised_cylinder:
+                # Stay within the observed central body band while moving the hand
+                # clear of the observed upper envelope.
+                offset=min(offset+.008,dz*.22)
         if family=="sphere_fit":
             radius=width/2
             offset=min(.003,radius*.15)
@@ -109,7 +113,8 @@ def generate(obj,binding,desired,table,tool,configuration,cfg,frame_id,timestamp
             waypoint("release_open",release,opening,"released",dest)
             retreat=release.raised(configuration["placement"]["retreat_clearance"])
             waypoint("retreat",retreat,opening,"released",dest)
-        yield GraspCandidate(f"destination-{target_index}-grasp-{idx}",frame_id,timestamp,
+        alternative="-raised" if raised_cylinder else ""
+        yield GraspCandidate(f"destination-{target_index}-grasp-{idx}{alternative}",frame_id,timestamp,
                              obj.observation_id,binding,family,obj.dimensions,uncertainty,
                              "top_down_radial" if is_round else "top_down_opposing_faces",(0.,0.,-1.),
                              rotation,points,width,opening,object_frame,relative,desired,tuple(wps),

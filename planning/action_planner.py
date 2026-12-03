@@ -93,7 +93,7 @@ def _actions(candidate: GraspCandidate, command: str, tool) -> tuple[Action,...]
 
 
 def plan_actions(obs,objects,table,grounded,spatial_report,configuration,*,environment="benchmark",
-                 occupancy=None,initial_joints=None,cfg=None,controlled_destinations=None) -> Plan:
+                 occupancy=None,initial_joints=None,cfg=None,controlled_destinations=None,raised_cylinder_fallback=False) -> Plan:
     """Plan against a fresh observation and its matching grounded and spatial results.
 
     Controlled destinations are an explicit evaluation opt-in, never supplied by the demo.
@@ -197,6 +197,16 @@ def plan_actions(obs,objects,table,grounded,spatial_report,configuration,*,envir
                 hypotheses=tuple(replace(c,waypoints=c.waypoints[:-1]) for c in hypotheses)
             generation_ms+=(perf_counter_ns()-begin)/1e6
             candidates=tuple(_validate(c,sandbox,p,cfg) for c in hypotheses)
+            if (raised_cylinder_fallback and obj.geometry=="upright_cylinder_fit"
+                    and not any(not c.rejections for c in candidates)
+                    and any(e.name=="grasp" and "robot_obstacle_collision" in e.failures
+                            for c in candidates for e in c.endpoints)):
+                raised = (c for index,destination in enumerate(dests) for c in generate(
+                    obj,binding,destination,table,sandbox.tool,configuration,cfg,frame.frame_id,frame.simulation_time,
+                    index,raised_cylinder=True))
+                if action=="grasp":
+                    raised = (replace(c,waypoints=c.waypoints[:-1]) for c in raised)
+                candidates += tuple(_validate(c,sandbox,p,cfg) for c in raised)
             valid=sorted((c for c in candidates if not c.rejections),
                          key=lambda c:(sum(e.unknown_depth for e in c.endpoints),-c.score,c.candidate_id))
             if valid:

@@ -28,7 +28,9 @@ EXTRA_HSV = {"white": [[[0,0,135],[179,54,255]]], "brown": [[[5,70,35],[24,235,1
 def scene_observation(scene, *, viewpoint=False, episode_id=None) -> Observation:
     """Read synchronized sensor pixels and calibrated static configuration."""
     cfg = CameraConfig(**scene.config["rgbd_camera"])
-    if viewpoint:
+    if viewpoint == "opposite":
+        cfg = replace(cfg,position=(.52,.54,1.67),width=640,height=480)
+    elif viewpoint:
         cfg = replace(cfg,position=(.52,-.41,1.67),width=480,height=360)
     with RGBDCamera(scene,cfg) as camera:
         frame = camera.capture()
