@@ -57,3 +57,7 @@ Timing is a conservative velocity and acceleration contract. It does not identif
 Execution records separate observation timestamps and calibration, validated joint/TCP references, and actual joints, TCP, jaw aperture and pad forces. The simulator applies bounded references at its configured physics frequency (240 Hz by default). The stored trace is subsampled with segment and time labels. Records include selected backends, events, goal checks and recovery outcomes. Evaluation-only fixture ground truth remains outside execution records.
 
 Future imitation-learning exports require explicit selection of independently verified successes and split controls by asset instance and command family. Unknown and failed outcomes retain their labels. The trace contracts do not verify public-dataset action conversions.
+
+## Phase 10A implementation
+
+The bounded data pipeline, official-source licensing decisions, actual sample accounting, and preparation commands are in [Phase 10A dataset preparation](dataset_preparation.md). The [machine-readable audit](../benchmarks/phase10a.json) keeps observed coverage separate from targets.

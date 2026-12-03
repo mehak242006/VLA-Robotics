@@ -292,3 +292,15 @@ Historical metrics retain their original denominators. Verified causes and hypot
 - Attempted — Isolated failures by command family and retained category checks. A generic cylinder cannot establish a bottle or container identity.
 - Acceptance — Validate category evidence on a frozen scene cohort and preserve rejection for wrong or ambiguous identities.
 - References — [Failure analysis](execution_failure_analysis.md) · [Baseline audit](../benchmarks/phase8_stabilization_baseline.json)
+
+## Phase 10A data coverage and open dependencies
+
+| Issues | Available evidence and training objective | Acceptance and dependencies |
+| --- | --- | --- |
+| VLA-001, VLA-007 | Synthetic semantic boxes and official Open Images validation boxes. Train detector recall across simulated tabletop and public RGB domains. | Report frozen per-domain recall, precision and class confusion. The original sparse or zero YOLO coverage remains open. |
+| VLA-002, VLA-003, VLA-004 | Candidate language records with typed machine prelabels and a 100-record review batch. Train structured command prediction after review. | Use independent reviewed labels and split by template family. Compare exact task structure, status and field accuracy before runtime use. |
+| VLA-005, VLA-008, VLA-010, VLA-024 | Positive and negative crop pairs with category, color and selected relative spatial qualifiers. Train crop retrieval and scene-aware grounding separately. | Require known category evidence and report ambiguity, held-out layout accuracy, and public-domain gaps. Distinct held-out assets remain future work. |
+| VLA-009, VLA-012, VLA-019 | Masked visible depth with metric physical annotations, near-aperture and cylinder cohorts, and clean/noise/dropout tests. | Report localization error and calibration. Household approach and Office aperture checks still need independent physical validation. |
+| VLA-013, VLA-014, VLA-015, VLA-017, VLA-020, VLA-022 | Irregular geometry and thin-object observations, depth validity, and recorded runtime failures. | Preserve rejection for unverified grasp/contact geometry and unknown swept occupancy. Dataset coverage does not authorize a grasp or complete a collision model. |
+
+[Phase 10A cohort cards](dataset_cards/phase10a.md) and [training acceptance protocol](training_plan.md).

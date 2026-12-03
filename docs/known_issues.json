@@ -20,7 +20,16 @@
       "attempted_fixes": [
         "Alternate prompts, lower threshold, tighter crops and 960px development inputs."
       ],
-      "verification_evidence": []
+      "verification_evidence": [],
+      "phase10a": {
+        "objective": "detection",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     },
     {
       "id": "VLA-002",
@@ -41,7 +50,16 @@
       "attempted_fixes": [
         "Compared Small and Base, retained Base and schema validation."
       ],
-      "verification_evidence": []
+      "verification_evidence": [],
+      "phase10a": {
+        "objective": "reviewed_language",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     },
     {
       "id": "VLA-003",
@@ -62,7 +80,16 @@
       "attempted_fixes": [
         "Optional offline CPU inference regression verifies model execution."
       ],
-      "verification_evidence": []
+      "verification_evidence": [],
+      "phase10a": {
+        "objective": "reviewed_language",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     },
     {
       "id": "VLA-004",
@@ -83,7 +110,16 @@
       "attempted_fixes": [
         "Incremental vocabulary and constraint grammar additions."
       ],
-      "verification_evidence": []
+      "verification_evidence": [],
+      "phase10a": {
+        "objective": "reviewed_language",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     },
     {
       "id": "VLA-005",
@@ -106,7 +142,16 @@
       ],
       "verification_evidence": [
         "benchmarks/phase6a.json"
-      ]
+      ],
+      "phase10a": {
+        "objective": "grounding",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     },
     {
       "id": "VLA-006",
@@ -153,7 +198,16 @@
       "verification_evidence": [
         "benchmarks/phase7a.json",
         "benchmarks/phase7b.json"
-      ]
+      ],
+      "phase10a": {
+        "objective": "detection",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     },
     {
       "id": "VLA-008",
@@ -174,7 +228,16 @@
       "attempted_fixes": [
         "Introduced explicit confidence and top-two margin gates."
       ],
-      "verification_evidence": []
+      "verification_evidence": [],
+      "phase10a": {
+        "objective": "grounding",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     },
     {
       "id": "VLA-009",
@@ -195,7 +258,16 @@
       "attempted_fixes": [
         "Added supported cuboid/cylinder hypotheses and retained unfitted surfaces."
       ],
-      "verification_evidence": []
+      "verification_evidence": [],
+      "phase10a": {
+        "objective": "metric_geometry",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     },
     {
       "id": "VLA-010",
@@ -216,7 +288,16 @@
       "attempted_fixes": [
         "Introduced asset-level cohort tags, matched detections and per-trial scoring."
       ],
-      "verification_evidence": []
+      "verification_evidence": [],
+      "phase10a": {
+        "objective": "grounding",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     },
     {
       "id": "VLA-011",
@@ -266,7 +347,16 @@
         "tests/test_execution.py",
         "benchmarks/phase8_stabilization.json",
         "benchmarks/phase7b.json"
-      ]
+      ],
+      "phase10a": {
+        "objective": "metric_geometry",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     },
     {
       "id": "VLA-013",
@@ -287,7 +377,16 @@
       "attempted_fixes": [
         "Kept the mesh as a conservative obstacle."
       ],
-      "verification_evidence": []
+      "verification_evidence": [],
+      "phase10a": {
+        "objective": "physical_safety",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     },
     {
       "id": "VLA-014",
@@ -308,7 +407,16 @@
       "attempted_fixes": [
         "Explicit pre-contact clearance and edge-thickness screens."
       ],
-      "verification_evidence": []
+      "verification_evidence": [],
+      "phase10a": {
+        "objective": "physical_safety",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     },
     {
       "id": "VLA-015",
@@ -329,7 +437,16 @@
       "attempted_fixes": [
         "Retained original dimensions and labeled smaller controlled sphere separately."
       ],
-      "verification_evidence": []
+      "verification_evidence": [],
+      "phase10a": {
+        "objective": "physical_safety",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     },
     {
       "id": "VLA-016",
@@ -378,7 +495,16 @@
       ],
       "verification_evidence": [
         "benchmarks/phase6b.json"
-      ]
+      ],
+      "phase10a": {
+        "objective": "physical_safety",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     },
     {
       "id": "VLA-018",
@@ -426,7 +552,16 @@
       ],
       "verification_evidence": [
         "benchmarks/phase7b.json"
-      ]
+      ],
+      "phase10a": {
+        "objective": "metric_geometry",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     },
     {
       "id": "VLA-020",
@@ -449,7 +584,16 @@
       ],
       "verification_evidence": [
         "examples/execution_investigations.py"
-      ]
+      ],
+      "phase10a": {
+        "objective": "physical_safety",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     },
     {
       "id": "VLA-021",
@@ -498,7 +642,16 @@
         "examples/execution_investigations.py",
         "tests/test_execution.py",
         "benchmarks/phase8_stabilization.json"
-      ]
+      ],
+      "phase10a": {
+        "objective": "physical_safety",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     },
     {
       "id": "VLA-023",
@@ -530,15 +683,33 @@
       "severity": "high",
       "subsystem": "perception and grounding",
       "original_result": "50/120 Phase 8 end-to-end trials returned unsupported_attribute across ten command families.",
-      "references": ["docs/execution_failure_analysis.md", "benchmarks/phase8_stabilization_baseline.json"],
+      "references": [
+        "docs/execution_failure_analysis.md",
+        "benchmarks/phase8_stabilization_baseline.json"
+      ],
       "verified_cause": "The classical source supplies no category and deterministic grounding requires evidence for a requested noun. Upright cubes have a specific geometry inference.",
       "suspected_cause": "Performance of alternate category sources varies across environments and requires a separately scored evaluation.",
       "planned_resolution_phase": "10",
       "investigation": "Compare genuine observed category evidence against the same command families and verify disambiguation.",
       "acceptance_criteria": "Report frozen-cohort category accuracy and preserve rejection for wrong and ambiguous identities.",
       "status": "open",
-      "attempted_fixes": ["Grouped the measured failures by command family and retained required category and identity checks."],
-      "verification_evidence": ["grounding/grounder.py", "grounding/scene_objects.py", "benchmarks/phase8_stabilization.json"]
+      "attempted_fixes": [
+        "Grouped the measured failures by command family and retained required category and identity checks."
+      ],
+      "verification_evidence": [
+        "grounding/grounder.py",
+        "grounding/scene_objects.py",
+        "benchmarks/phase8_stabilization.json"
+      ],
+      "phase10a": {
+        "objective": "grounding",
+        "evidence": [
+          "docs/dataset_cards/phase10a.md",
+          "benchmarks/phase10a.json"
+        ],
+        "evaluation_and_acceptance": "docs/training_plan.md",
+        "resolution": "Pending independent model or physical acceptance evidence"
+      }
     }
   ]
 }

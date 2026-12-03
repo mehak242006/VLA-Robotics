@@ -35,3 +35,4 @@ datasets/language/*
 !datasets/language/*.md
 !datasets/language/schema.json
 !datasets/language/seed_examples.jsonl
+!datasets/*.py

@@ -864,3 +864,7 @@ python -m examples.execution_stabilization slip --output outputs/execution/stabi
 ~~~
 
 The main remaining blockers are missing category observations, Household grasp coverage, package depth coverage and validated payload-held recovery. Multi-object orchestration should consume explicit unknown and hold states. [Failure analysis and reproduction](docs/execution_failure_analysis.md) · [Stabilization benchmark](benchmarks/phase8_stabilization.json) · [Known issues](docs/known_issues.md)
+
+## Phase 10A datasets
+
+The data preparation CLI generates calibrated synthetic RGB-D, imports bounded public detection and source-specific policy data, and collects fresh closed-loop Panda demonstrations. Reviewable language candidates, split protection, exports, and the offline validation workflow are documented in [dataset preparation](docs/dataset_preparation.md). [Measured results](benchmarks/phase10a.json) and [training plan](docs/training_plan.md).
