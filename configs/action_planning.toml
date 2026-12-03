@@ -1,0 +1,26 @@
+[grasp]
+max_uncertainty_m = 0.015
+noncube_finger_clearance_m = 0.009
+uncertainty_multiplier = 1.0
+finger_table_clearance_m = 0.004
+sphere_max_uncertainty_m = 0.012
+surface_edge_allowance_m = 0.004
+
+[validation]
+protected_clearance_m = 0.024
+obstacle_clearance_m = 0.005
+contact_penetration_m = 0.003
+self_penetration_m = 0.001
+table_penetration_m = 0.0007
+local_samples = 2
+max_local_joint_step_rad = 0.90
+depth_guard_height_m = 0.10
+max_destination_options = 2
+
+[ranking]
+contact = 0.35
+aperture = 0.18
+table = 0.12
+localization = 0.12
+joint_margin = 0.13
+nearby = 0.10

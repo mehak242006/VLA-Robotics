@@ -112,6 +112,14 @@ class GraspController:
         except ValueError as error:
             return GraspResult(False, "invalid_target", str(error))
 
+        return self.execute_grasp_plan(body_id,plan)
+
+    def execute_grasp_plan(self, body_id: int, plan: GraspPlan) -> GraspResult:
+        """Execute a supplied grasp-and-lift plan in an explicitly selected simulation."""
+        self._robot._require_active()
+        if type(body_id) is not int or body_id not in (*self._environment.block_ids.values(),
+                                                       *self._environment.asset_ids.values()):
+            return GraspResult(False,"invalid_target","Expected an active tabletop body ID")
         initial_z = self._body_position(body_id)[2]
         reference: Position | None = None
         held_seconds = 0.0

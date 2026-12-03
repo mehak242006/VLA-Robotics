@@ -46,6 +46,10 @@ def observed_objects(obs: Observation, table: Tabletop, scene_name: str, mode: s
                      neural=None, adapter=None, *, predictions=None, classifier=None):
     """Produce objects exclusively from camera pixels and algorithm outputs."""
     frame = obs.rgbd
+    if adapter is None and mode!="neural":
+        template = neural.config if neural is not None else neural_config("cpu",scene_name=="benchmark")
+        loc = RGBDLocalizer(replace(LocalizerConfig.from_toml(),tabletop_z_m=table.height_m))
+        adapter = NeuralRegionAdapter(template,loc)
     if scene_name=="benchmark" and mode!="depth-clip":
         if mode=="classical" or predictions is None:
             ds,es,surfaces = legacy_perception(frame,mode,neural,adapter)
@@ -64,10 +68,6 @@ def observed_objects(obs: Observation, table: Tabletop, scene_name: str, mode: s
         ds = tuple(classify_label(d) for d in source)
     if mode=="neural":
         return observe(frame,ds,(None,)*len(ds),obs.base,mode)
-    if adapter is None:
-        config = neural_config("cpu")
-        loc = RGBDLocalizer(replace(LocalizerConfig.from_toml(),tabletop_z_m=table.height_m))
-        adapter = NeuralRegionAdapter(config,loc)
     refined = adapter.refine(frame,ds)
     ds = tuple(o.detection for o in refined)
     estimates = tuple(o.localization for o in refined)

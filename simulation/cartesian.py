@@ -93,6 +93,27 @@ def _describe_errors(result: CartesianResult) -> str:
     return message
 
 
+def solve_loaded_ik(
+    body_id: int, link: int, client: int, dofs: tuple[int, ...], arm_slots: tuple[int, ...],
+    lower: tuple[float, ...], upper: tuple[float, ...], rest: tuple[float, ...],
+    target: Position, rotation: Quaternion | None, iterations: int, residual: float,
+) -> tuple[tuple[float, ...], CartesianResult, int]:
+    """Solve and measure FK in a caller-owned scratch model, enforcing hard limits."""
+    orientation_arg = () if rotation is None else (rotation,)
+    solution = bullet.calculateInverseKinematics(
+        body_id, link, target, *orientation_arg, lowerLimits=lower, upperLimits=upper,
+        jointRanges=tuple(hi-lo for lo,hi in zip(lower,upper)), restPoses=rest,
+        maxNumIterations=iterations, residualThreshold=residual, physicsClientId=client,
+    )
+    if len(solution) != len(dofs) or not all(math.isfinite(value) for value in solution):
+        raise InverseKinematicsError("IK returned an invalid set of joint values")
+    angles = tuple(min(upper[s],max(lower[s],solution[s])) for s in arm_slots)
+    limited = sum(not lower[s]-1e-7 <= solution[s] <= upper[s]+1e-7 for s in arm_slots)
+    for slot,value in zip(arm_slots,angles):
+        bullet.resetJointState(body_id,dofs[slot],value,physicsClientId=client)
+    return angles,_measure(_read_pose(body_id,link,client),target,rotation),limited
+
+
 class CartesianController:
     """Compute and execute Cartesian goals for one Panda scene."""
 
@@ -231,21 +252,10 @@ class CartesianController:
             )
             for joint, value in zip(self._dofs, current):
                 bullet.resetJointState(body_id, joint.index, value, physicsClientId=scratch)
-            orientation_arg = () if rotation is None else (rotation,)
-            solution = bullet.calculateInverseKinematics(
-                body_id, self.link_index, target, *orientation_arg,
-                lowerLimits=lower, upperLimits=upper,
-                jointRanges=tuple(hi - lo for lo, hi in zip(lower, upper)), restPoses=rest,
-                maxNumIterations=self._iterations, residualThreshold=self._residual,
-                physicsClientId=scratch,
+            angles,result,_ = solve_loaded_ik(
+                body_id,self.link_index,scratch,tuple(joint.index for joint in self._dofs),self._arm_slots,
+                lower,upper,rest,target,rotation,self._iterations,self._residual,
             )
-            if len(solution) != len(self._dofs) or not all(math.isfinite(value) for value in solution):
-                raise InverseKinematicsError("IK returned an invalid set of joint values")
-            # Bullet's null-space bounds are soft. Validate FK after enforcing hard limits.
-            angles = tuple(min(upper[slot], max(lower[slot], solution[slot])) for slot in self._arm_slots)
-            for joint, value in zip(self._robot.arm_joints, angles):
-                bullet.resetJointState(body_id, joint.index, value, physicsClientId=scratch)
-            result = _measure(_read_pose(body_id, self.link_index, scratch), target, rotation)
             if not self._within_tolerance(result):
                 raise InverseKinematicsError(
                     f"No accurate IK solution for {target}: {_describe_errors(result)}"

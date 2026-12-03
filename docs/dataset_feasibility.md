@@ -39,3 +39,9 @@ A LIBERO adapter can expose its fixed and wrist RGB and proprioception as source
 ### Phase 6C asset identities and evaluation
 
 The [Phase 6C asset manifest](../assets/phase6c_manifest.json) separates source scan identity and nominal simulation properties from observed category and geometry. Preserve the source object identifier and asset hashes when adapting public demonstrations. Assign all views, trajectories and texture derivatives of an asset to the same split. The YCB scans added here are simulation assets. Phase 10 remains the stage for demonstration ingestion and training.
+
+### Phase 7A planned actions
+
+The [planning schema](../planning/schema.py) reuses absolute Cartesian and gripper contracts. Each Cartesian action names the Franka Panda and the TCP reference, with a world XYZ position in metres and normalized XYZW orientation. Its optional seven-joint endpoint solution is in radians. Existing relative actions remain translation in metres and rotation-vector deltas in radians in the declared frame. Joint-space contracts retain explicit absolute, delta or velocity semantics. Gripper width denotes total symmetric aperture in metres. The plan carries force and per-finger speed limits and its source observation clock and timestamp.
+
+Waypoint durations and control frequency are assigned by future trajectory generation and playback, with separate observation timestamps retained. Checkpoint actions contain pending verification requirements. Public-dataset adapters must resolve the source controller, tool and embodiment before converting action labels. The Phase 7A object-to-TCP relationship is a planned grasp hypothesis and does not supply a verified mapping for CLIPort, LIBERO or Open X-Embodiment.

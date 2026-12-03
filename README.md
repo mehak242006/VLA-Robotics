@@ -659,3 +659,67 @@ Depth-CLIP with hybrid grounding correctly detected 14/18 ambiguity cases and bo
 On CPU with three Torch threads, YOLO initialization took 11.47 s, separate CLIP initialization took 3.09 s, and YOLO median forward-path latency was 337 ms per frame. The process working set was about 1.40 GiB with both models loaded. Median measured pipeline time for depth-CLIP plus hybrid grounding was 1.01 s. Reported times exclude asset loading, unrelated visualization and offline oracle checks.
 
 The direct warehouse run selected object-center world XYZ (0.0900, 0.0035, 0.6395) m for “Place the red object in the sorting region.” Phase 7A still needs verified gripper contact and orientation models, object-to-TCP transforms, IK and clearance validation through the approach, transport and release. The full regression suite passed 178 tests with four opt-in tests skipped. All four opt-in YOLO, CLIP and FLAN-T5 tests passed separately offline.
+
+## Phase 7A geometry-aware endpoint planning
+
+~~~text
+RGB-D -> observed geometry -> grounding -> validated object destination
+                  |                              |
+                  +-----> grasp hypotheses <----+
+                                  |
+                      scratch Panda IK and collisions
+                                  |
+                       action and checkpoint records
+                                  |
+                   Phase 7B trajectory validation
+~~~
+
+The planner consumes the Phase 6C observation and Phase 6B spatial result. Observation, task and scene identities are checked before using the result. The demonstration is planning-only. Motor-driven grasp experiments use a separate explicit command and isolated fixtures.
+
+### Frames, contacts and action semantics
+
+Robot-base +X is forward, +Y left and +Z up. Distances are metres and orientations are normalized XYZW quaternions. T_A_B maps coordinates in B into A. The installed Panda URDF places panda_grasptarget 0.105 m along hand +Z, with identity rotation. The planner verifies this transform against URDF forward kinematics. The TCP coincides with the Panda grasp-target link in this configuration. The fingers move along opposite hand Y axes. Each finger joint ranges from 0 to 0.04 m, giving a 0 to 0.08 m symmetric aperture. The collision mesh spans approximately 21.0 × 26.5 × 53.7 mm in its link frame. Its tip projects 7.25 mm beyond the grasp target. Planning preserves the existing 4 N per-finger effort and 0.08 m/s per-finger speed limits.
+
+Top-down cube and cuboid candidates sample opposing directions along the estimated axes. For cuboids, these are AABB-based face hypotheses and require confirmation of actual faces and yaw. Round candidates use opposing contacts along a supported central cross-section. The cylinder hypothesis samples a body band below any presumed neck or cap. Sphere candidates require a sufficiently certain radius. The scanned apple exceeded the aperture with clearance in the controlled run. The tested thin notebook lacked a supported edge approach above the table. The scanned mug and other irregular or partially observed geometries remain unsupported for this grasp model. Geometry scores are weighted heuristic contributions, with mandatory clearance, aperture and IK checks ahead of ranking.
+
+A candidate stores T_object_TCP computed from the estimated object frame and the proposed grasp TCP. The release TCP is generated from the desired object pose and the same transform, with an 8 mm release allowance above support. The resulting object frame predicts a held geometry for collision checks. It carries an explicit contact hypothesis and no verified attachment. Pick and lift stop at the retention checkpoint. Grasp stops after the initial grip checkpoint. Move and place require a validated object destination. A placement plan records open, pre-grasp, approach, close, verify-grasp, lift, verify-retention, transport endpoint, release approach, open, verify-release, retreat and verify-goal. Checkpoints are pending observations. Later steps require fresh scene observations, and multi-object scheduling is deferred.
+
+### Validation and boundaries
+
+The isolated DIRECT client loads real Panda collision meshes and shares the Cartesian controller's IK and hard-limit code. Each endpoint is checked by FK for position and angle residual. The planner samples short grasp, lift, release and retreat segments and screens local joint changes. The known fixed-flange collision overlap at the hand assembly is excluded from self-collision results. Checks use calibrated tabletop geometry, inflated obstacle and protected footprints, nominal contact geometry at the target, and raw observed depth near the tool and carried object. Unknown local depth gives a conditional plan. Before perception, a separate render of the calibrated robot at its measured joint state removes only pixels agreeing with model depth within 5 mm. Closer returns remain obstacles and previously occluded space remains unknown.
+
+Transport endpoints and local segments do not define an executable collision-free trajectory. Phase 7B needs path search and swept-volume validation, including start-to-pre-grasp and transport, protected clearance, uncertainties and whole-arm limits. Phase 8 is responsible for collecting verification observations and recovering from lost or shifted grasps.
+
+### Demonstration and benchmark
+
+~~~powershell
+python -m examples.action_planning_demo --environment benchmark --direct --seed 42
+python -m examples.action_planning_demo --environment warehouse --direct --seed 42 --command "Place the red object in the sorting region"
+python -m examples.action_planning_demo --environment benchmark --seed 42
+python -m examples.action_planning_demo --physical
+.\.venv-neural\Scripts\python.exe -m examples.action_planning_demo --direct --benchmark --with-neural
+~~~
+
+Select --mode classical, neural, hybrid or depth-clip. Grounding and language are independently configurable. --benchmark without --with-neural runs the isolated and classical camera/text pipelines. Outputs under outputs/action-planning include action_plan.json, grasp_plan.png, observed bounds, scene and spatial JSON, and the tabletop map. The grasp visualization indicates endpoint order, and the action JSON includes the candidate joint configurations and rejection evidence.
+
+The benchmark uses 168 instruction–scene pairs per setting across 24 layouts and 28 command families. A uses controlled fixture geometry and independently specified destinations. B uses authored descriptors with actual RGB-D observations. C parses raw commands. Classical, YOLO and Depth-CLIP are separate camera pipelines. An independent evaluator reloads actual fixture meshes in a separate simulation, audits commanded joint configurations and endpoint contacts, and checks object-to-TCP and release transforms. An independent reference-grasp search establishes a feasible subset using its own IK and contact checks. It provides no infeasibility certificate. Endpoint predictions are geometric results. The physical experiment separately reports measured grasp and retention. [Phase 7A per-trial benchmark](benchmarks/phase7a.json)
+
+The seed-42 cube demo selected TCP grasp XYZ (0.0276, 0.2250, 0.6300) m and TCP release XYZ (0.1785, -0.3132, 0.6380) m. The warehouse cylinder selected TCP grasp XYZ (-0.0478, 0.1667, 0.6505) m and TCP release XYZ (0.0640, 0.0035, 0.6585) m. Both commands produced planning results in DIRECT mode. The benchmark cube also produced a plan in the GUI.
+
+In the separate controlled physical experiment, 8 of 11 fixtures passed screening and were attempted. All eight secured the target and retained it during the configured 0.35 s hold. This included three cubes, two packages, two cylinders and one small procedural sphere. There were zero measured slips and zero unintended contacts above the 0.3 N monitoring threshold. The scanned apple failed aperture screening, the notebook failed thin-edge/table clearance screening, and the mug was unsupported. None of these trials attempted transport or placement. The complete default suite passed 192 tests with four opt-in tests skipped. All four opt-in pretrained tests passed separately offline.
+
+| Evaluation setting | Exact outcomes | Plan selected | Independently feasible solved | Invalid selected endpoints |
+| --- | ---: | ---: | ---: | ---: |
+| A controlled geometry | 127/168 | 85/168 | 85/101 | 0/85 |
+| B classical RGB-D, authored descriptors | 62/168 | 38/168 | 37/101 | 0/38 |
+| B Depth-CLIP, authored descriptors | 75/168 | 45/168 | 44/101 | 0/45 |
+| B YOLO-derived, authored descriptors | 18/168 | 0/168 | 0/101 | 0/0 |
+| C classical RGB-D, raw language | 56/168 | 38/168 | 37/101 | 0/38 |
+| C Depth-CLIP, raw language | 69/168 | 45/168 | 44/101 | 0/45 |
+| C YOLO-derived, raw language | 12/168 | 0/168 | 0/101 | 0/0 |
+
+Exact outcomes include correct unsupported and deferred cases. The isolated feasible-case rate was 84.2%, below the 90% milestone target. Fifteen of the 16 feasible misses came from household cases. The controlled planner selected 28/42 plans in Benchmark Lab, 36/42 in Warehouse, 18/42 in Office and 3/42 in Household. By geometry it selected 28 cube, 12 cuboid and 45 cylinder plans. No scored thin, scanned-apple or irregular target produced an accepted plan. It selected 27/72 familiar and 30/66 held-out instance plans, with different geometry and task distributions in those cohorts. YOLO produced no plan and was evaluated without a substitute detector.
+
+The isolated run generated 324 candidates over 126 cases. Aperture screening rejected 36 candidates. It passed 2,401/2,404 endpoint and local-sample IK checks. Mean FK residuals were 0.719 mm and 0.00024 rad, including evaluated failed fits. Collision checks rejected 118 endpoint or local-sample attempts. Independent tests passed ordering and transform consistency on all 85 selected controlled plans and protection on all ten selected controlled protected-object plans. All six dynamic dependencies retained their fresh-observation requirements. Across all seven settings the independent oracle rejected zero of 251 selected plans. All failed trials have categories.
+
+The CPU benchmark was run in four independent environment partitions. Isolated median planner time was 217 ms, with median IK and collision-check timings of 75 ms and 23 ms per case. Reading the final working sets gave approximately 0.96–1.25 GiB per process, including the neural models and evaluator. These are concurrent-process measurements. [Machine-readable outcomes](benchmarks/phase7a.json)

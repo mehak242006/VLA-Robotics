@@ -99,7 +99,10 @@ def resident_mib():
         values.cb = ctypes.sizeof(values)
         process = ctypes.windll.kernel32.GetCurrentProcess
         process.restype = wintypes.HANDLE
-        ok = ctypes.windll.psapi.GetProcessMemoryInfo(process(),ctypes.byref(values),values.cb)
+        get_memory = ctypes.windll.psapi.GetProcessMemoryInfo
+        get_memory.argtypes = (wintypes.HANDLE,ctypes.POINTER(Counters),wintypes.DWORD)
+        get_memory.restype = wintypes.BOOL
+        ok = get_memory(process(),ctypes.byref(values),values.cb)
         return values.WorkingSetSize/2**20 if ok else None
 
 
