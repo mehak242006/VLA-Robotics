@@ -37,6 +37,8 @@ class Detection:
     mask_source: str | None = None
     color_fraction: float | None = None
     text_prompt: str | None = None
+    model_version: str | None = None
+    inference_ms: float | None = None
 
     def record(self) -> dict:
         """Return the scalar and geometry fields for JSON export."""
@@ -49,6 +51,8 @@ class Detection:
                 confidence=self.confidence, mask_source=self.mask_source,
                 color_fraction=self.color_fraction, text_prompt=self.text_prompt,
             )
+        if self.model_version is not None:
+            record.update(model_version=self.model_version, inference_ms=self.inference_ms)
         return record
 
 

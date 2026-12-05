@@ -868,3 +868,7 @@ The main remaining blockers are missing category observations, Household grasp c
 ## Phase 10A datasets
 
 The data preparation CLI generates calibrated synthetic RGB-D, imports bounded public detection and source-specific policy data, and collects fresh closed-loop Panda demonstrations. Reviewable language candidates, split protection, exports, and the offline validation workflow are documented in [dataset preparation](docs/dataset_preparation.md). [Measured results](benchmarks/phase10a.json) and [training plan](docs/training_plan.md).
+
+## Phase 10B.1 detector checkpoint
+
+The first supervised detector experiment is a manually executed, synthetic-only YOLO11n pilot. Compare the frozen validation results against classical, YOLO-World, and compatible COCO-pretrained labels before selecting a model. Keep the original Open Images subset evaluation-only. Trained model weights are required to exercise the opt-in runtime route. [GPU notebooks, package and evaluation commands](docs/detection_training.md)

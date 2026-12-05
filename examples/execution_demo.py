@@ -14,8 +14,11 @@ from grounding.semantic_matcher import ClipMatcher
 from simulation.environments import create_environment,list_environments
 
 
-def load_backends(mode,grounding,language,device,environment=None):
+def load_backends(mode,grounding,language,device,environment=None,*,supervised_weights=None,trust_checkpoint=False):
     neural=NeuralDetector(neural_config(device,environment=="benchmark")) if mode in {"neural","hybrid"} else None
+    if mode=="supervised_yolo":
+        from perception.supervised_detector import SupervisedDetector
+        neural=SupervisedDetector(supervised_weights,device=device,trusted=trust_checkpoint)
     clip=ClipMatcher(device) if mode=="depth-clip" or grounding!="deterministic" else None
     parser=None
     if language=="transformer":
@@ -31,7 +34,9 @@ def main():
     parser.add_argument("--direct",action="store_true")
     parser.add_argument("--seed",type=int,default=42)
     parser.add_argument("--command")
-    parser.add_argument("--mode",choices=("classical","neural","hybrid","depth-clip"),default="classical")
+    parser.add_argument("--mode",choices=("classical","neural","hybrid","depth-clip","supervised_yolo"),default="classical")
+    parser.add_argument("--supervised-weights",type=Path)
+    parser.add_argument("--trust-checkpoint",action="store_true")
     parser.add_argument("--grounding",choices=("deterministic","semantic","hybrid"),default="deterministic")
     parser.add_argument("--language",choices=("baseline","transformer"),default="baseline")
     parser.add_argument("--device",choices=("cpu","cuda","auto"),default="cpu")
@@ -49,7 +54,8 @@ def main():
     command=args.command or ("Pick up the red cube" if args.failure_demo else None)
     stop=Event()
     try:
-        detector,clip,language=load_backends(args.mode,args.grounding,args.language,args.device,args.environment)
+        detector,clip,language=load_backends(args.mode,args.grounding,args.language,args.device,args.environment,
+                                          supervised_weights=args.supervised_weights,trust_checkpoint=args.trust_checkpoint)
     except (ImportError,FileNotFoundError,RuntimeError,ValueError) as exc:
         result=Result("backend-initialization",command or "",args.environment,args.seed,
                       dict(language=args.language,perception=args.mode,grounding=args.grounding,device=args.device),

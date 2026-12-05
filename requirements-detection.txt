@@ -1,0 +1,2 @@
+# Use the cloud runtime's matching PyTorch and TorchVision GPU wheels.
+ultralytics==8.3.232

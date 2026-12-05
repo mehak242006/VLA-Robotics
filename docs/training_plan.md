@@ -17,3 +17,7 @@ Phase 10A execution ends at data preparation and frozen offline baselines. Estab
 - **Error analysis coverage** is categorized failed runs divided by all failed runs. Unknown may be recorded as unresolved only with its stage and supporting evidence.
 
 Project targets are 80–85% TSR, at least 90% GCA, at least 85% command interpretation accuracy, at least 80% TCR, and 100% error-analysis coverage. They remain future acceptance criteria.
+
+## Phase 10B.1 readiness gate
+
+Run the five-epoch GPU pilot before authorizing the full detector schedule. Use synthetic validation for model selection. Review the loaded class indexes, measured VRAM, retained checkpoint and validation outputs before full training. Release synthetic test results after selecting the final model and report public conditional-class coverage separately. [Detection training and license notes](detection_training.md)

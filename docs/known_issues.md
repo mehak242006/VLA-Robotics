@@ -304,3 +304,7 @@ Historical metrics retain their original denominators. Verified causes and hypot
 | VLA-013, VLA-014, VLA-015, VLA-017, VLA-020, VLA-022 | Irregular geometry and thin-object observations, depth validity, and recorded runtime failures. | Preserve rejection for unverified grasp/contact geometry and unknown swept occupancy. Dataset coverage does not authorize a grasp or complete a collision model. |
 
 [Phase 10A cohort cards](dataset_cards/phase10a.md) and [training acceptance protocol](training_plan.md).
+
+## Phase 10B.1 detector readiness
+
+VLA-001, VLA-007 and VLA-024 now have a seven-class YOLO export, frozen validation definitions, and an opt-in model route. Project precision, recall, and mAP acceptance depend on an actual checkpoint and the held-out synthetic test. VLA-009, VLA-012 and VLA-022 still require observed depth, uncertainty-aware localization, and independent runtime checks. [Detection training and acceptance](detection_training.md)

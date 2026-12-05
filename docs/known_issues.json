@@ -29,6 +29,11 @@
         ],
         "evaluation_and_acceptance": "docs/training_plan.md",
         "resolution": "Pending independent model or physical acceptance evidence"
+      },
+      "phase10b1": {
+        "see": "docs/detection_training.md",
+        "evidence": "benchmarks/phase10b1.json",
+        "status": "GPU training and independent evaluation pending"
       }
     },
     {
@@ -207,6 +212,11 @@
         ],
         "evaluation_and_acceptance": "docs/training_plan.md",
         "resolution": "Pending independent model or physical acceptance evidence"
+      },
+      "phase10b1": {
+        "see": "docs/detection_training.md",
+        "evidence": "benchmarks/phase10b1.json",
+        "status": "GPU training and independent evaluation pending"
       }
     },
     {
@@ -267,6 +277,11 @@
         ],
         "evaluation_and_acceptance": "docs/training_plan.md",
         "resolution": "Pending independent model or physical acceptance evidence"
+      },
+      "phase10b1": {
+        "see": "docs/detection_training.md",
+        "evidence": "benchmarks/phase10b1.json",
+        "status": "GPU training and independent evaluation pending"
       }
     },
     {
@@ -356,6 +371,11 @@
         ],
         "evaluation_and_acceptance": "docs/training_plan.md",
         "resolution": "Pending independent model or physical acceptance evidence"
+      },
+      "phase10b1": {
+        "see": "docs/detection_training.md",
+        "evidence": "benchmarks/phase10b1.json",
+        "status": "GPU training and independent evaluation pending"
       }
     },
     {
@@ -651,6 +671,11 @@
         ],
         "evaluation_and_acceptance": "docs/training_plan.md",
         "resolution": "Pending independent model or physical acceptance evidence"
+      },
+      "phase10b1": {
+        "see": "docs/detection_training.md",
+        "evidence": "benchmarks/phase10b1.json",
+        "status": "GPU training and independent evaluation pending"
       }
     },
     {
@@ -709,6 +734,11 @@
         ],
         "evaluation_and_acceptance": "docs/training_plan.md",
         "resolution": "Pending independent model or physical acceptance evidence"
+      },
+      "phase10b1": {
+        "see": "docs/detection_training.md",
+        "evidence": "benchmarks/phase10b1.json",
+        "status": "GPU training and independent evaluation pending"
       }
     }
   ]

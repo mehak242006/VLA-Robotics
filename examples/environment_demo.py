@@ -48,11 +48,13 @@ def observed_objects(obs: Observation, table: Tabletop, scene_name: str, mode: s
                      neural=None, adapter=None, *, predictions=None, classifier=None):
     """Produce objects exclusively from camera pixels and algorithm outputs."""
     frame = obs.rgbd
+    if mode=="supervised_yolo" and neural is None and predictions is None:
+        raise ValueError("Supervised detector is required")
     if adapter is None and mode!="neural":
-        template = neural.config if neural is not None else neural_config("cpu",scene_name=="benchmark")
+        template = neural.config if neural is not None and mode!="supervised_yolo" else neural_config("cpu",scene_name=="benchmark")
         loc = RGBDLocalizer(replace(LocalizerConfig.from_toml(),tabletop_z_m=table.height_m))
         adapter = NeuralRegionAdapter(template,loc)
-    if scene_name=="benchmark" and mode!="depth-clip":
+    if scene_name=="benchmark" and mode not in {"depth-clip","supervised_yolo"}:
         if mode=="classical" or predictions is None:
             ds,es,surfaces = legacy_perception(frame,mode,neural,adapter)
         elif mode=="neural":
@@ -85,7 +87,8 @@ def observed_objects(obs: Observation, table: Tabletop, scene_name: str, mode: s
             category = SEMANTIC_LABELS.get(name,name) if similarity>=.22 and similarity-runner_up>=.008 else "unknown"
             labeled.append(replace(obj.detection,object_class=category,text_prompt=name))
         ds = tuple(labeled)
-    shapes = tuple(None if estimate and estimate.success else estimate_shape(frame,d,table.height_m)
+    shapes = tuple(None if estimate and estimate.success or mode=="supervised_yolo" and d.mask is None
+                   else estimate_shape(frame,d,table.height_m)
                    for estimate,d in zip(estimates,ds))
     return observe(frame,ds,estimates,obs.base,mode,shapes=shapes)
 
@@ -133,7 +136,9 @@ def main() -> None:
     parser.add_argument("--direct",action="store_true")
     parser.add_argument("--list",action="store_true",help="List environment identifiers")
     parser.add_argument("--command")
-    parser.add_argument("--mode",choices=("classical","neural","hybrid","depth-clip"),default="classical")
+    parser.add_argument("--mode",choices=("classical","neural","hybrid","depth-clip","supervised_yolo"),default="classical")
+    parser.add_argument("--supervised-weights",type=Path)
+    parser.add_argument("--trust-checkpoint",action="store_true")
     parser.add_argument("--grounding",choices=("deterministic","semantic","hybrid"),default="deterministic")
     parser.add_argument("--language",choices=("baseline","transformer"),default="baseline")
     parser.add_argument("--device",choices=("cpu","cuda","auto"),default="cpu")
@@ -150,6 +155,9 @@ def main() -> None:
     start = perf_counter_ns()
     config = neural_config(opt.device,opt.environment=="benchmark")
     neural = NeuralDetector(config) if opt.mode in {"neural","hybrid"} else None
+    if opt.mode=="supervised_yolo":
+        from perception.supervised_detector import SupervisedDetector
+        neural=SupervisedDetector(opt.supervised_weights,device=opt.device,trusted=opt.trust_checkpoint)
     matcher = ClipMatcher(opt.device) if opt.grounding!="deterministic" or opt.mode=="depth-clip" else None
     parser_backend = BaselineDecomposer()
     if opt.language=="transformer":

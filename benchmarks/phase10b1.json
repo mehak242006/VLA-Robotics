@@ -1,0 +1,1329 @@
+{
+  "phase": "10B.1",
+  "training_executed": false,
+  "model": {
+    "architecture": "yolo11n",
+    "taxonomy_version": "vla-detection-v1",
+    "dataset_version": "phase10b1-synthetic-v1",
+    "names": [
+      "apple",
+      "bottle",
+      "container",
+      "cube",
+      "mug",
+      "notebook",
+      "package"
+    ],
+    "seed": 10401,
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 2,
+    "patience": 10,
+    "optimizer": "AdamW",
+    "amp": true,
+    "save_period": 5,
+    "checkpoint_url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt",
+    "checkpoint_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "profiles": {
+      "pilot": 5,
+      "full": 50
+    },
+    "augmentation": {
+      "hsv_h": 0.0,
+      "hsv_s": 0.12,
+      "hsv_v": 0.25,
+      "degrees": 4.0,
+      "translate": 0.08,
+      "scale": 0.2,
+      "fliplr": 0.0,
+      "flipud": 0.0,
+      "mosaic": 0.0,
+      "mixup": 0.0,
+      "copy_paste": 0.0,
+      "perspective": 0.0
+    }
+  },
+  "package": {
+    "counts": {
+      "train/cube": 1296,
+      "train": 1356,
+      "test/cube": 384,
+      "test": 333,
+      "val/cube": 324,
+      "val": 315,
+      "val/apple": 60,
+      "val/bottle": 210,
+      "val/mug": 144,
+      "train/apple": 345,
+      "train/bottle": 1035,
+      "train/mug": 687,
+      "test/apple": 96,
+      "test/bottle": 258,
+      "test/mug": 171,
+      "test/container": 141,
+      "test/package": 132,
+      "train/container": 687,
+      "train/package": 690,
+      "val/container": 174,
+      "val/package": 180,
+      "train/notebook": 684,
+      "val/notebook": 168,
+      "test/notebook": 150
+    },
+    "archive_bytes": 32481127,
+    "extracted_bytes": 46849898,
+    "sha256": "b2c0cbb6a330ad76aa37c37b338b84ba6dbe71c6759b2bbf6effd2da501d8b5c"
+  },
+  "verified_members": 4025,
+  "synthetic_audit": {
+    "images": 2004,
+    "layouts": 668,
+    "visible_box_count": 8016,
+    "class_counts": {
+      "cube": 2004,
+      "apple": 501,
+      "bottle": 1503,
+      "mug": 1002,
+      "container": 1002,
+      "package": 1002,
+      "notebook": 1002
+    },
+    "small_native_pixel_boxes": 8015,
+    "images_with_bbox_overlap": 0,
+    "train_test_asset_identity_overlap": [
+      "benchmark/blue",
+      "benchmark/green",
+      "benchmark/red",
+      "benchmark/yellow",
+      "household/apple_red",
+      "household/bottle_blue",
+      "household/bottle_yellow",
+      "household/mug_red",
+      "office/container_yellow",
+      "office/mug_ycb",
+      "office/notebook_blue",
+      "office/notebook_green",
+      "warehouse/bottle_green",
+      "warehouse/container_red",
+      "warehouse/package_blue",
+      "warehouse/package_cardboard"
+    ],
+    "true_occlusion_fraction_available": false
+  },
+  "public": {
+    "training_images": 0,
+    "official_validation_images": 445,
+    "metadata_head_bytes": [
+      2258447590,
+      376764810,
+      638407721
+    ],
+    "validation_sha256": "c885fe7b011140b013137c1e7e1e409108c8d9cca427e8a9eedb404eadb5bc84",
+    "mixed_training_available": false
+  },
+  "loader": {
+    "shape": [
+      4,
+      3,
+      320,
+      320
+    ],
+    "label_count": 16,
+    "classes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "trained_steps": 0,
+    "train_case_ids": [
+      "benchmark-100000-0",
+      "household-110001-0",
+      "warehouse-120001-0",
+      "office-130000-0"
+    ]
+  },
+  "baselines": {
+    "classical": {
+      "images": 16,
+      "precision": 0.873015873015873,
+      "recall": 0.859375,
+      "f1": 0.8661417322834646,
+      "map50": 0.7976330022164779,
+      "map50_95": 0.6049110642533199,
+      "tp": 55,
+      "fp": 8,
+      "fn": 9,
+      "per_class": {
+        "foreground": {
+          "ground_truth": 64,
+          "tp": 55,
+          "fp": 8,
+          "fn": 9,
+          "recall": 0.859375,
+          "ap50": 0.7976330022164779,
+          "ap50_95": 0.6049110642533199
+        }
+      },
+      "confusion": {
+        "foreground/foreground": 55,
+        "foreground/background": 9,
+        "background/foreground": 8
+      },
+      "mean_matched_iou": 0.9160655234311298,
+      "calibration_bins": [
+        {
+          "bin": 9,
+          "count": 63,
+          "confidence": 1.0,
+          "empirical_match_fraction": 0.873015873015873
+        }
+      ],
+      "ece": 0.12698412698412698,
+      "backend": "classical",
+      "class_coverage": [
+        "foreground"
+      ],
+      "split": "val",
+      "public_positive_class_cohort_only": false,
+      "cohorts": {
+        "benchmark": {
+          "images": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "map50": 1.0,
+          "map50_95": 0.9747194719471948,
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "per_class": {
+            "foreground": {
+              "ground_truth": 16,
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "recall": 1.0,
+              "ap50": 1.0,
+              "ap50_95": 0.9747194719471948
+            }
+          },
+          "confusion": {
+            "foreground/foreground": 16
+          },
+          "mean_matched_iou": 0.9834280303030303,
+          "calibration_bins": [
+            {
+              "bin": 9,
+              "count": 16,
+              "confidence": 1.0,
+              "empirical_match_fraction": 1.0
+            }
+          ],
+          "ece": 0.0
+        },
+        "household": {
+          "images": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "map50": 1.0,
+          "map50_95": 0.5410939308216536,
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "per_class": {
+            "foreground": {
+              "ground_truth": 16,
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "recall": 1.0,
+              "ap50": 1.0,
+              "ap50_95": 0.5410939308216536
+            }
+          },
+          "confusion": {
+            "foreground/foreground": 16
+          },
+          "mean_matched_iou": 0.827112344140208,
+          "calibration_bins": [
+            {
+              "bin": 9,
+              "count": 16,
+              "confidence": 1.0,
+              "empirical_match_fraction": 1.0
+            }
+          ],
+          "ece": 0.0
+        },
+        "office": {
+          "images": 4,
+          "precision": 0.631578947368421,
+          "recall": 0.75,
+          "f1": 0.6857142857142857,
+          "map50": 0.5587126851782923,
+          "map50_95": 0.5355245167373881,
+          "tp": 12,
+          "fp": 7,
+          "fn": 4,
+          "per_class": {
+            "foreground": {
+              "ground_truth": 16,
+              "tp": 12,
+              "fp": 7,
+              "fn": 4,
+              "recall": 0.75,
+              "ap50": 0.5587126851782923,
+              "ap50_95": 0.5355245167373881
+            }
+          },
+          "confusion": {
+            "foreground/foreground": 12,
+            "background/foreground": 7,
+            "foreground/background": 4
+          },
+          "mean_matched_iou": 0.9793052707526392,
+          "calibration_bins": [
+            {
+              "bin": 9,
+              "count": 19,
+              "confidence": 1.0,
+              "empirical_match_fraction": 0.631578947368421
+            }
+          ],
+          "ece": 0.368421052631579
+        },
+        "warehouse": {
+          "images": 4,
+          "precision": 0.9166666666666666,
+          "recall": 0.6875,
+          "f1": 0.7857142857142857,
+          "map50": 0.6782178217821783,
+          "map50_95": 0.46611975483262624,
+          "tp": 11,
+          "fp": 1,
+          "fn": 5,
+          "per_class": {
+            "foreground": {
+              "ground_truth": 16,
+              "tp": 11,
+              "fp": 1,
+              "fn": 5,
+              "recall": 0.6875,
+              "ap50": 0.6782178217821783,
+              "ap50_95": 0.46611975483262624
+            }
+          },
+          "confusion": {
+            "foreground/foreground": 11,
+            "foreground/background": 5,
+            "background/foreground": 1
+          },
+          "mean_matched_iou": 0.8784813225989697,
+          "calibration_bins": [
+            {
+              "bin": 9,
+              "count": 12,
+              "confidence": 1.0,
+              "empirical_match_fraction": 0.9166666666666666
+            }
+          ],
+          "ece": 0.08333333333333337
+        },
+        "small_native_pixels": {
+          "images": 16,
+          "precision": 0.873015873015873,
+          "recall": 0.859375,
+          "f1": 0.8661417322834646,
+          "map50": 0.7976330022164779,
+          "map50_95": 0.6049110642533199,
+          "tp": 55,
+          "fp": 8,
+          "fn": 9,
+          "per_class": {
+            "foreground": {
+              "ground_truth": 64,
+              "tp": 55,
+              "fp": 8,
+              "fn": 9,
+              "recall": 0.859375,
+              "ap50": 0.7976330022164779,
+              "ap50_95": 0.6049110642533199
+            }
+          },
+          "confusion": {
+            "foreground/foreground": 55,
+            "foreground/background": 9,
+            "background/foreground": 8
+          },
+          "mean_matched_iou": 0.9160655234311298,
+          "calibration_bins": [
+            {
+              "bin": 9,
+              "count": 63,
+              "confidence": 1.0,
+              "empirical_match_fraction": 0.873015873015873
+            }
+          ],
+          "ece": 0.12698412698412698
+        }
+      },
+      "sample_ids": [
+        "benchmark-100003-0",
+        "household-110000-0",
+        "warehouse-120003-0",
+        "office-130001-0",
+        "benchmark-100003-1",
+        "household-110000-1",
+        "warehouse-120003-1",
+        "office-130001-1",
+        "benchmark-100003-2",
+        "household-110000-2",
+        "warehouse-120003-2",
+        "office-130001-2",
+        "benchmark-100010-0",
+        "household-110008-0",
+        "warehouse-120007-0",
+        "office-130009-0"
+      ],
+      "summary_latency_ms": {
+        "mean": 4.973881230398547,
+        "p95": 14.885349955875427
+      },
+      "rss_bytes": null,
+      "peak_rss_bytes": null
+    },
+    "world": {
+      "images": 16,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "map50": 0.0,
+      "map50_95": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 64,
+      "per_class": {
+        "apple": {
+          "ground_truth": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "recall": 0.0,
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        },
+        "bottle": {
+          "ground_truth": 12,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "recall": 0.0,
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        },
+        "container": {
+          "ground_truth": 8,
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "recall": 0.0,
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        },
+        "cube": {
+          "ground_truth": 16,
+          "tp": 0,
+          "fp": 0,
+          "fn": 16,
+          "recall": 0.0,
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        },
+        "mug": {
+          "ground_truth": 8,
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "recall": 0.0,
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        },
+        "notebook": {
+          "ground_truth": 8,
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "recall": 0.0,
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        },
+        "package": {
+          "ground_truth": 8,
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "recall": 0.0,
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        }
+      },
+      "confusion": {
+        "cube/background": 16,
+        "apple/background": 4,
+        "bottle/background": 12,
+        "mug/background": 8,
+        "container/background": 8,
+        "package/background": 8,
+        "notebook/background": 8
+      },
+      "mean_matched_iou": null,
+      "calibration_bins": [],
+      "ece": null,
+      "backend": "world",
+      "class_coverage": [
+        "apple",
+        "bottle",
+        "container",
+        "cube",
+        "mug",
+        "notebook",
+        "package"
+      ],
+      "split": "val",
+      "public_positive_class_cohort_only": false,
+      "cohorts": {
+        "benchmark": {
+          "images": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "map50": 0.0,
+          "map50_95": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 16,
+          "per_class": {
+            "cube": {
+              "ground_truth": 16,
+              "tp": 0,
+              "fp": 0,
+              "fn": 16,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            }
+          },
+          "confusion": {
+            "cube/background": 16
+          },
+          "mean_matched_iou": null,
+          "calibration_bins": [],
+          "ece": null
+        },
+        "household": {
+          "images": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "map50": 0.0,
+          "map50_95": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 16,
+          "per_class": {
+            "apple": {
+              "ground_truth": 4,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            },
+            "bottle": {
+              "ground_truth": 8,
+              "tp": 0,
+              "fp": 0,
+              "fn": 8,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            },
+            "mug": {
+              "ground_truth": 4,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            }
+          },
+          "confusion": {
+            "apple/background": 4,
+            "bottle/background": 8,
+            "mug/background": 4
+          },
+          "mean_matched_iou": null,
+          "calibration_bins": [],
+          "ece": null
+        },
+        "office": {
+          "images": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "map50": 0.0,
+          "map50_95": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 16,
+          "per_class": {
+            "container": {
+              "ground_truth": 4,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            },
+            "mug": {
+              "ground_truth": 4,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            },
+            "notebook": {
+              "ground_truth": 8,
+              "tp": 0,
+              "fp": 0,
+              "fn": 8,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            }
+          },
+          "confusion": {
+            "container/background": 4,
+            "mug/background": 4,
+            "notebook/background": 8
+          },
+          "mean_matched_iou": null,
+          "calibration_bins": [],
+          "ece": null
+        },
+        "warehouse": {
+          "images": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "map50": 0.0,
+          "map50_95": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 16,
+          "per_class": {
+            "bottle": {
+              "ground_truth": 4,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            },
+            "container": {
+              "ground_truth": 4,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            },
+            "package": {
+              "ground_truth": 8,
+              "tp": 0,
+              "fp": 0,
+              "fn": 8,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            }
+          },
+          "confusion": {
+            "bottle/background": 4,
+            "container/background": 4,
+            "package/background": 8
+          },
+          "mean_matched_iou": null,
+          "calibration_bins": [],
+          "ece": null
+        },
+        "small_native_pixels": {
+          "images": 16,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "map50": 0.0,
+          "map50_95": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 64,
+          "per_class": {
+            "apple": {
+              "ground_truth": 4,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            },
+            "bottle": {
+              "ground_truth": 12,
+              "tp": 0,
+              "fp": 0,
+              "fn": 12,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            },
+            "container": {
+              "ground_truth": 8,
+              "tp": 0,
+              "fp": 0,
+              "fn": 8,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            },
+            "cube": {
+              "ground_truth": 16,
+              "tp": 0,
+              "fp": 0,
+              "fn": 16,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            },
+            "mug": {
+              "ground_truth": 8,
+              "tp": 0,
+              "fp": 0,
+              "fn": 8,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            },
+            "notebook": {
+              "ground_truth": 8,
+              "tp": 0,
+              "fp": 0,
+              "fn": 8,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            },
+            "package": {
+              "ground_truth": 8,
+              "tp": 0,
+              "fp": 0,
+              "fn": 8,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            }
+          },
+          "confusion": {
+            "cube/background": 16,
+            "apple/background": 4,
+            "bottle/background": 12,
+            "mug/background": 8,
+            "container/background": 8,
+            "package/background": 8,
+            "notebook/background": 8
+          },
+          "mean_matched_iou": null,
+          "calibration_bins": [],
+          "ece": null
+        }
+      },
+      "sample_ids": [
+        "benchmark-100003-0",
+        "household-110000-0",
+        "warehouse-120003-0",
+        "office-130001-0",
+        "benchmark-100003-1",
+        "household-110000-1",
+        "warehouse-120003-1",
+        "office-130001-1",
+        "benchmark-100003-2",
+        "household-110000-2",
+        "warehouse-120003-2",
+        "office-130001-2",
+        "benchmark-100010-0",
+        "household-110008-0",
+        "warehouse-120007-0",
+        "office-130009-0"
+      ],
+      "summary_latency_ms": {
+        "mean": 406.8161312461598,
+        "p95": 500.47557507059537
+      },
+      "rss_bytes": 1141612544,
+      "peak_rss_bytes": 1810141184
+    },
+    "pretrained": {
+      "images": 16,
+      "precision": 1.0,
+      "recall": 0.0625,
+      "f1": 0.11764705882352941,
+      "map50": 0.31435643564356436,
+      "map50_95": 0.29579207920792083,
+      "tp": 1,
+      "fp": 0,
+      "fn": 15,
+      "per_class": {
+        "apple": {
+          "ground_truth": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 3,
+          "recall": 0.25,
+          "ap50": 0.6287128712871287,
+          "ap50_95": 0.5915841584158417
+        },
+        "bottle": {
+          "ground_truth": 12,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "recall": 0.0,
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        }
+      },
+      "confusion": {
+        "apple/background": 3,
+        "bottle/background": 12,
+        "apple/apple": 1
+      },
+      "mean_matched_iou": 0.9515515199542617,
+      "calibration_bins": [
+        {
+          "bin": 0,
+          "count": 6,
+          "confidence": 0.0484984510888656,
+          "empirical_match_fraction": 0.16666666666666666
+        },
+        {
+          "bin": 1,
+          "count": 1,
+          "confidence": 0.19256950914859772,
+          "empirical_match_fraction": 1.0
+        },
+        {
+          "bin": 2,
+          "count": 1,
+          "confidence": 0.23221266269683838,
+          "empirical_match_fraction": 0.0
+        },
+        {
+          "bin": 3,
+          "count": 1,
+          "confidence": 0.3240220844745636,
+          "empirical_match_fraction": 1.0
+        }
+      ],
+      "ece": 0.2694033736156093,
+      "backend": "pretrained",
+      "class_coverage": [
+        "apple",
+        "bottle"
+      ],
+      "split": "val",
+      "public_positive_class_cohort_only": false,
+      "cohorts": {
+        "benchmark": {
+          "images": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "map50": null,
+          "map50_95": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "per_class": {},
+          "confusion": {},
+          "mean_matched_iou": null,
+          "calibration_bins": [],
+          "ece": null
+        },
+        "household": {
+          "images": 4,
+          "precision": 1.0,
+          "recall": 0.08333333333333333,
+          "f1": 0.15384615384615385,
+          "map50": 0.37623762376237624,
+          "map50_95": 0.35148514851485146,
+          "tp": 1,
+          "fp": 0,
+          "fn": 11,
+          "per_class": {
+            "apple": {
+              "ground_truth": 4,
+              "tp": 1,
+              "fp": 0,
+              "fn": 3,
+              "recall": 0.25,
+              "ap50": 0.7524752475247525,
+              "ap50_95": 0.7029702970297029
+            },
+            "bottle": {
+              "ground_truth": 8,
+              "tp": 0,
+              "fp": 0,
+              "fn": 8,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            }
+          },
+          "confusion": {
+            "apple/background": 3,
+            "bottle/background": 8,
+            "apple/apple": 1
+          },
+          "mean_matched_iou": 0.9515515199542617,
+          "calibration_bins": [
+            {
+              "bin": 0,
+              "count": 3,
+              "confidence": 0.062272160003582634,
+              "empirical_match_fraction": 0.3333333333333333
+            },
+            {
+              "bin": 1,
+              "count": 1,
+              "confidence": 0.19256950914859772,
+              "empirical_match_fraction": 1.0
+            },
+            {
+              "bin": 3,
+              "count": 1,
+              "confidence": 0.3240220844745636,
+              "empirical_match_fraction": 1.0
+            }
+          ],
+          "ece": 0.45931838527321817
+        },
+        "office": {
+          "images": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "map50": null,
+          "map50_95": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "per_class": {},
+          "confusion": {},
+          "mean_matched_iou": null,
+          "calibration_bins": [],
+          "ece": null
+        },
+        "warehouse": {
+          "images": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "map50": 0.0,
+          "map50_95": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "per_class": {
+            "bottle": {
+              "ground_truth": 4,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            }
+          },
+          "confusion": {
+            "bottle/background": 4
+          },
+          "mean_matched_iou": null,
+          "calibration_bins": [],
+          "ece": null
+        },
+        "small_native_pixels": {
+          "images": 16,
+          "precision": 1.0,
+          "recall": 0.0625,
+          "f1": 0.11764705882352941,
+          "map50": 0.31435643564356436,
+          "map50_95": 0.29579207920792083,
+          "tp": 1,
+          "fp": 0,
+          "fn": 15,
+          "per_class": {
+            "apple": {
+              "ground_truth": 4,
+              "tp": 1,
+              "fp": 0,
+              "fn": 3,
+              "recall": 0.25,
+              "ap50": 0.6287128712871287,
+              "ap50_95": 0.5915841584158417
+            },
+            "bottle": {
+              "ground_truth": 12,
+              "tp": 0,
+              "fp": 0,
+              "fn": 12,
+              "recall": 0.0,
+              "ap50": 0.0,
+              "ap50_95": 0.0
+            }
+          },
+          "confusion": {
+            "apple/background": 3,
+            "bottle/background": 12,
+            "apple/apple": 1
+          },
+          "mean_matched_iou": 0.9515515199542617,
+          "calibration_bins": [
+            {
+              "bin": 0,
+              "count": 6,
+              "confidence": 0.0484984510888656,
+              "empirical_match_fraction": 0.16666666666666666
+            },
+            {
+              "bin": 1,
+              "count": 1,
+              "confidence": 0.19256950914859772,
+              "empirical_match_fraction": 1.0
+            },
+            {
+              "bin": 2,
+              "count": 1,
+              "confidence": 0.23221266269683838,
+              "empirical_match_fraction": 0.0
+            },
+            {
+              "bin": 3,
+              "count": 1,
+              "confidence": 0.3240220844745636,
+              "empirical_match_fraction": 1.0
+            }
+          ],
+          "ece": 0.2694033736156093
+        }
+      },
+      "sample_ids": [
+        "benchmark-100003-0",
+        "household-110000-0",
+        "warehouse-120003-0",
+        "office-130001-0",
+        "benchmark-100003-1",
+        "household-110000-1",
+        "warehouse-120003-1",
+        "office-130001-1",
+        "benchmark-100003-2",
+        "household-110000-2",
+        "warehouse-120003-2",
+        "office-130001-2",
+        "benchmark-100010-0",
+        "household-110008-0",
+        "warehouse-120007-0",
+        "office-130009-0"
+      ],
+      "summary_latency_ms": {
+        "mean": 207.87002499127993,
+        "p95": 294.07844998058863
+      },
+      "rss_bytes": 287244288,
+      "peak_rss_bytes": 287244288
+    },
+    "pretrained-public": {
+      "images": 32,
+      "precision": 0.5131578947368421,
+      "recall": 0.5492957746478874,
+      "f1": 0.5306122448979592,
+      "map50": 0.5310707835701325,
+      "map50_95": 0.4448033944839826,
+      "tp": 39,
+      "fp": 37,
+      "fn": 32,
+      "per_class": {
+        "apple": {
+          "ground_truth": 35,
+          "tp": 18,
+          "fp": 10,
+          "fn": 17,
+          "recall": 0.5142857142857142,
+          "ap50": 0.6307479110013557,
+          "ap50_95": 0.5251295894675179
+        },
+        "bottle": {
+          "ground_truth": 36,
+          "tp": 21,
+          "fp": 27,
+          "fn": 15,
+          "recall": 0.5833333333333334,
+          "ap50": 0.4313936561389092,
+          "ap50_95": 0.3644771995004473
+        }
+      },
+      "confusion": {},
+      "mean_matched_iou": 0.9241534442067794,
+      "calibration_bins": [
+        {
+          "bin": 0,
+          "count": 746,
+          "confidence": 0.00898068748872063,
+          "empirical_match_fraction": 0.02546916890080429
+        },
+        {
+          "bin": 1,
+          "count": 28,
+          "confidence": 0.15273238505635942,
+          "empirical_match_fraction": 0.10714285714285714
+        },
+        {
+          "bin": 2,
+          "count": 8,
+          "confidence": 0.2509594298899174,
+          "empirical_match_fraction": 0.125
+        },
+        {
+          "bin": 3,
+          "count": 15,
+          "confidence": 0.34179049332936606,
+          "empirical_match_fraction": 0.4666666666666667
+        },
+        {
+          "bin": 4,
+          "count": 8,
+          "confidence": 0.43695176765322685,
+          "empirical_match_fraction": 0.25
+        },
+        {
+          "bin": 5,
+          "count": 4,
+          "confidence": 0.5467275530099869,
+          "empirical_match_fraction": 0.5
+        },
+        {
+          "bin": 6,
+          "count": 8,
+          "confidence": 0.6680274456739426,
+          "empirical_match_fraction": 0.125
+        },
+        {
+          "bin": 7,
+          "count": 12,
+          "confidence": 0.7526981582244238,
+          "empirical_match_fraction": 0.5
+        },
+        {
+          "bin": 8,
+          "count": 16,
+          "confidence": 0.8629601411521435,
+          "empirical_match_fraction": 0.875
+        },
+        {
+          "bin": 9,
+          "count": 8,
+          "confidence": 0.9220507144927979,
+          "empirical_match_fraction": 0.75
+        }
+      ],
+      "ece": 0.0317536896002694,
+      "backend": "pretrained",
+      "class_coverage": [
+        "apple",
+        "bottle"
+      ],
+      "split": "public-validation",
+      "public_positive_class_cohort_only": true,
+      "cohorts": {
+        "public": {
+          "images": 32,
+          "precision": 0.5131578947368421,
+          "recall": 0.5492957746478874,
+          "f1": 0.5306122448979592,
+          "map50": 0.5310707835701325,
+          "map50_95": 0.4448033944839826,
+          "tp": 39,
+          "fp": 37,
+          "fn": 32,
+          "per_class": {
+            "apple": {
+              "ground_truth": 35,
+              "tp": 18,
+              "fp": 10,
+              "fn": 17,
+              "recall": 0.5142857142857142,
+              "ap50": 0.6307479110013557,
+              "ap50_95": 0.5251295894675179
+            },
+            "bottle": {
+              "ground_truth": 36,
+              "tp": 21,
+              "fp": 27,
+              "fn": 15,
+              "recall": 0.5833333333333334,
+              "ap50": 0.4313936561389092,
+              "ap50_95": 0.3644771995004473
+            }
+          },
+          "confusion": {},
+          "mean_matched_iou": 0.9241534442067794,
+          "calibration_bins": [
+            {
+              "bin": 0,
+              "count": 746,
+              "confidence": 0.00898068748872063,
+              "empirical_match_fraction": 0.02546916890080429
+            },
+            {
+              "bin": 1,
+              "count": 28,
+              "confidence": 0.15273238505635942,
+              "empirical_match_fraction": 0.10714285714285714
+            },
+            {
+              "bin": 2,
+              "count": 8,
+              "confidence": 0.2509594298899174,
+              "empirical_match_fraction": 0.125
+            },
+            {
+              "bin": 3,
+              "count": 15,
+              "confidence": 0.34179049332936606,
+              "empirical_match_fraction": 0.4666666666666667
+            },
+            {
+              "bin": 4,
+              "count": 8,
+              "confidence": 0.43695176765322685,
+              "empirical_match_fraction": 0.25
+            },
+            {
+              "bin": 5,
+              "count": 4,
+              "confidence": 0.5467275530099869,
+              "empirical_match_fraction": 0.5
+            },
+            {
+              "bin": 6,
+              "count": 8,
+              "confidence": 0.6680274456739426,
+              "empirical_match_fraction": 0.125
+            },
+            {
+              "bin": 7,
+              "count": 12,
+              "confidence": 0.7526981582244238,
+              "empirical_match_fraction": 0.5
+            },
+            {
+              "bin": 8,
+              "count": 16,
+              "confidence": 0.8629601411521435,
+              "empirical_match_fraction": 0.875
+            },
+            {
+              "bin": 9,
+              "count": 8,
+              "confidence": 0.9220507144927979,
+              "empirical_match_fraction": 0.75
+            }
+          ],
+          "ece": 0.0317536896002694
+        }
+      },
+      "sample_ids": [
+        "00a36f96e31731c4",
+        "078821d86db99fc9",
+        "02deba0102b5ce2a",
+        "105433f9d808d18e",
+        "031244297d177089",
+        "275f429194a6683a",
+        "03abc39ad2c14097",
+        "2fe4f21e409f0a56",
+        "3e810338e95a9cee",
+        "049720d842de2d3e",
+        "41e2356b97f775c4",
+        "04d9284ebdc41aeb",
+        "53912158f0b7dfce",
+        "54b350d746851197",
+        "06a4a9b49707a673",
+        "0acfa779589204bf",
+        "0d24b635e58e9dc0",
+        "10fd5df6c15ddcad",
+        "13b6289aef7a24b7",
+        "13d3f1e5893726a2",
+        "69f3f3889793e68e",
+        "6e9f89a2758892d3",
+        "6f5f56c01df801c7",
+        "14f3cf0bf538d81c",
+        "16407cf2533cf584",
+        "1669e43ee806f539",
+        "17135174fbbf3301",
+        "179f6966eec24e2a",
+        "189a9911f39e9afd",
+        "19a9c18bb631cf3f",
+        "1a04c113301b09f8",
+        "1b55f9174167a8d3"
+      ],
+      "summary_latency_ms": {
+        "mean": 215.9625656204298,
+        "p95": 250.78331002150662
+      },
+      "rss_bytes": 310689792,
+      "peak_rss_bytes": 348868608
+    }
+  },
+  "missing_checkpoint": "unavailable_required_model",
+  "protected_benchmarks": {
+    "benchmarks/phase3b.json": "f6b1326e2b1528d5d1b181836de5a6fbf496a3c7e893308db71e3592a84024c9",
+    "benchmarks/phase4b.json": "b123b3245f458db287f7bf661fbbb73f60e3893e1dab70a1f6e9f68ce7fc3515",
+    "benchmarks/phase4c.json": "52dfa3248700e19b0a5b9c97315412d7b2d7b8193b406296f41a89ad04252795",
+    "benchmarks/phase4d.json": "6532298e21d65c09d8a4732950e6fa9e5b7d0bcc23e97870ecdffc9e6b26af6a",
+    "benchmarks/phase5a.json": "50284f5cfd07195a28d1a3bbff55e02a9b6474798eca6116cd1c64d8ee87b0ec",
+    "benchmarks/phase5b.json": "54c441d8804ae9d6997cf2c619063b5ad56335886599550a00f9c879a5d0b3be",
+    "benchmarks/phase6a.json": "e165a4ca01cc48cd2080e6f5c0a4445a597c5c8ec81130b624cbecf1250be5af",
+    "benchmarks/phase6b.json": "fa823490ca89663d7f7d128f9358a9ca6144e1af84248d5c9b59780182a0ec74",
+    "benchmarks/phase6c.json": "566f3e96d118c91fb1aec07b80fa7aaeeb835f3c0e3083d1b9ccc8baf09ffc89",
+    "benchmarks/phase7a.json": "6c49bad250c4bfd5799676b2726521c0b42ddfce6c2672188ec897cd2d3dd74f",
+    "benchmarks/phase7b.json": "87dacb3985eb6450710466113d2988386a4679e8bb274f8162270c7881751708",
+    "benchmarks/phase8.json": "848f82496c05007e8cc70cdf26a3f12ebc0295e22865df5d863952f1420292a7",
+    "benchmarks/phase8_stabilization.json": "32f077226f7fb84b7e23790ccc8d5cf34f47bcb653a47f4983e1f9d32a10d1e5",
+    "benchmarks/phase8_stabilization_baseline.json": "26f43e84ae2b4fd27aef9e59b8eddc54f6b93de912ca2f67e315d9a86006e84e"
+  },
+  "tests": {
+    "regression_passed": 239,
+    "regression_skipped": 4,
+    "genuine_pretrained_offline_passed": 4
+  }
+}
