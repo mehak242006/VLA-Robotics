@@ -127,6 +127,7 @@ def row(scene,case,setting,models,recovery,inject=None,*,diagnostics=False,artif
     scene.step(180)
     table=Tabletop.from_config(scene.config)
     before=system_truth(scene)
+    reference_boxes = fixture_boxes(scene) if diagnostics and perception=="supervised_yolo" else None
     intervention=Injection(inject,scene,case.targets[0],case.protection[0] if case.protection else "red") if inject else None
     executor=TaskExecutor(scene,language=language,perception=perception,grounding=grounding,
                           detector=detector,clip=clip,recovery=recovery,intervention=intervention)
@@ -189,10 +190,61 @@ def row(scene,case,setting,models,recovery,inject=None,*,diagnostics=False,artif
             trajectory_status=result.motion.status if result.motion else None,
             evaluation_only={name:after[name] for name in (*case.targets,*case.refs,*case.protection)},
         )
+        if reference_boxes is not None:
+            record["initial_evaluation"] = observed_fixture_metrics(case, result, executor, before, reference_boxes)
     if artifact_path is not None:
         from execution.artifacts import export
         export(artifact_path, result, executor.snapshots)
     return record
+
+
+def fixture_boxes(scene):
+    """Independent visible box labels for the original configured camera."""
+    with RGBDCamera(scene) as camera:
+        view, projection = camera.render_matrices
+        w,h,_,_,mask = p.getCameraImage(camera.config.width,camera.config.height,view,projection,
+                                      renderer=p.ER_TINY_RENDERER,flags=p.ER_SEGMENTATION_MASK_OBJECT_AND_LINKINDEX,
+                                      physicsClientId=scene.client_id)
+    labels=np.asarray(mask).reshape(h,w)
+    boxes={}
+    for name,body in (scene.block_ids|scene.asset_ids).items():
+        y,x=np.nonzero(labels==body)
+        if len(x):
+            boxes[name]=(int(x.min()),int(y.min()),int(x.max()+1),int(y.max()+1))
+    return boxes
+
+
+def observed_fixture_metrics(case, result, executor, before, boxes):
+    """Compare observed detections and bindings to evaluation-only fixture identities."""
+    from training.detection.evaluate import iou
+
+    objects = executor.snapshots[0].objects if executor.snapshots else ()
+    predictions = sorted((iou(item.detection.bbox,box),i,name)
+                         for i,item in enumerate(objects) for name,box in boxes.items())
+    matched, used = {}, set()
+    measurements=[]
+    for overlap,index,name in reversed(predictions):
+        if overlap<.50:
+            break
+        if index in used or name in matched.values():
+            continue
+        used.add(index)
+        obj=objects[index]
+        matched[obj.observation_id]=name
+        size=assets()[name].dimensions_m if name in assets() else (.05,.05,.05)
+        category=assets()[name].category if name in assets() else "cube"
+        measurements.append(dict(id=name,category=category,predicted=obj.category, iou=overlap,
+                                 center_error_m=math.dist(obj.world,before[name]["position"]) if obj.world else None,
+                                 dimension_error_m=math.dist(obj.dimensions,size) if obj.dimensions else None))
+    # A withheld ambiguous target has no uniquely correct fixture binding.
+    step=result.grounding.steps[0] if result.grounding and result.grounding.steps else None
+    targets = tuple(matched.get(key) for m in step.targets for key in m.ids) if step else ()
+    refs = tuple(matched.get(key) for m in step.references for key in m.ids) if step else ()
+    return dict(scored=bool(executor.snapshots),visible=len(boxes),predicted=len(objects),matches=measurements,
+                target_correct=None if case.kind in {"ambiguous","group"} else set(targets)==set(case.targets),
+                reference_correct=set(refs)==set(case.refs) if case.refs else None,
+                goal_constructed=result.goal is not None,
+                grasp_candidate_available=any(e.state=="planning_motion" for e in result.events))
 
 
 def summarize(rows):

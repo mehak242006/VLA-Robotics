@@ -308,3 +308,16 @@ Historical metrics retain their original denominators. Verified causes and hypot
 ## Phase 10B.1 detector readiness
 
 VLA-001, VLA-007 and VLA-024 now have a seven-class YOLO export, frozen validation definitions, and an opt-in model route. Project precision, recall, and mAP acceptance depend on an actual checkpoint and the held-out synthetic test. VLA-009, VLA-012 and VLA-022 still require observed depth, uncertainty-aware localization, and independent runtime checks. [Detection training and acceptance](detection_training.md)
+
+## Phase 10B.1 trained detector
+
+The opt-in supervised model now provides independently evaluated semantic detections from the recovered synthetic-trained checkpoint. Report synthetic layout performance, public conditional-class results, and runtime RGB-D outcomes as separate measures. Open issues remain open until their end-to-end acceptance criteria are met. [Trained detection and integration results](detection_training_results.md)
+
+## VLA-025 — Repeat supervised predictions can interrupt grasp approach
+
+10B.1 · high · perception and association · investigating
+
+- Verified — Benchmark Lab seed 42 confirmed the blue target at preflight. During approach, two supervised detections refined to the same blue-cube box and world center from observed depth. Association rejected the ambiguous identity.
+- Experiment — An explicit replay option merges detections only when their semantic class, refined bounding box, and actual depth foreground mask agree exactly. Distinct masks, competing classes, and unresolved detections remain separate.
+- Acceptance — Demonstrate reduced duplicate-driven stops on an independent camera-motion cohort, retain rejection for genuinely ambiguous identities, and show no new unsafe contacts or false completion.
+- Evidence — [Integration benchmark](../benchmarks/phase10b1_results.json) and [detection results](detection_training_results.md).

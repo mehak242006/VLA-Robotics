@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import json
+import math
 from pathlib import Path
 from time import perf_counter
 
@@ -25,10 +26,11 @@ def match(predictions, truths, threshold):
         options=remaining.get(sample,[])
         best,index=max(((iou(box,item),i) for i,item in enumerate(options)),default=(0,-1))
         if best>=threshold:
-            options.pop(index)
-            correct.append((score,1,best))
+            target=options.pop(index)
+            distance=math.hypot(*((box[i]+box[i+2]-target[i]-target[i+2])/2 for i in (0,1)))
+            correct.append((score,1,best,distance))
         else:
-            correct.append((score,0,0.))
+            correct.append((score,0,0.,None))
     return correct
 
 
@@ -49,7 +51,7 @@ def public_box(record,width,height):
 
 
 def score(rows,names,confidence,*,positive_images_only=False):
-    classes, confidence_pairs, overlaps = {},[],[]
+    classes, confidence_pairs, overlaps, distances = {},[],[],[]
     for name in names:
         truth={row["id"]:[b for cat,b in row["truth"] if cat==name] for row in rows}
         detections=[(row["id"],s,b) for row in rows if not positive_images_only or truth[row["id"]]
@@ -60,8 +62,9 @@ def score(rows,names,confidence,*,positive_images_only=False):
         trace=match(detections,truth,.50)
         scored=[m for m in trace if m[0]>=confidence]
         tp=sum(m[1] for m in scored)
-        confidence_pairs.extend((s,c) for s,c,_ in trace)
-        overlaps.extend(gap for _,c,gap in scored if c)
+        confidence_pairs.extend((s,c) for s,c,_,_ in trace)
+        overlaps.extend(gap for _,c,gap,_ in scored if c)
+        distances.extend(distance for _,c,_,distance in scored if c)
         aps=[average_precision(match(detections,truth,float(t)),n) for t in np.arange(.50,.951,.05)]
         classes[name]={"ground_truth":n,"tp":tp,"fp":len(scored)-tp,"fn":n-tp,
                        "recall":tp/n,"ap50":aps[0],"ap50_95":float(np.mean(aps))}
@@ -92,6 +95,7 @@ def score(rows,names,confidence,*,positive_images_only=False):
             "map50_95":float(np.mean([r["ap50_95"] for r in classes.values()])) if classes else None,
             "tp":tp,"fp":fp,"fn":fn,"per_class":classes,"confusion":dict(confusion),
             "mean_matched_iou":float(np.mean(overlaps)) if overlaps else None,"calibration_bins":bins,
+            "mean_centroid_error_px":float(np.mean(distances)) if distances else None,
             "ece":error/len(confidence_pairs) if confidence_pairs else None}
 
 
@@ -115,6 +119,7 @@ def samples(root, split, public, coverage):
     return [{"id":r["id"],"path":root/"images"/split/(r["id"]+".png"),
              "truth":[(b["category"],b["bbox"]) for b in r["boxes"] if b["category"] in coverage],
              "environment":r["environment"],
+             "novel":[b["bbox"] for b in r["boxes"] if b.get("novel") and b["category"]=="cube"],
              "small":[(b["category"],b["bbox"]) for b in r["boxes"] if b["category"] in coverage
                       and (b["bbox"][2]-b["bbox"][0])*(b["bbox"][3]-b["bbox"][1])<32**2]}
             for r in data["samples"] if r["split"]==split]
@@ -142,6 +147,7 @@ def main():
         p.error("Invalid scoring confidence")
     coverage=cfg["names"]
     model=None
+    started=perf_counter()
     if args.backend in {"pretrained","supervised"}:
         if args.weights is None or not args.weights.is_file():
             p.error("Provide a local checkpoint")
@@ -178,6 +184,7 @@ def main():
         def detect(image):
             return [(item.object_class,item.confidence,item.bbox) for item in
                     (classify_label(b) for b in detector.detect(cv2.cvtColor(image,cv2.COLOR_BGR2RGB)))]
+    initialization_ms=(perf_counter()-started)*1000
     if args.public:
         coverage=[name for name in coverage if name in PUBLIC.values()]
     if args.classes:
@@ -209,6 +216,21 @@ def main():
         small=[r | {"truth":r["small"],"predictions":[q for q in r["predictions"]
                if (q[2][2]-q[2][0])*(q[2][3]-q[2][1])<32**2]} for r in rows]
         cohorts["small_native_pixels"]=score(small,coverage,args.confidence)
+        novel_total = novel_matched = 0
+        for row in rows:
+            if not row["novel"]:
+                continue
+            novel_total += len(row["novel"])
+            candidates=[(s,box) for category,s,box in row["predictions"] if category=="cube" and s>=args.confidence]
+            pending=list(row["truth"])
+            for _,box in sorted(candidates,key=lambda item:-item[0]):
+                value,index=max(((iou(box,target),i) for i,(category,target) in enumerate(pending)
+                                 if category=="cube"), default=(0,-1))
+                if value>=.5:
+                    _,target=pending.pop(index)
+                    novel_matched += target in row["novel"]
+        if novel_total:
+            cohorts["novel_cube_instances_recall"]={"matched":novel_matched,"annotated":novel_total}
     try:
         import psutil
         memory=psutil.Process().memory_info()
@@ -216,11 +238,26 @@ def main():
         rss=memory.rss
     except ImportError:
         peak=rss=None
+        if __import__("os").name=="nt":
+            import ctypes
+            from ctypes import wintypes
+            class Counters(ctypes.Structure):
+                _fields_=[("size",wintypes.DWORD),("faults",wintypes.DWORD),
+                          *((name,ctypes.c_size_t) for name in ("peak","rss","qp","q","np","n","page","peakpage"))]
+            counters=Counters()
+            counters.size=ctypes.sizeof(counters)
+            process=ctypes.windll.kernel32.GetCurrentProcess
+            process.restype=wintypes.HANDLE
+            function=ctypes.windll.psapi.GetProcessMemoryInfo
+            function.argtypes=(wintypes.HANDLE,ctypes.POINTER(Counters),wintypes.DWORD)
+            if function(process(),ctypes.byref(counters),counters.size):
+                peak,rss=counters.peak,counters.rss
     result=score(rows,coverage,args.confidence,positive_images_only=bool(args.public))
     result.update(backend=args.backend,class_coverage=coverage,split="public-validation" if args.public else args.split,
                   public_positive_class_cohort_only=bool(args.public),cohorts=cohorts,
                   sample_ids=[r["id"] for r in rows],summary_latency_ms={"mean":float(np.mean([r["ms"] for r in rows])),
-                  "p95":float(np.percentile([r["ms"] for r in rows],95))},rss_bytes=rss,peak_rss_bytes=peak)
+                  "p95":float(np.percentile([r["ms"] for r in rows],95))},rss_bytes=rss,peak_rss_bytes=peak,
+                  initialization_ms=initialization_ms, confidence_threshold=args.confidence)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     json_file(args.output,result)
     print({k:result[k] for k in ("images","precision","recall","map50","map50_95")})

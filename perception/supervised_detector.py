@@ -9,6 +9,24 @@ from training.detection.config import checkpoint_metadata
 from .detector import Detection, validate_rgb
 
 
+def unique_depth_components(outputs):
+    """Collapse repeat predictions of the exact same observed component."""
+    kept={}
+    unique=[]
+    for output in outputs:
+        item=output.detection
+        if item.mask_source!="heuristic_depth_foreground" or item.mask is None:
+            unique.append(output)
+            continue
+        key=(item.object_class,item.bbox,item.mask.shape,item.mask.tobytes())
+        if key not in kept:
+            kept[key]=len(unique)
+            unique.append(output)
+        elif (item.confidence or 0) > (unique[kept[key]].detection.confidence or 0):
+            unique[kept[key]]=output
+    return tuple(unique)
+
+
 def typed_boxes(boxes, scores, classes, names, width, height, frame_id, version, elapsed_ms):
     items=[]
     for coordinates, score, identifier in zip(boxes,scores,classes,strict=True):
@@ -27,7 +45,7 @@ def typed_boxes(boxes, scores, classes, names, width, height, frame_id, version,
 
 
 class SupervisedDetector:
-    def __init__(self, weights, *, device="cpu", trusted=False, confidence=.25):
+    def __init__(self, weights, *, device="cpu", trusted=False, confidence=.25, merge_identical_depth=False):
         if weights is None:
             raise FileNotFoundError("Supervised detection requires --supervised-weights")
         self.metadata=checkpoint_metadata(Path(weights))
@@ -43,6 +61,7 @@ class SupervisedDetector:
         self.device = 0 if device=="cuda" else None if device=="auto" else device
         self.confidence=confidence
         self.last_inference_ms=None
+        self.merge_identical_depth=merge_identical_depth
 
     def detect(self, rgb, *, frame_id=None):
         validate_rgb(rgb)

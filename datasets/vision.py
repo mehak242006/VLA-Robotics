@@ -27,10 +27,10 @@ def image(path, value):
         raise OSError(f"Unable to write {path}")
 
 
-def capture(scene, folder, view):
+def capture(scene, folder, view, *, camera_shift=None, light_scale=1.0):
     rng = np.random.default_rng(scene.seed * 11 + view)
     config = CameraConfig(**scene.config["rgbd_camera"])
-    shift = rng.uniform(-.08, .08, 3)
+    shift = rng.uniform(-.08, .08, 3) if camera_shift is None else camera_shift
     config = replace(config, width=320, height=240,
                      position=tuple(np.array(config.position) + shift))
     with RGBDCamera(scene, config) as camera:
@@ -42,6 +42,8 @@ def capture(scene, folder, view):
         calibration = camera.calibration
     shape = (config.height, config.width)
     rgb = np.asarray(rgba, np.uint8).reshape((*shape, 4))[:, :, :3]
+    if light_scale != 1.0:
+        rgb = np.clip(rgb.astype(np.float32)*light_scale,0,255).astype(np.uint8)
     metric = depth_buffer_to_meters(np.asarray(depth).reshape(shape), config.near, config.far)
     segmentation = np.asarray(segmentation).reshape(shape)
     regime = ("clean", "noisy", "dropout")[view % 3]

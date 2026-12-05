@@ -872,3 +872,7 @@ The data preparation CLI generates calibrated synthetic RGB-D, imports bounded p
 ## Phase 10B.1 detector checkpoint
 
 The first supervised detector experiment is a manually executed, synthetic-only YOLO11n pilot. Compare the frozen validation results against classical, YOLO-World, and compatible COCO-pretrained labels before selecting a model. Keep the original Open Images subset evaluation-only. Trained model weights are required to exercise the opt-in runtime route. [GPU notebooks, package and evaluation commands](docs/detection_training.md)
+
+### Trained detector checkpoint
+
+The manually trained YOLO11n checkpoints have been recovered and evaluated under an explicit CPU backend. The full checkpoint was selected using the 315-image validation split before independent test evaluation. The [result report](docs/detection_training_results.md) contains the verified checkpoint path, reproduction commands, and the downstream safety and localization outcomes. Default perception remains classical.

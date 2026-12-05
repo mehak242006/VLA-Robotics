@@ -94,3 +94,49 @@ def test_supervised_localization_returns_unknown_without_observed_foreground():
         item,=observed_objects(observation,Tabletop.from_config(scene.config),"benchmark","supervised_yolo",
                                predictions=boxes)
         assert item.category=="bottle" and item.world is None and item.detection.mask is None
+
+
+def test_recovery_rejects_unsafe_archive_before_extraction(tmp_path):
+    from zipfile import ZipFile
+    from training.detection.recover import inspect
+    unsafe=tmp_path/"unsafe.zip"
+    with ZipFile(unsafe,"w") as archive:
+        archive.writestr("../escape.txt","bad")
+    with pytest.raises(ValueError,match="Unsafe"):
+        inspect(unsafe,5,{},tmp_path/"run")
+    assert not (tmp_path/"run").exists()
+
+
+def test_genuine_selected_supervised_cpu_inference():
+    import os
+    if os.environ.get("VLA_REAL_SUPERVISED_TEST") != "1":
+        pytest.skip("Opt in only for the verified local training artifact")
+    import cv2
+    import torch
+    from training.detection.recover import ROOT
+    torch.set_num_threads(2)
+    freeze=json.loads((ROOT/"frozen-selection.json").read_text())
+    checkpoint=Path(freeze["checkpoint"])
+    assert digest(checkpoint)==freeze["sha256"]
+    detector=SupervisedDetector(checkpoint,trusted=True)
+    source=next(Path("data/phase10b1/images/val").glob("*.png"))
+    rgb=cv2.cvtColor(cv2.imread(str(source)),cv2.COLOR_BGR2RGB)
+    detections=detector.detect(rgb,frame_id=202)
+    assert len(detections)>=3
+    assert all(d.mask is None and d.frame_id==202 and d.model_version for d in detections)
+
+
+def test_duplicate_depth_evidence_keeps_distinct_and_conflicting_observations():
+    from dataclasses import replace
+    from types import SimpleNamespace
+    from perception.supervised_detector import unique_depth_components
+    first,=typed_boxes([(0,0,3,3)],[.6],[1.],settings()["names"],10,10,20,"m",1.)
+    first=replace(first,mask=np.eye(3,dtype=bool),mask_source="heuristic_depth_foreground")
+    same=replace(first,confidence=.9)
+    distinct=replace(first,mask=~first.mask)
+    conflict=replace(first,object_class="container")
+    unlocalized=replace(first,mask=None)
+    values=(first,same,distinct,conflict,unlocalized)
+    retained=unique_depth_components(tuple(SimpleNamespace(detection=item) for item in values))
+    assert len(retained)==4 and retained[0].detection is same
+    assert retained[1].detection is distinct and retained[2].detection is conflict

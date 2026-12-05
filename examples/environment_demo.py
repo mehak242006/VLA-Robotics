@@ -73,6 +73,9 @@ def observed_objects(obs: Observation, table: Tabletop, scene_name: str, mode: s
     if mode=="neural":
         return observe(frame,ds,(None,)*len(ds),obs.base,mode)
     refined = adapter.refine(frame,ds)
+    if mode=="supervised_yolo" and getattr(neural,"merge_identical_depth",False):
+        from perception.supervised_detector import unique_depth_components
+        refined = unique_depth_components(refined)
     ds = tuple(o.detection for o in refined)
     estimates = tuple(o.localization for o in refined)
     if mode=="depth-clip":
@@ -109,7 +112,7 @@ def write_detections(path: Path, obs: Observation, objects: tuple) -> None:
     from itertools import product
     frame = obs.rgbd
     canvas = annotate(frame.rgb,[o.detection for o in objects],
-                      labels=[f"{o.category or '?'} | {o.color or '?'} | {o.geometry or 'geometry uncertain'}"
+                      labels=[f"{o.category or '?'}{f' {o.detection.confidence:.2f}' if o.detection.confidence is not None else ''} | {o.color or '?'} | {o.geometry or 'geometry uncertain'}"
                               for o in objects])
     for obj in objects:
         if obj.visible_bounds_world is None:

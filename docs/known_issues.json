@@ -34,6 +34,11 @@
         "see": "docs/detection_training.md",
         "evidence": "benchmarks/phase10b1.json",
         "status": "GPU training and independent evaluation pending"
+      },
+      "phase10b1_results": {
+        "evidence": "benchmarks/phase10b1_results.json",
+        "results": "docs/detection_training_results.md",
+        "status": "Supervised detector measured. Existing issue acceptance criteria remain in force."
       }
     },
     {
@@ -217,6 +222,11 @@
         "see": "docs/detection_training.md",
         "evidence": "benchmarks/phase10b1.json",
         "status": "GPU training and independent evaluation pending"
+      },
+      "phase10b1_results": {
+        "evidence": "benchmarks/phase10b1_results.json",
+        "results": "docs/detection_training_results.md",
+        "status": "Supervised detector measured. Existing issue acceptance criteria remain in force."
       }
     },
     {
@@ -282,6 +292,11 @@
         "see": "docs/detection_training.md",
         "evidence": "benchmarks/phase10b1.json",
         "status": "GPU training and independent evaluation pending"
+      },
+      "phase10b1_results": {
+        "evidence": "benchmarks/phase10b1_results.json",
+        "results": "docs/detection_training_results.md",
+        "status": "Supervised detector measured. Existing issue acceptance criteria remain in force."
       }
     },
     {
@@ -376,6 +391,11 @@
         "see": "docs/detection_training.md",
         "evidence": "benchmarks/phase10b1.json",
         "status": "GPU training and independent evaluation pending"
+      },
+      "phase10b1_results": {
+        "evidence": "benchmarks/phase10b1_results.json",
+        "results": "docs/detection_training_results.md",
+        "status": "Supervised detector measured. Existing issue acceptance criteria remain in force."
       }
     },
     {
@@ -549,7 +569,12 @@
       "verification_evidence": [
         "benchmarks/phase7b.json",
         "examples/execution_investigations.py"
-      ]
+      ],
+      "phase10b1_results": {
+        "evidence": "benchmarks/phase10b1_results.json",
+        "results": "docs/detection_training_results.md",
+        "status": "Supervised detector measured. Existing issue acceptance criteria remain in force."
+      }
     },
     {
       "id": "VLA-019",
@@ -613,6 +638,11 @@
         ],
         "evaluation_and_acceptance": "docs/training_plan.md",
         "resolution": "Pending independent model or physical acceptance evidence"
+      },
+      "phase10b1_results": {
+        "evidence": "benchmarks/phase10b1_results.json",
+        "results": "docs/detection_training_results.md",
+        "status": "Supervised detector measured. Existing issue acceptance criteria remain in force."
       }
     },
     {
@@ -676,6 +706,11 @@
         "see": "docs/detection_training.md",
         "evidence": "benchmarks/phase10b1.json",
         "status": "GPU training and independent evaluation pending"
+      },
+      "phase10b1_results": {
+        "evidence": "benchmarks/phase10b1_results.json",
+        "results": "docs/detection_training_results.md",
+        "status": "Supervised detector measured. Existing issue acceptance criteria remain in force."
       }
     },
     {
@@ -739,7 +774,37 @@
         "see": "docs/detection_training.md",
         "evidence": "benchmarks/phase10b1.json",
         "status": "GPU training and independent evaluation pending"
+      },
+      "phase10b1_results": {
+        "evidence": "benchmarks/phase10b1_results.json",
+        "results": "docs/detection_training_results.md",
+        "status": "Supervised detector measured. Existing issue acceptance criteria remain in force."
       }
+    },
+    {
+      "id": "VLA-025",
+      "origin": "10B.1",
+      "description": "Repeat supervised predictions can interrupt grasp approach",
+      "severity": "high",
+      "subsystem": "perception and association",
+      "original_result": "Benchmark seed 42 stopped for ambiguous_identity after successful preflight.",
+      "references": [
+        "docs/detection_training_results.md",
+        "benchmarks/phase10b1_results.json"
+      ],
+      "verified_cause": "Two observations shared the same observed blue-cube foreground and center.",
+      "suspected_cause": "Distinct RGB proposals can converge on one observed depth component during approach.",
+      "planned_resolution_phase": "10B.1 follow-up",
+      "investigation": "Compare unique observed components against genuine multi-object ambiguity during approach.",
+      "acceptance_criteria": "Reduce duplicate-driven stops in a new cohort while preserving correct ambiguity and safety cases.",
+      "status": "investigating",
+      "attempted_fixes": [
+        "Optional exact-component merge in separately measured replay."
+      ],
+      "verification_evidence": [
+        "tests/test_detection_training.py",
+        "benchmarks/phase10b1_results.json"
+      ]
     }
   ]
 }
