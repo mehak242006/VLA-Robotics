@@ -72,7 +72,8 @@ def observed_objects(obs: Observation, table: Tabletop, scene_name: str, mode: s
         ds = tuple(classify_label(d) for d in source)
     if mode=="neural":
         return observe(frame,ds,(None,)*len(ds),obs.base,mode)
-    refined = adapter.refine(frame,ds)
+    refined = adapter.refine(frame,ds,depth_edges=mode=="supervised_yolo" and getattr(neural,"depth_edges",False),
+                             recover_boundary=mode=="supervised_yolo" and getattr(neural,"recover_boundary",False))
     if mode=="supervised_yolo" and getattr(neural,"merge_identical_depth",False):
         from perception.supervised_detector import unique_depth_components
         refined = unique_depth_components(refined)

@@ -190,6 +190,35 @@ class SpatialDetection:
         }
 
 
+def separate_depth_edges(binary, depth, jump_m=.018):
+    """Separate foreground layers at measured discontinuities.
+
+    Cut the farther boundary pixel, retaining nearer returns and the untouched
+    raw depth for occupancy and collision checks.
+    """
+    result = binary.copy()
+    for first, second in ((np.s_[:, :-1], np.s_[:, 1:]), (np.s_[:-1, :], np.s_[1:, :])):
+        adjacent = (binary[first] != 0) & (binary[second] != 0)
+        delta = depth[first] - depth[second]
+        result[first][adjacent & (delta > jump_m)] = 0
+        result[second][adjacent & (delta < -jump_m)] = 0
+    return result
+
+
+def measured_boundary(mask, depth, heights, rgb, minimum=.007, maximum=.008):
+    """Recover neighboring returns in the gap between two tabletop cutoffs."""
+    hsv=cv2.cvtColor(rgb,cv2.COLOR_RGB2HSV).astype(np.int16)
+    recovered=np.zeros_like(mask)
+    eligible=np.isfinite(depth)&(heights>minimum)&(heights<=maximum)&(hsv[:,:,1]>=70)
+    for dst,src in ((np.s_[:,1:],np.s_[:,:-1]),(np.s_[:,:-1],np.s_[:,1:]),
+                    (np.s_[1:,:],np.s_[:-1,:]),(np.s_[:-1,:],np.s_[1:,:])):
+        delta=np.abs(hsv[dst][:,:,0]-hsv[src][:,:,0])
+        same_hue=np.minimum(delta,180-delta)<=8
+        recovered[dst] |= (eligible[dst]&mask[src]&same_hue&(hsv[src][:,:,1]>=70)
+                           &(np.abs(depth[dst]-depth[src])<.015))
+    return mask | recovered
+
+
 class NeuralRegionAdapter:
     """Refine existing boxes using observed depth; never create new predictions."""
 
@@ -199,12 +228,14 @@ class NeuralRegionAdapter:
         self.colors = {**DetectorConfig.from_toml().hsv, **config.extra_hsv}
 
     def refine(
-        self, frame: RGBDFrame, detections: Sequence[Detection], *, colors: bool = True,
+        self, frame: RGBDFrame, detections: Sequence[Detection], *, colors: bool = True, depth_edges=False,
+        recover_boundary=False,
     ) -> tuple[SpatialDetection, ...]:
         """Refine each neural prediction and gate physical-center fitting by geometry."""
-        return tuple(self._refine(frame, item, colors) for item in detections)
+        return tuple(self._refine(frame, item, colors, depth_edges, recover_boundary) for item in detections)
 
-    def _refine(self, frame: RGBDFrame, item: Detection, colors: bool) -> SpatialDetection:
+    def _refine(self, frame: RGBDFrame, item: Detection, colors: bool, depth_edges=False,
+                recover_boundary=False) -> SpatialDetection:
         if item.frame_id is not None and item.frame_id != frame.frame_id:
             return SpatialDetection(item, None, None, "frame_mismatch")
         x0, y0, x1, y1 = item.bbox
@@ -217,13 +248,27 @@ class NeuralRegionAdapter:
         # Drop isolated depth regions and select the component with strongest central support.
         binary = np.zeros(depth.shape, dtype=np.uint8)
         binary[rows[elevated], cols[elevated]] = 1
-        count, labels, stats, centroids = cv2.connectedComponentsWithStats(binary, connectivity=8)
+        if depth_edges:
+            binary = separate_depth_edges(binary, depth)
+        count, labels, stats, centroids = cv2.connectedComponentsWithStats(binary, connectivity=4 if depth_edges else 8)
         candidates = [i for i in range(1, count) if stats[i, 4] >= self.config.min_foreground_pixels]
         if not candidates:
             return SpatialDetection(item, None, None, "insufficient_foreground")
         center = np.array(((depth.shape[1]-1)/2, (depth.shape[0]-1)/2))
-        best = max(candidates, key=lambda i: stats[i, 4] / (1 + np.linalg.norm(centroids[i]-center)))
+        ranked = sorted(candidates, key=lambda i: stats[i, 4] / (1 + np.linalg.norm(centroids[i]-center)), reverse=True)
+        best = ranked[0]
+        if depth_edges and len(ranked)>1:
+            second = ranked[1]
+            strength = stats[second,4] / (1 + np.linalg.norm(centroids[second]-center))
+            primary = stats[best,4] / (1 + np.linalg.norm(centroids[best]-center))
+            if strength >= .8*primary:
+                return SpatialDetection(item,None,None,"ambiguous_depth_foreground")
         mask = labels == best
+        if recover_boundary and item.object_class=="cube" and self.config.foreground_above_table_m>.007:
+            heights=np.full(depth.shape,np.nan)
+            heights[rows,cols]=points[:,2]-self.localizer.config.tabletop_z_m
+            mask=measured_boundary(mask,depth,heights,frame.rgb[y0:y1,x0:x1],
+                                   maximum=self.config.foreground_above_table_m)
         selected_points = points[mask[rows, cols]]
         surface = tuple(map(float, np.median(selected_points, axis=0)))
         color, fraction = "unknown", None
@@ -238,14 +283,21 @@ class NeuralRegionAdapter:
             (fraction, best_color), (runner_up, _) = sorted(fractions, reverse=True)[:2]
             if fraction >= self.config.min_color_fraction and fraction-runner_up >= self.config.min_color_margin:
                 color = best_color
-        sx, sy, w, h, area = map(int, stats[best])
+        if recover_boundary:
+            my,mx=np.nonzero(mask)
+            sx,sy,area=int(mx.min()),int(my.min()),len(mx)
+            w,h=int(mx.max())-sx+1,int(my.max())-sy+1
+            u,v=float(mx.mean()),float(my.mean())
+        else:
+            sx, sy, w, h, area = map(int, stats[best])
+            u, v = centroids[best]
         mask = mask[sy:sy+h, sx:sx+w].copy()
         mask.setflags(write=False)
-        u, v = centroids[best]
         refined = replace(
             item, color=color, bbox=(x0+sx, y0+sy, x0+sx+w, y0+sy+h),
             centroid=(float(u+x0), float(v+y0)), mask=mask, area=area,
-            frame_id=frame.frame_id, mask_source="heuristic_depth_foreground", color_fraction=fraction,
+            frame_id=frame.frame_id, mask_source="depth_layer_foreground" if depth_edges else "heuristic_depth_foreground",
+            color_fraction=fraction,
         )
         # A generic block label is not sufficient evidence for the cube model.
         if item.object_class != "cube":

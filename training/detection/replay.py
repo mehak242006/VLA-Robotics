@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 
 from examples.execution_evaluation import CASES, SEEDS, create_environment, row, write_report
-from perception.supervised_detector import SupervisedDetector
+from perception.supervised_detector import PROFILES, SupervisedDetector, stabilization_options
 
 
 def main():
@@ -16,6 +16,7 @@ def main():
     p.add_argument("--demo",action="store_true")
     p.add_argument("--case",type=int,help="Zero-based case index for one demo environment")
     p.add_argument("--merge-identical-depth",action="store_true")
+    p.add_argument("--profile",choices=PROFILES,default="original")
     a=p.parse_args()
     if not a.output.resolve().is_relative_to(Path("outputs").resolve()):
         p.error("Evaluation output must be under outputs/")
@@ -24,7 +25,9 @@ def main():
         p.error("--case requires --demo and one environment with a valid case index")
     import torch
     torch.set_num_threads(2)
-    detector=SupervisedDetector(a.weights,trusted=a.trust_checkpoint,merge_identical_depth=a.merge_identical_depth)
+    options=stabilization_options(a.profile)
+    options["merge_identical_depth"] |= a.merge_identical_depth
+    detector=SupervisedDetector(a.weights,trusted=a.trust_checkpoint,**options)
     envs=a.environment or list(CASES)
     seeds=a.seed or SEEDS
     cases=[]
@@ -39,7 +42,7 @@ def main():
                                      artifact_path=a.output.parent/"demos"/f"{env}-{seed}" if a.demo else None))
                 progress=a.output.with_suffix(".json.part")
                 write_report(progress,cases,[],{"checkpoint":detector.metadata["sha256"],
-                             "merge_identical_depth":a.merge_identical_depth},envs,seeds)
+                             "merge_identical_depth":detector.merge_identical_depth,"profile":a.profile},envs,seeds)
                 progress.replace(a.output)
                 print(env,seed,case.text,cases[-1]["reason"],flush=True)
 

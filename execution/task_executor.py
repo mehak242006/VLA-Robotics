@@ -458,11 +458,16 @@ class TaskExecutor:
                 forces,_,illegal=self.monitor.contact(current.position_m,True)
                 if illegal or min(forces)<mc["min_retention_force_n"]:
                     return "safely_stopped","grasp_lost"
-                seen=self._capture(alternate)
-                elevation,_=held_observation(seen,target,current.position_m,expected_top)
-                if elevation.value!="true":
-                    seen=self._capture(not alternate)
-                    elevation,_=held_observation(seen,target,current.position_m,expected_top)
+                extended=getattr(self.observer.detector,"extra_lift_view",False)
+                viewpoints=(alternate,not alternate,"opposite") if extended else (alternate,not alternate)
+                for viewpoint in viewpoints:
+                    seen=self._capture(viewpoint)
+                    elevation,_=held_observation(seen,target,current.position_m,expected_top,require_mask=extended)
+                    budget=self.monitor.budget() if extended else None
+                    if budget:
+                        return ("cancelled" if budget=="cancelled" else "safely_stopped"),budget
+                    if elevation.value=="true" or extended and elevation.reason=="ambiguous_payload":
+                        break
                 self.sm.emit("retention_verified","tactile_and_lift_check",visual=elevation.value)
                 if elevation.value!="true":
                     result.verification.append(elevation)

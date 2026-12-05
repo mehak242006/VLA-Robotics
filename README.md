@@ -876,3 +876,7 @@ The first supervised detector experiment is a manually executed, synthetic-only 
 ### Trained detector checkpoint
 
 The manually trained YOLO11n checkpoints have been recovered and evaluated under an explicit CPU backend. The full checkpoint was selected using the 315-image validation split before independent test evaluation. The [result report](docs/detection_training_results.md) contains the verified checkpoint path, reproduction commands, and the downstream safety and localization outcomes. Default perception remains classical.
+
+### Supervised RGB-D stabilization
+
+The [Phase 10B.1 stabilization audit](docs/perception_integration_stabilization.md) compares paired foreground masks, duplicate observations, raw-depth collision evidence, visual lift verification and the same historical execution tasks. The combined profile is experimental. Classical remains the default.

@@ -9,13 +9,26 @@ from training.detection.config import checkpoint_metadata
 from .detector import Detection, validate_rgb
 
 
+PROFILES = ("original", "foreground", "duplicate", "verification", "stabilized", "boundary",
+            "identity-verification")
+
+
+def stabilization_options(profile):
+    if profile not in PROFILES:
+        raise ValueError(f"Unknown supervised profile: {profile}")
+    return dict(depth_edges=profile in {"foreground","stabilized"},
+                merge_identical_depth=profile in {"duplicate","stabilized","identity-verification"},
+                extra_lift_view=profile in {"verification","stabilized","identity-verification"},
+                recover_boundary=profile=="boundary")
+
+
 def unique_depth_components(outputs):
     """Collapse repeat predictions of the exact same observed component."""
     kept={}
     unique=[]
     for output in outputs:
         item=output.detection
-        if item.mask_source!="heuristic_depth_foreground" or item.mask is None:
+        if item.mask_source not in {"heuristic_depth_foreground","depth_layer_foreground"} or item.mask is None:
             unique.append(output)
             continue
         key=(item.object_class,item.bbox,item.mask.shape,item.mask.tobytes())
@@ -45,7 +58,8 @@ def typed_boxes(boxes, scores, classes, names, width, height, frame_id, version,
 
 
 class SupervisedDetector:
-    def __init__(self, weights, *, device="cpu", trusted=False, confidence=.25, merge_identical_depth=False):
+    def __init__(self, weights, *, device="cpu", trusted=False, confidence=.25, merge_identical_depth=False,
+                 depth_edges=False, extra_lift_view=False, recover_boundary=False):
         if weights is None:
             raise FileNotFoundError("Supervised detection requires --supervised-weights")
         self.metadata=checkpoint_metadata(Path(weights))
@@ -62,6 +76,9 @@ class SupervisedDetector:
         self.confidence=confidence
         self.last_inference_ms=None
         self.merge_identical_depth=merge_identical_depth
+        self.depth_edges=depth_edges
+        self.extra_lift_view=extra_lift_view
+        self.recover_boundary=recover_boundary
 
     def detect(self, rgb, *, frame_id=None):
         validate_rgb(rgb)

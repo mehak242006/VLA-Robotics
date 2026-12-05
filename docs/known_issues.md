@@ -321,3 +321,13 @@ The opt-in supervised model now provides independently evaluated semantic detect
 - Experiment — An explicit replay option merges detections only when their semantic class, refined bounding box, and actual depth foreground mask agree exactly. Distinct masks, competing classes, and unresolved detections remain separate.
 - Acceptance — Demonstrate reduced duplicate-driven stops on an independent camera-motion cohort, retain rejection for genuinely ambiguous identities, and show no new unsafe contacts or false completion.
 - Evidence — [Integration benchmark](../benchmarks/phase10b1_results.json) and [detection results](detection_training_results.md).
+
+## VLA-026 — Foreground and collision height cutoffs leave an unassigned target return
+
+10B.1 stabilization · high · RGB-D collision integration · partially resolved in a controlled experiment
+
+- Original result — Benchmark Lab seed 1260 had correct blue-cube detection and grounding, followed by an invalid lift-start collision result.
+- Verified — The independent collision witness traced the hit to one observed blue-cube return at 7.12 mm above support. The raw guard tracks returns above 7 mm, while the configured mask starts above 8 mm.
+- Attempted — An optional boundary experiment accepted only neighboring calibrated returns with measured hue and depth continuity. The collision rejection cleared, and visual lift verification still withheld success.
+- Acceptance — Verify the boundary policy on held-out targets and adjacent hazards with unchanged collision and occupancy checks.
+- Evidence — [Perception stabilization audit](perception_integration_stabilization.md) · [Measured benchmark](../benchmarks/phase10b1_stabilization.json)

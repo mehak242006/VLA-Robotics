@@ -11,7 +11,7 @@ from planning.transforms import Transform
 from .schema import Condition, ExecutionSample
 
 
-def held_observation(snapshot,target,predicted,minimum_elevation):
+def held_observation(snapshot,target,predicted,minimum_elevation,*,require_mask=False):
     """Use observed payload pixels, even when a tabletop center fit is invalid."""
     frame=snapshot.obs.rgbd
     choices=[]
@@ -19,6 +19,8 @@ def held_observation(snapshot,target,predicted,minimum_elevation):
         if target.color and obj.color!=target.color or target.category and obj.category and obj.category!=target.category:
             continue
         d=obj.detection
+        if require_mask and (d.mask is None or (target.category and obj.category != target.category)):
+            continue
         x0,y0,x1,y1=d.bbox
         z=frame.depth_m[y0:y1,x0:x1]
         valid=frame.calibration.valid_depth(z)

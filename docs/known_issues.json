@@ -805,6 +805,31 @@
         "tests/test_detection_training.py",
         "benchmarks/phase10b1_results.json"
       ]
+    },
+    {
+      "id": "VLA-026",
+      "origin": "10B.1 stabilization",
+      "description": "Foreground and collision height cutoffs leave an unassigned target return",
+      "severity": "high",
+      "subsystem": "RGB-D collision integration",
+      "original_result": "Benchmark seed 1260 rejected at lift start after correct target detection.",
+      "references": [
+        "docs/perception_integration_stabilization.md",
+        "benchmarks/phase10b1_stabilization.json"
+      ],
+      "verified_cause": "A measured blue-cube return at 7.12 mm was between the 7 mm raw depth guard and 8 mm foreground cutoff.",
+      "suspected_cause": "Additional layouts may contain similar mismatches. Their incidence has not been independently established.",
+      "planned_resolution_phase": "10B.1 follow-up",
+      "investigation": "Verify the same boundary policy against varied objects and nearby obstacles.",
+      "acceptance_criteria": "Reduce verified self-occupancy errors while preserving obstacle and unknown-space rejection.",
+      "status": "partially_resolved",
+      "attempted_fixes": [
+        "Targeted observed hue and depth boundary experiment cleared the original guard and withheld unverified success."
+      ],
+      "verification_evidence": [
+        "tests/test_perception_stabilization.py",
+        "benchmarks/phase10b1_stabilization.json"
+      ]
     }
   ]
 }

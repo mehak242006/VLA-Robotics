@@ -99,3 +99,7 @@ python -m examples.execution_stabilization demo --demo apple-rejection --output 
 python -m examples.execution_stabilization demo --demo stale_observation --output outputs/execution/stabilization-demo-stale_observation
 python -m examples.execution_stabilization demo --demo temporary_dropout --output outputs/execution/stabilization-demo-temporary_dropout
 ~~~
+
+## Supervised detector stabilization evidence
+
+The combined supervised experiment localized 400/460 matched fixtures but completed 0/120 unchanged historical cases and 2/120 fresh cases. Mask precision remained high in the paired development views, while edge separation lost foreground completeness. A Benchmark Lab raw-depth witness exposed a cutoff mismatch at the cube boundary. A conservative local experiment cleared that gate and still withheld success after unresolved visual elevation. [Perception stabilization analysis](perception_integration_stabilization.md)
